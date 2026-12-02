@@ -1,0 +1,65 @@
+/* ═════════════════════════════════════════════════════════════
+   APEX-thema voor Tailwind + shadcn/ui (bv. Lovable, Next.js, Vite).
+   Zet dit in plaats van het :root-blok in src/index.css of app/globals.css.
+   Waarden in HSL zonder hsl(), zoals shadcn ze verwacht.
+   ═════════════════════════════════════════════════════════════ */
+@layer base {
+  :root {
+    --background: 40 36% 95%;          /* crème #F7F4EE */
+    --foreground: 0 0% 12%;            /* bijna-zwart #1E1E1E */
+
+    --card: 40 100% 99%;               /* #FFFDF9 */
+    --card-foreground: 0 0% 12%;
+    --popover: 40 100% 99%;
+    --popover-foreground: 0 0% 12%;
+
+    --primary: 153 30% 17%;            /* racegroen #1F3A2E */
+    --primary-foreground: 40 36% 95%;
+
+    --secondary: 40 32% 91%;           /* donker crème #EFEAE0 */
+    --secondary-foreground: 153 30% 17%;
+
+    --muted: 40 32% 91%;
+    --muted-foreground: 37 7% 22%;     /* #3D3A35, nooit lichter (AAA) */
+
+    --accent: 355 56% 27%;             /* bordeaux #6B1E24, spaarzaam */
+    --accent-foreground: 40 36% 95%;
+
+    --destructive: 355 56% 27%;        /* bordeaux doet ook dienst als foutkleur */
+    --destructive-foreground: 40 36% 95%;
+
+    --border: 40 19% 82%;              /* #D9D3C7 */
+    --input: 39 10% 49%;               /* #8A8170, randen van velden (3:1+) */
+    --ring: 355 56% 27%;               /* focusrand bordeaux */
+
+    --radius: 0.25rem;                 /* 4 px: strak, niet rond */
+  }
+
+  html { font-size: 112.5%; }                       /* 18 px */
+  @media (min-width: 48em) { html { font-size: 118.75%; } } /* 19 px */
+
+  body { @apply bg-background text-foreground; font-family: 'Source Sans 3 Variable', 'Source Sans 3', system-ui, sans-serif; line-height: 1.6; }
+  h1, h2, h3, h4 { font-family: 'Libre Caslon Text', Georgia, serif; font-weight: 400; line-height: 1.2; color: hsl(var(--primary)); }
+  a { color: hsl(var(--primary)); text-decoration: underline; text-underline-offset: 0.2em; }
+  a:hover { color: hsl(var(--accent)); }
+  :focus-visible { outline: 3px solid hsl(var(--ring)); outline-offset: 3px; }
+}
+
+/*
+  Tailwind 3 (tailwind.config.ts), onder theme.extend:
+    fontFamily: {
+      serif: ['"Libre Caslon Text"', 'Georgia', 'serif'],
+      sans: ['"Source Sans 3 Variable"', '"Source Sans 3"', 'system-ui', 'sans-serif'],
+    },
+    colors: {
+      creme: '#F7F4EE', 'creme-donker': '#EFEAE0', racegroen: '#1F3A2E', 'racegroen-donker': '#15281F', bordeaux: '#6B1E24',
+    },
+
+  Tailwind 4 (in het CSS-bestand):
+    @theme {
+      --font-serif: "Libre Caslon Text", Georgia, serif;
+      --font-sans: "Source Sans 3 Variable", "Source Sans 3", system-ui, sans-serif;
+      --color-creme: #F7F4EE; --color-creme-donker: #EFEAE0;
+      --color-racegroen: #1F3A2E; --color-racegroen-donker: #15281F; --color-bordeaux: #6B1E24;
+    }
+*/
