@@ -77,26 +77,14 @@ Legende: 🔴 blokkerend voor livegang · 🟠 belangrijk · 🟢 kleiner
   - **Jasper Descamps** (regels, papieren en waarde): LEZ, inschrijven, verzekeren, taxeren, dossier, collectie overdragen, oldtimers na 2030, youngtimers, diefstal voorkomen.
 - Nieuwe gids? Zet `auteur="…"` erbij; zonder die prop geldt `standaardAuteur` in `src/config.ts`.
 
-## 🟠 9b. Google-tag toevoegen (cookiebanner aanzetten)
+## ✅ 9b. Google Analytics 4 (2 december 2026)
 
-- **Wat:** een Google-tag (Google Analytics 4, Google Ads of Tag Manager) op de site zetten, met de cookiebanner.
-- **Geblokkeerd door:** er is nog geen tag-ID, en de keuze welke Google-dienst er komt is nog niet gemaakt.
-- **Deblokkeren:** de eigenaars (account bij Google Analytics, Google Ads of Tag Manager).
-- **Al gedaan:**
-  - Cookiebanner (`src/components/CookieBanner.astro`) met Google Consent Mode v2: alles staat standaard op "geweigerd", en Google wordt pas geladen **na** toestemming.
-  - De knoppen "Alles weigeren" en "Alles aanvaarden" zijn even groot, en "Zelf kiezen" laat per categorie kiezen (statistieken, marketing). Niets staat vooraf aangevinkt.
-  - De keuze wordt 180 dagen bewaard; bij intrekking worden de Google-cookies gewist.
-  - Een knop "Cookie-instellingen" in de footer en op het cookiebeleid.
-  - Een cookiebeleid op `/cookiebeleid/`, en de privacyverklaring past zich vanzelf aan.
-  - Getest met een test-ID: geen Google-aanvraag vóór toestemming of na weigeren, wel na aanvaarden, intrekken werkt, een verlopen keuze wordt opnieuw gevraagd, op mobiel staat de banner boven de vaste balk, en zonder JavaScript is er niets.
-  - Zolang de ID leeg is, staat er niets van dit alles op de site, en blijft de site "zonder cookies".
-- **Daarna:**
-  1. In `src/config.ts` bij `cookies` de `googleTagId` invullen (`G-…`, `AW-…` of `GTM-…`).
-  2. Bij Tag Manager: in de container **Consent Mode** gebruiken, zodat tags de toestemmingssignalen volgen. De banner geeft die door via `gtag('consent', 'update', …)`.
-  3. Na het live zetten met een cookiescanner, of met de ontwikkelaarstools van de browser, nakijken welke cookies de tag echt plaatst. Werk dan de tabel `cookies.categorieen` in `src/config.ts` bij: namen, aanbieder en bewaartermijn. De huidige tabel bevat de standaardcookies van GA4 en Google Ads. Wordt een categorie niet gebruikt (bv. geen Google Ads), haal ze dan uit de lijst.
-  4. In de **privacyverklaring** (`src/pages/privacy.astro`) Google als ontvanger vermelden, met het doel en de rechtsgrond (toestemming). Pas de datum aan in de privacyverklaring en in `src/pages/cookiebeleid.astro`.
-  5. Overwegen in Google Analytics de **IP-anonimisering** en de bewaartermijn op het minimum te zetten, en **Google Signals** uit te laten, tenzij u dat nodig hebt.
-  6. Verandert de cookiebanner wezenlijk (een nieuwe categorie of dienst), verhoog dan `cookies.versie`. Iedereen krijgt de vraag dan opnieuw.
+- **Property:** `apexcollectioncare.be` in het account Frades, Measurement ID `G-59TRGMLMHR` (in `cookies.googleTagId`, `src/config.ts`). Zonder Google Ads: `cookies.advertenties` staat op `false`.
+- **Instellingen in Analytics:** Google signals uit, gedetailleerde locatie- en apparaatgegevens uit voor de EU, bewaartermijn 14 maanden, geen koppeling met Ads, wel met Search Console. Enhanced measurement: paginaweergaven, scrolls, uitgaande klikken, formulierinteracties en bestanddownloads.
+- **Op de site:** de cookiebanner vraagt alleen toestemming voor statistieken. Getest op 2 december 2026: vóór een keuze en na weigeren gaat er geen enkele aanvraag naar Google; na aanvaarden wordt alleen `analytics_storage` toegestaan, de advertentietoestemmingen blijven geweigerd. Lighthouse blijft 99–100 met de banner.
+- **Privacyverklaring en cookiebeleid** vermelden Google Analytics, het doel en de rechtsgrond (toestemming). Datum: 2 december 2026.
+- **Nog na te kijken na de livegang:** met de ontwikkelaarstools of een cookiescanner nakijken welke cookies Google echt plaatst, en de tabel `cookies.categorieen` bijwerken als dat afwijkt.
+- Verandert de banner later wezenlijk (bv. Google Ads erbij: `advertenties: true`), verhoog dan `cookies.versie`. Iedereen krijgt de vraag dan opnieuw.
 
 ## 🟠 9c. SEO buiten de site
 
@@ -170,9 +158,9 @@ Legende: 🔴 blokkerend voor livegang · 🟠 belangrijk · 🟢 kleiner
 ## 🟢 17. Meten wat werkt (conversies)
 
 - **Wat:** klikken op "Bel ons", op het e-mailadres en verstuurde formulieren meten als conversie.
-- **Geblokkeerd door:** de Google-tag (taak 9b).
-- **Al gedaan:** zodra de tag er is en de bezoeker toestemming gaf, stuurt de site de gebeurtenissen `telefoon_klik`, `email_klik` en `generate_lead` (na het formulier) door.
-- **Daarna:** in Google Analytics `generate_lead` en `telefoon_klik` als **belangrijke gebeurtenis** (conversie) markeren. Bij Tag Manager: triggers op die gebeurtenissen maken.
+- **Al gedaan:** de site stuurt na toestemming `telefoon_klik`, `email_klik` en `generate_lead` (na het formulier) naar Google Analytics.
+- **Daarna (de eigenaars):** zodra `generate_lead` en `telefoon_klik` een eerste keer binnenkomen (Analytics → Admin → Gebeurtenissen; dat kan een dag duren), ze met het **sterretje** als belangrijke gebeurtenis markeren. Test zelf door de site te openen, cookies te aanvaarden en op "Bel ons" te klikken.
+- De door Google aangemaakte belangrijke gebeurtenissen `close_convert_lead` en `qualify_lead` mogen blijven: de site stuurt ze niet, dus ze blijven op nul.
 
 ## 🟢 18. Beslissingen en inhoud van de eigenaars
 

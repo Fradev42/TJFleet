@@ -8,9 +8,9 @@
  * - De keuze wordt in de browser bewaard (localStorage) en na `bewaarDagen` opnieuw gevraagd.
  * - Via de knop "Cookie-instellingen" in de footer kan de bezoeker zijn keuze altijd wijzigen of intrekken.
  */
-import { cookies } from '../config';
-const keuzes = cookies.categorieen.filter((c) => !c.altijdAan);
-const instellingen = { id: cookies.googleTagId.trim(), dagen: cookies.bewaarDagen, versie: cookies.versie };
+import { cookies, actieveCategorieen } from '../config';
+const keuzes = actieveCategorieen.filter((c) => !c.altijdAan);
+const instellingen = { id: cookies.googleTagId.trim(), dagen: cookies.bewaarDagen, versie: cookies.versie, advertenties: cookies.advertenties };
 ---
 <script is:inline define:vars={{ instellingen }}>
   // Consent Mode v2: standaard alles geweigerd, vóór er ook maar iets van Google geladen wordt.
@@ -28,7 +28,7 @@ const instellingen = { id: cookies.googleTagId.trim(), dagen: cookies.bewaarDage
   <div class="cookiebanner__binnen">
     <h2 class="cookiebanner__titel" id="cookiebanner-titel" tabindex="-1">Cookies op deze website</h2>
     <p>
-      Wij willen met cookies meten hoe onze website gebruikt wordt en of onze advertenties werken.
+      {cookies.advertenties ? 'Wij willen met cookies meten hoe onze website gebruikt wordt en of onze advertenties werken.' : 'Wij willen met cookies meten hoe onze website gebruikt wordt, zodat we ze kunnen verbeteren.'}
       Dat doen we alleen als u dat goedvindt. Noodzakelijke opslag gebruiken we altijd.
       Meer uitleg in ons <a href="/cookiebeleid/">cookiebeleid</a>.
     </p>
@@ -61,7 +61,7 @@ const instellingen = { id: cookies.googleTagId.trim(), dagen: cookies.bewaarDage
 <script>
   type Keuze = { versie: number; datum: number; statistieken: boolean; marketing: boolean };
   const SLEUTEL = 'apex-cookiekeuze';
-  const cfg = (window as any).__apexCookies as { id: string; dagen: number; versie: number };
+  const cfg = (window as any).__apexCookies as { id: string; dagen: number; versie: number; advertenties: boolean };
   const gtag = (...args: unknown[]) => (window as any).gtag(...args);
   const banner = document.getElementById('cookiebanner') as HTMLElement;
   const keuzesForm = document.getElementById('cookiebanner-keuzes') as HTMLFormElement;
@@ -121,7 +121,9 @@ const instellingen = { id: cookies.googleTagId.trim(), dagen: cookies.bewaarDage
     knopInstellingen.setAttribute('aria-expanded', String(open));
   };
 
-  const bewaar = (statistieken: boolean, marketing: boolean) => {
+  const bewaar = (statistieken: boolean, marketingGevraagd: boolean) => {
+    // Zonder advertenties bestaat de categorie marketing niet en wordt ze nooit toegestaan.
+    const marketing = marketingGevraagd && cfg.advertenties;
     const vorige = lees();
     const k: Keuze = { versie: cfg.versie, datum: Date.now(), statistieken, marketing };
     try { localStorage.setItem(SLEUTEL, JSON.stringify(k)); } catch { /* privémodus: keuze geldt voor dit bezoek */ }

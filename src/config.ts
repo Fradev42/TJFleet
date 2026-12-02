@@ -153,7 +153,9 @@ export const partners: { naam: string; soort: string; logo: string }[] = [];
  * Werk na het invullen ook de cookietabel hieronder bij met de cookies die de tag echt plaatst (zie TODO-LIVEGANG.md).
  */
 export const cookies = {
-  googleTagId: '',
+  googleTagId: 'G-59TRGMLMHR',
+  /** false = alleen Google Analytics (statistieken). true = ook Google Ads: dan verschijnt de categorie "Marketing" in de banner. */
+  advertenties: false,
   /** Na hoeveel dagen we de bezoeker opnieuw om toestemming vragen. */
   bewaarDagen: 180,
   /** Verhoog dit getal als de categorieën of het beleid wezenlijk veranderen: iedereen krijgt de vraag dan opnieuw. */
@@ -176,7 +178,7 @@ export const cookies = {
       altijdAan: false,
       items: [
         { naam: '_ga', aanbieder: 'Google (Google Analytics)', doel: 'Onderscheidt bezoekers voor bezoekersstatistieken.', duur: '2 jaar' },
-        { naam: '_ga_<ID>', aanbieder: 'Google (Google Analytics)', doel: 'Bewaart de status van uw bezoek voor statistieken.', duur: '2 jaar' },
+        { naam: '_ga_59TRGMLMHR', aanbieder: 'Google (Google Analytics)', doel: 'Bewaart de status van uw bezoek voor statistieken.', duur: '2 jaar' },
       ],
     },
     {
@@ -192,6 +194,8 @@ export const cookies = {
 };
 /** Staan er Google-cookies op de site? Afgeleid; hier niets aanpassen. */
 export const cookiesActief = cookies.googleTagId.trim() !== '';
+/** De categorieën die echt gebruikt worden: zonder advertenties valt "Marketing" weg. */
+export const actieveCategorieen = cookies.categorieen.filter((c) => c.sleutel !== 'marketing' || cookies.advertenties);
 
 /** Standaardauteur van de gidsen (sleutel = naam in `team`). Per gids te overschrijven met de prop `auteur`. */
 export const standaardAuteur = 'Jasper Descamps';
