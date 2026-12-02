@@ -1,6 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
-import { site, cookies, cookiesActief, mailHref } from '../config';
+import { site, cookies, cookiesActief, actieveCategorieen, mailHref } from '../config';
 const tagId = cookies.googleTagId.trim();
 ---
 <Base
@@ -23,8 +23,8 @@ const tagId = cookies.googleTagId.trim();
       {cookiesActief ? (
         <>
           <h2>Welke cookies gebruiken wij?</h2>
-          <p>Wij gebruiken een Google-tag ({tagId.startsWith('GTM-') ? 'Google Tag Manager' : tagId.startsWith('AW-') ? 'Google Ads' : 'Google Analytics'}). Die wordt pas geladen nadat u toestemming gaf. Zonder uw toestemming plaatsen wij geen cookies voor statistieken of marketing en wordt er niets van Google geladen.</p>
-          {cookies.categorieen.map((c) => (
+          <p>Wij gebruiken een Google-tag ({tagId.startsWith('GTM-') ? 'Google Tag Manager' : tagId.startsWith('AW-') ? 'Google Ads' : 'Google Analytics'}). Die wordt pas geladen nadat u toestemming gaf. Zonder uw toestemming plaatsen wij geen cookies voor {cookies.advertenties ? 'statistieken of marketing' : 'statistieken'} en wordt er niets van Google geladen.</p>
+          {actieveCategorieen.map((c) => (
             <>
               <h3>{c.titel}{c.altijdAan ? ' (altijd aan)' : ' (enkel met uw toestemming)'}</h3>
               <p>{c.uitleg}</p>
@@ -46,7 +46,7 @@ const tagId = cookies.googleTagId.trim();
           <p>Trekt u uw toestemming in, dan verwijderen wij de Google-cookies van deze website. U kunt cookies ook altijd zelf wissen in de instellingen van uw browser.</p>
 
           <h2>Google</h2>
-          <p>Voor statistieken en advertenties is Google Ireland Limited een afzonderlijke verwerkingsverantwoordelijke. Google kan gegevens ook buiten de Europese Unie verwerken, met de wettelijke waarborgen. Meer informatie vindt u in het <a href="https://policies.google.com/privacy?hl=nl" rel="noopener">privacybeleid van Google</a> en in de uitleg over <a href="https://policies.google.com/technologies/partner-sites?hl=nl" rel="noopener">hoe Google gegevens gebruikt van sites die zijn diensten gebruiken</a>.</p>
+          <p>Voor {cookies.advertenties ? 'statistieken en advertenties' : 'statistieken'} is Google Ireland Limited een afzonderlijke verwerkingsverantwoordelijke. Google kan gegevens ook buiten de Europese Unie verwerken, met de wettelijke waarborgen. Meer informatie vindt u in het <a href="https://policies.google.com/privacy?hl=nl" rel="noopener">privacybeleid van Google</a> en in de uitleg over <a href="https://policies.google.com/technologies/partner-sites?hl=nl" rel="noopener">hoe Google gegevens gebruikt van sites die zijn diensten gebruiken</a>.</p>
         </>
       ) : (
         <>

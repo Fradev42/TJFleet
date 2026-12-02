@@ -80,7 +80,9 @@ Legende: 🔴 blokkerend voor livegang · 🟠 belangrijk · 🟢 kleiner
 ## 🟠 9b. Google-tag toevoegen (cookiebanner aanzetten)
 
 - **Wat:** een Google-tag (Google Analytics 4, Google Ads of Tag Manager) op de site zetten, met de cookiebanner.
-- **Geblokkeerd door:** er is nog geen tag-ID, en de keuze welke Google-dienst er komt is nog niet gemaakt.
+- **Beslist op 2 december 2026:** Google Analytics 4, zonder Google Ads. De site is daarop voorbereid: `cookies.advertenties` staat op `false`, zodat de categorie "Marketing" uit de banner, het cookiebeleid en de privacyverklaring wegvalt.
+- **Geblokkeerd door:** de Measurement ID (`G-…`) van de nieuwe GA4-property.
+- **Prompt voor de Claude-extensie in Chrome:** `docs/prompt-google-analytics.md` (property aanmaken, privacyvriendelijk instellen, key events).
 - **Deblokkeren:** de eigenaars (account bij Google Analytics, Google Ads of Tag Manager).
 - **Al gedaan:**
   - Cookiebanner (`src/components/CookieBanner.astro`) met Google Consent Mode v2: alles staat standaard op "geweigerd", en Google wordt pas geladen **na** toestemming.

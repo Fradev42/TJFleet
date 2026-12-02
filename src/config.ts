@@ -154,6 +154,8 @@ export const partners: { naam: string; soort: string; logo: string }[] = [];
  */
 export const cookies = {
   googleTagId: '',
+  /** false = alleen Google Analytics (statistieken). true = ook Google Ads: dan verschijnt de categorie "Marketing" in de banner. */
+  advertenties: false,
   /** Na hoeveel dagen we de bezoeker opnieuw om toestemming vragen. */
   bewaarDagen: 180,
   /** Verhoog dit getal als de categorieën of het beleid wezenlijk veranderen: iedereen krijgt de vraag dan opnieuw. */
@@ -192,6 +194,8 @@ export const cookies = {
 };
 /** Staan er Google-cookies op de site? Afgeleid; hier niets aanpassen. */
 export const cookiesActief = cookies.googleTagId.trim() !== '';
+/** De categorieën die echt gebruikt worden: zonder advertenties valt "Marketing" weg. */
+export const actieveCategorieen = cookies.categorieen.filter((c) => c.sleutel !== 'marketing' || cookies.advertenties);
 
 /** Standaardauteur van de gidsen (sleutel = naam in `team`). Per gids te overschrijven met de prop `auteur`. */
 export const standaardAuteur = 'Jasper Descamps';
