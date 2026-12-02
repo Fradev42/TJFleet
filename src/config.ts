@@ -153,7 +153,7 @@ export const partners: { naam: string; soort: string; logo: string }[] = [];
  * Werk na het invullen ook de cookietabel hieronder bij met de cookies die de tag echt plaatst (zie TODO-LIVEGANG.md).
  */
 export const cookies = {
-  googleTagId: '',
+  googleTagId: 'G-59TRGMLMHR',
   /** false = alleen Google Analytics (statistieken). true = ook Google Ads: dan verschijnt de categorie "Marketing" in de banner. */
   advertenties: false,
   /** Na hoeveel dagen we de bezoeker opnieuw om toestemming vragen. */
@@ -178,7 +178,7 @@ export const cookies = {
       altijdAan: false,
       items: [
         { naam: '_ga', aanbieder: 'Google (Google Analytics)', doel: 'Onderscheidt bezoekers voor bezoekersstatistieken.', duur: '2 jaar' },
-        { naam: '_ga_<ID>', aanbieder: 'Google (Google Analytics)', doel: 'Bewaart de status van uw bezoek voor statistieken.', duur: '2 jaar' },
+        { naam: '_ga_59TRGMLMHR', aanbieder: 'Google (Google Analytics)', doel: 'Bewaart de status van uw bezoek voor statistieken.', duur: '2 jaar' },
       ],
     },
     {
