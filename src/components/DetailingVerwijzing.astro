@@ -1,0 +1,19 @@
+---
+/** Verwijzing naar het zustermerk APEX Detailing, voor wie één wagen voor dagelijks gebruik heeft. */
+import { zustermerk } from '../config';
+interface Props { compact?: boolean }
+const { compact = false } = Astro.props;
+---
+<aside class:list={['detailingverwijzing', { 'detailingverwijzing--compact': compact }]} aria-label={zustermerk.naam}>
+  <p class="detailingverwijzing__titel">Eén wagen voor dagelijks gebruik?</p>
+  <p>Voor een gewone wagen hebt u geen collectiebeheer nodig. Ons zustermerk <strong>{zustermerk.naam}</strong> poetst en polijst aan huis in West-Vlaanderen en het Gentse, met vaste prijzen en een online agenda.</p>
+  <p><a class="knop knop--tweede" href={zustermerk.afspraakUrl} rel="noopener">Plan online bij {zustermerk.naam}</a></p>
+</aside>
+
+<style>
+  .detailingverwijzing { margin: 2.5rem 0 0; padding: 1.25rem 1.5rem; border: 1px solid var(--kleur-lijn); border-left: 4px solid var(--kleur-accent-2); border-radius: var(--radius); background: var(--kleur-wit); }
+  .detailingverwijzing p { margin: 0 0 0.75rem; }
+  .detailingverwijzing p:last-child { margin-bottom: 0; }
+  .detailingverwijzing__titel { font-family: var(--font-titel); font-size: 1.3rem; color: var(--kleur-accent); }
+  .detailingverwijzing--compact { margin-top: 1.5rem; }
+</style>
