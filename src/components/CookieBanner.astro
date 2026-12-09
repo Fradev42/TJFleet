@@ -167,10 +167,10 @@ const instellingen = { id: cookies.googleTagId.trim(), dagen: cookies.bewaarDage
 
   // Conversies meten. Zonder toestemming wordt Google niet geladen en blijven deze gebeurtenissen lokaal.
   document.addEventListener('click', (e) => {
-    const link = (e.target as HTMLElement).closest<HTMLAnchorElement>('a[href^="tel:"], a[href^="mailto:"]');
+    const link = (e.target as HTMLElement).closest<HTMLAnchorElement>('a[href^="tel:"], a[href^="mailto:"], a[href^="https://wa.me/"]');
     if (!link) return;
-    const tel = link.href.startsWith('tel:');
-    gtag('event', tel ? 'telefoon_klik' : 'email_klik', { link_url: link.href, pagina: location.pathname });
+    const soort = link.href.startsWith('tel:') ? 'telefoon_klik' : link.href.startsWith('mailto:') ? 'email_klik' : 'whatsapp_klik';
+    gtag('event', soort, { link_url: link.href.split('?')[0], pagina: location.pathname });
   });
   if (location.pathname === '/contact/bedankt/' && document.referrer.includes('/contact')) {
     gtag('event', 'generate_lead', { formulier: 'kennismaking' });

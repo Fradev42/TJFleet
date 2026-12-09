@@ -1,9 +1,9 @@
 ---
-import { formulier, site, telHref, mailHref } from '../config';
+import { formulier, site, telHref, mailHref, whatsappHref } from '../config';
 ---
 {!formulier.actief ? (
   <div class="formulier-uit kaart">
-    <p class="intro">Bel ons op <a href={telHref}>{site.telefoon.weergave}</a>, of stuur een e-mail naar <a href={mailHref}>{site.email}</a> met uw naam en telefoonnummer.</p>
+    <p class="intro">Bel ons op <a href={telHref}>{site.telefoon.weergave}</a>, stuur een bericht via <a href={whatsappHref} rel="noopener">WhatsApp</a>, of stuur een e-mail naar <a href={mailHref}>{site.email}</a> met uw naam en telefoonnummer.</p>
     <p>We bellen u binnen één werkdag terug.</p>
   </div>
 ) : (

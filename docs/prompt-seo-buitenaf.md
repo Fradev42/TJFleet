@@ -41,7 +41,7 @@ Werk rustig, één stap tegelijk. Lukt iets niet, beschrijf dan wat je ziet en g
 | Juridische naam | Frades BV (APEX Collection Care is een handelsnaam van Frades BV) |
 | Ondernemingsnummer / btw | BE 1022.876.282 |
 | Website | https://www.apexcollectioncare.be |
-| Telefoon | +32 473 76 09 09 (zo overal invullen; in een veld dat alleen nationale nummers aanvaardt: 0473 76 09 09) |
+| Telefoon | +32 495 81 60 07 (zo overal invullen; in een veld dat alleen nationale nummers aanvaardt: 0495 81 60 07). Sinds 9 december 2026; het oude nummer +32 473 76 09 09 overal vervangen. |
 | E-mail | info@apexcollectioncare.be |
 | Maatschappelijke zetel | Eedstraat 42A, 9052 Zwijnaarde, België |
 | Tweede vestiging | 8880 Sint-Eloois-Winkel (geen straatadres publiceren) |

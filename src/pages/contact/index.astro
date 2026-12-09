@@ -1,7 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import Contactformulier from '../../components/Contactformulier.astro';
-import { site, telHref, mailHref, vestigingRegels, zetelTekst } from '../../config';
+import { site, telHref, mailHref, whatsappHref, whatsappKnopTekst, vestigingRegels, zetelTekst } from '../../config';
 ---
 <Base
   title="Contact en kennismaking"
@@ -11,12 +11,16 @@ import { site, telHref, mailHref, vestigingRegels, zetelTekst } from '../../conf
     <div class="wrap">
       <span class="bovenschrift">Contact</span>
       <h1>Laten we kennismaken</h1>
-      <p class="intro">Bellen is het eenvoudigst. Liever dat wij u bellen? Laat ons weten hoe we u kunnen bereiken.</p>
+      <p class="intro">Bellen of een WhatsApp-bericht is het eenvoudigst. Liever dat wij u bellen? Laat ons weten hoe we u kunnen bereiken.</p>
 
       <div class="contactlijnen">
         <a class="contactlijn" href={telHref}>
           <span class="contactlijn__label">Telefoon</span>
           <span class="contactlijn__waarde">{site.telefoon.weergave}</span>
+        </a>
+        <a class="contactlijn" href={whatsappHref} rel="noopener">
+          <span class="contactlijn__label">WhatsApp</span>
+          <span class="contactlijn__waarde contactlijn__waarde--wa">{whatsappKnopTekst}</span>
         </a>
         <a class="contactlijn" href={mailHref}>
           <span class="contactlijn__label">E-mail</span>
@@ -79,6 +83,7 @@ import { site, telHref, mailHref, vestigingRegels, zetelTekst } from '../../conf
   .contactlijn:hover .contactlijn__waarde { text-decoration: underline; text-decoration-thickness: 2px; }
   .contactlijn__label { font-size: 0.85rem; font-weight: 650; letter-spacing: 0.1em; text-transform: uppercase; color: var(--kleur-accent-2); }
   .contactlijn__waarde { font-family: var(--font-titel); font-size: clamp(1.6rem, 4vw, 2.3rem); line-height: 1.25; color: var(--kleur-accent); overflow-wrap: anywhere; }
+  .contactlijn__waarde--wa { font-size: clamp(1.3rem, 3vw, 1.8rem); }
   .contactlijn__waarde--mail { font-size: clamp(1.3rem, 3vw, 1.8rem); overflow-wrap: anywhere; }
 
   .contact { display: grid; gap: 3rem; }
