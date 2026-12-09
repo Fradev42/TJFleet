@@ -1,10 +1,11 @@
 ---
+import WhatsAppIcoon from '../components/WhatsAppIcoon.astro';
 /**
  * Opmaak voor een gids: kop met kruimelpad, lopende tekst, bronnen, en een zachte uitnodiging onderaan.
  * Werk `bijgewerkt` bij telkens u een gids nakijkt.
  */
 import Base from './Base.astro';
-import { site, telHref, team, standaardAuteur } from '../config';
+import { site, telHref, whatsappHref, whatsappKnopTekst, team, standaardAuteur } from '../config';
 import { verwanteGidsen } from '../gidsen';
 import { Image } from 'astro:assets';
 import { paginafoto, deelafbeelding } from '../lib/paginafotos';
@@ -104,6 +105,7 @@ const kruimels = {
         <p>{uitnodiging.tekst}</p>
         <div class="knoppen">
           <a class="knop" href={telHref}>Bel ons</a>
+          <a class="knop knop--tweede" href={whatsappHref} rel="noopener"><WhatsAppIcoon />{whatsappKnopTekst}</a>
           <a class="knop knop--tweede" href="/contact/">Kennismaking aanvragen</a>
         </div>
       </aside>

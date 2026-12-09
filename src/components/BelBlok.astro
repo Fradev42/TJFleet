@@ -1,5 +1,6 @@
 ---
-import { telHref } from '../config';
+import { telHref, whatsappHref, whatsappKnopTekst } from '../config';
+import WhatsAppIcoon from './WhatsAppIcoon.astro';
 interface Props { titel?: string; tekst?: string; }
 const {
   titel = 'Een gesprek is de beste start',
@@ -14,6 +15,7 @@ const {
     </div>
     <div class="belblok__acties">
       <a class="knop knop--groot" href={telHref}>Bel ons</a>
+      <a class="knop knop--tweede" href={whatsappHref} rel="noopener"><WhatsAppIcoon />{whatsappKnopTekst}</a>
       <a class="knop knop--tweede" href="/contact/">Kennismaking aanvragen</a>
     </div>
   </div>

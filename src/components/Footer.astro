@@ -1,5 +1,5 @@
 ---
-import { site, telHref, mailHref, vestigingRegels, menu, zetelTekst, cookiesActief } from '../config';
+import { site, telHref, mailHref, whatsappHref, whatsappKnopTekst, vestigingRegels, menu, zetelTekst, cookiesActief } from '../config';
 const jaar = new Date().getFullYear();
 ---
 <footer class="sitefooter">
@@ -15,6 +15,7 @@ const jaar = new Date().getFullYear();
           {site.naam}<br />
           {vestigingRegels.map((r) => <>{r}<br /></>)}
           <a href={telHref}>{site.telefoon.weergave}</a><br />
+          <a href={whatsappHref} rel="noopener">{whatsappKnopTekst}</a><br />
           <a href={mailHref}>{site.email}</a>
         </address>
       </div>

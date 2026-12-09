@@ -11,11 +11,12 @@
  *   MAIL_BEVESTIGING = "1"     ook een korte bevestiging sturen naar de aanvrager, als die een e-mailadres opgaf
  *   MAIL_DRYRUN = "1"          alleen voor lokaal testen: niets versturen, wel "gelukt" antwoorden
  */
+import { site } from '../../src/config.ts';
 import { leesFormulier, controleer, isSpam, bouwEmail, bouwBevestiging, FOUTMELDINGEN } from '../../src/lib/formulier-logica.js';
 
 const BEDANKT = '/contact/bedankt/';
-const TELEFOON = '+32 473 76 09 09';
-const TEL_LINK = 'tel:+32473760909';
+const TELEFOON = site.telefoon.weergave;
+const TEL_LINK = `tel:${site.telefoon.link}`;
 const STANDAARD_ONTVANGER = 'info@apexcollectioncare.be';
 
 const wilJson = (request) => (request.headers.get('Accept') || '').includes('application/json');

@@ -106,7 +106,7 @@ Legende: 🔴 blokkerend voor livegang · 🟠 belangrijk · 🟢 kleiner
   3. **LinkedIn:** een bedrijfspagina voor APEX Collection Care maken, en APEX Collection Care met de website vermelden bij beide oprichters (nu staat er "Frades").
   4. **Over 1 à 2 weken:** in Search Console → Pagina's nakijken of de kernpagina's geïndexeerd zijn. Zo niet, opnieuw indexering aanvragen.
   5. **Beslissen** over één betaalde vermelding bij een vakorganisatie: BEHVA (nu 3 maanden gratis) of Oldtimerweb. En eventueel contact met de oldtimerclubs uit het verslag.
-  6. **Om over na te denken:** hetzelfde telefoonnummer staat ook op apexworkshop.be. Twee merken op één nummer kan Google doen twijfelen. Niet dringend.
+  6. **Nieuw telefoonnummer (9 december 2026):** de site gebruikt nu enkel 0495 81 60 07 (bellen en WhatsApp), zoals op de visitekaartjes. Pas het nummer ook aan in het Google Bedrijfsprofiel, Bing Places, Apple Business Connect, LinkedIn en elke andere vermelding waar nog +32 473 76 09 09 staat. Dat oude nummer staat ook op apexworkshop.be.
 - **Daarna, voor mij:** geef me de link van de LinkedIn-bedrijfspagina en de deellink van het Google Bedrijfsprofiel. Ik zet ze in `site.profielen` in `src/config.ts`, zodat ze als `sameAs` in de gegevens voor Google komen.
 
 ## ✅ 10. Teamfoto's (vervallen op 5 november 2026)
@@ -158,8 +158,8 @@ Legende: 🔴 blokkerend voor livegang · 🟠 belangrijk · 🟢 kleiner
 ## 🟢 17. Meten wat werkt (conversies)
 
 - **Wat:** klikken op "Bel ons", op het e-mailadres en verstuurde formulieren meten als conversie.
-- **Al gedaan:** de site stuurt na toestemming `telefoon_klik`, `email_klik` en `generate_lead` (na het formulier) naar Google Analytics.
-- **Daarna (de eigenaars):** zodra `generate_lead` en `telefoon_klik` een eerste keer binnenkomen (Analytics → Admin → Gebeurtenissen; dat kan een dag duren), ze met het **sterretje** als belangrijke gebeurtenis markeren. Test zelf door de site te openen, cookies te aanvaarden en op "Bel ons" te klikken.
+- **Al gedaan:** de site stuurt na toestemming `telefoon_klik`, `whatsapp_klik`, `email_klik` en `generate_lead` (na het formulier) naar Google Analytics.
+- **Daarna (de eigenaars):** zodra `generate_lead`, `telefoon_klik` en `whatsapp_klik` een eerste keer binnenkomen (Analytics → Admin → Gebeurtenissen; dat kan een dag duren), ze met het **sterretje** als belangrijke gebeurtenis markeren. Test zelf door de site te openen, cookies te aanvaarden en op "Bel ons" te klikken.
 - De door Google aangemaakte belangrijke gebeurtenissen `close_convert_lead` en `qualify_lead` mogen blijven: de site stuurt ze niet, dus ze blijven op nul.
 
 ## 🟢 18. Beslissingen en inhoud van de eigenaars

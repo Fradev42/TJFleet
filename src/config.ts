@@ -27,12 +27,19 @@ export const site = {
    */
   url: 'https://www.apexcollectioncare.be',
 
+  /**
+   * Het enige telefoonnummer op de site, hetzelfde als op de visitekaartjes van beide merken
+   * (beslist 9 december 2026). Telefoon en WhatsApp gebruiken hetzelfde nummer.
+   */
   telefoon: {
-    /** Zoals het nummer getoond wordt. */
-    weergave: '+32 473 76 09 09',
+    /** Zoals het nummer getoond wordt (zoals op het visitekaartje). */
+    weergave: '0495 81 60 07',
     /** Internationaal formaat zonder spaties, voor de tel:-link. Bv. '+3292345678'. */
-    link: '+32473760909',
+    link: '+32495816007',
   },
+
+  /** WhatsApp-nummer, internationaal zonder + of spaties. */
+  whatsapp: '32495816007',
 
   email: 'info@apexcollectioncare.be',
 
@@ -213,6 +220,10 @@ export const menu = [
 // Afgeleide waarden — hier hoeft u niets aan te passen.
 export const telHref = `tel:${site.telefoon.link}`;
 export const mailHref = `mailto:${site.email}`;
+/** Opent WhatsApp met een begroeting die de bezoeker zelf nog kan aanpassen. */
+export const whatsappHref = `https://wa.me/${site.whatsapp}?text=${encodeURIComponent('Goedendag, ik heb een vraag over ')}`;
+/** Tekst van de WhatsApp-knop, overal dezelfde. */
+export const whatsappKnopTekst = 'Contacteer ons via WhatsApp';
 export const vestigingRegels = site.vestigingen.map((v) => `${v.postcode} ${v.gemeente}`);
 export const zetelTekst = `${site.adres.straat}, ${site.adres.postcode} ${site.adres.gemeente}`;
 export const adresRegels = [
