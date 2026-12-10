@@ -20,8 +20,10 @@ interface Props {
   ogImageAlt?: string;
   ogType?: 'website' | 'article';
   artikel?: { gepubliceerd: string; bijgewerkt: string };
+  /** Waarover gaat de vraag als iemand hier op WhatsApp klikt? Bv. "transport" of "het artikel …". */
+  waOnderwerp?: string;
 }
-const { title, description, noindex, ogImage, ogImageAlt, ogType, artikel } = Astro.props;
+const { title, description, noindex, ogImage, ogImageAlt, ogType, artikel, waOnderwerp = '' } = Astro.props;
 ---
 <!doctype html>
 <html lang="nl-BE">
@@ -40,7 +42,7 @@ const { title, description, noindex, ogImage, ogImageAlt, ogType, artikel } = As
       <script is:inline defer data-domain={plausible.domein} src={plausible.script}></script>
     )}
   </head>
-  <body>
+  <body data-wa-onderwerp={waOnderwerp || undefined}>
     <a class="skiplink" href="#inhoud">Naar de inhoud</a>
     {cookiesActief && <CookieBanner />}
     <Header />
@@ -49,5 +51,19 @@ const { title, description, noindex, ogImage, ogImageAlt, ogType, artikel } = As
     </main>
     <Footer />
     <MobileBar />
+    <script is:inline>
+      // WhatsApp-bericht met de context van deze pagina, zodat we meteen weten waarover het gaat.
+      (function () {
+        var onderwerp = document.body.getAttribute('data-wa-onderwerp');
+        if (!onderwerp) return;
+        document.querySelectorAll('a[href^="https://wa.me/"]').forEach(function (a) {
+          try {
+            var u = new URL(a.href);
+            var t = u.searchParams.get('text') || '';
+            if (/over $/.test(t)) a.href = u.origin + u.pathname + '?text=' + encodeURIComponent(t + onderwerp + ': ');
+          } catch (e) {}
+        });
+      })();
+    </script>
   </body>
 </html>

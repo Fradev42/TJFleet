@@ -28,7 +28,7 @@ const instellingen = { id: cookies.googleTagId.trim(), dagen: cookies.bewaarDage
   <div class="cookiebanner__binnen">
     <h2 class="cookiebanner__titel" id="cookiebanner-titel" tabindex="-1">Cookies op deze website</h2>
     <p>
-      {cookies.advertenties ? 'Wij willen met cookies meten hoe onze website gebruikt wordt en of onze advertenties werken.' : 'Wij willen met cookies meten hoe onze website gebruikt wordt, zodat we ze kunnen verbeteren.'}
+      {cookies.advertenties ? 'Wij willen met cookies meten hoe onze website gebruikt wordt en of onze advertenties werken.' : 'Wij willen met cookies meten hoe onze website gebruikt wordt, zodat we ze kunnen verbeteren.'}{' '}
       Dat doen we alleen als u dat goedvindt. Noodzakelijke opslag gebruiken we altijd.
       Meer uitleg in ons <a href="/cookiebeleid/">cookiebeleid</a>.
     </p>
@@ -203,8 +203,14 @@ const instellingen = { id: cookies.googleTagId.trim(), dagen: cookies.bewaarDage
   @media (max-width: 47.99em) {
     /* Boven de vaste balk "Bel ons / Contact". */
     .cookiebanner { left: 0.5rem; right: 0.5rem; bottom: calc(var(--mobiele-balk) + env(safe-area-inset-bottom) + 0.5rem); max-height: calc(100vh - var(--mobiele-balk) - 2rem); }
-    .cookiebanner__binnen { padding: 1rem 1.1rem; }
-    .cookiebanner__knoppen .knop { flex: 1 1 100%; }
+    /* Compact op gsm: de banner mag de pagina (en het contactformulier) niet bedekken.
+       "Alles weigeren" en "Alles aanvaarden" blijven even groot, naast elkaar. */
+    .cookiebanner__binnen { padding: 0.85rem 1rem 0.9rem; }
+    .cookiebanner__titel { font-size: 1.1rem; margin-bottom: 0.3rem; }
+    .cookiebanner__binnen p { font-size: 0.95rem; line-height: 1.45; margin-bottom: 0.7rem; }
+    .cookiebanner__knoppen { gap: 0.5rem; }
+    .cookiebanner__knoppen .knop { flex: 1 1 calc(50% - 0.25rem); min-height: 2.75rem; padding-inline: 0.5rem; font-size: 0.98rem; }
+    .cookiebanner__knoppen [data-keuze="instellingen"] { flex-basis: 100%; min-height: 2.5rem; border-color: transparent; background: transparent; text-decoration: underline; text-underline-offset: 0.2em; }
   }
   @media print { .cookiebanner { display: none !important; } }
 </style>

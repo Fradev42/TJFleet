@@ -8,6 +8,16 @@ Legende: 🔴 blokkerend voor livegang · 🟠 belangrijk · 🟢 kleiner
 
 ---
 
+## 🔴 0. Uit de funnelaudit van 10 december 2026
+
+Rapport: https://claude.ai/artifact/XrftoW9Q6VgNHBEiTixKmC. Gebouwd in deze ronde: compacte cookiebanner op gsm (bedekte ± 60 % van het scherm, ook boven het formulier), ontbrekende spatie in de bannertekst, WhatsApp-bericht met het onderwerp van de pagina, en een verwijzing naar APEX Detailing voor wie één wagen voor dagelijks gebruik heeft (dienst Reiniging en coating, contactpagina, footer).
+
+Nog te doen door de eigenaars:
+- [ ] 🔑 **Formulier testen**: stuur zelf één aanvraag via /contact/ en kijk of ze aankomt in info@apexcollectioncare.be (ook in de spam). De laatste bevestigde test dateert van 6 november 2026.
+- [ ] 🔑 **Google Bedrijfsprofiel**: het oude telefoonnummer vervangen door 0495 81 60 07, zodat Maps en de site hetzelfde zeggen.
+- [ ] 🔑 **Bevestigingsmail** naar de aanvrager aanzetten (zie punt 14): wie niets terughoort, twijfelt of de aanvraag aankwam.
+- [ ] Na een maand in GA4 nakijken: verhouding `generate_lead` en `whatsapp_klik` tot bezoeken van /contact/. Weinig aanvaarde cookies? Dan zegt het formulier zelf (de mails) meer dan GA4.
+
 ## ✅ 1. Eigen domein en doorverwijzingen (afgerond op 5 november 2026)
 
 - `https://www.apexcollectioncare.be` is live. Nagekeken: canonical, robots.txt, sitemap (29 pagina's), 404-pagina, de 301 van `/gids/wagen-lang-stilstaan/`, de security-headers en het formulier (alleen een spamtest).

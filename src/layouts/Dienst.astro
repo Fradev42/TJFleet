@@ -55,7 +55,7 @@ const faq = vragen.length ? {
   mainEntity: vragen.map((v) => ({ '@type': 'Question', name: v.vraag, acceptedAnswer: { '@type': 'Answer', text: v.antwoord } })),
 } : null;
 ---
-<Base title={title} description={description} ogImage={afbeelding} ogImageAlt={foto?.alt || undefined}>
+<Base title={title} description={description} ogImage={afbeelding} ogImageAlt={foto?.alt || undefined} waOnderwerp={h1.toLowerCase()}>
   <header class="paginakop">
     <div class="wrap">
       <nav aria-label="Kruimelpad" class="kruimelpad">

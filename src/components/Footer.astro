@@ -1,5 +1,5 @@
 ---
-import { site, telHref, mailHref, whatsappHref, whatsappKnopTekst, vestigingRegels, menu, zetelTekst, cookiesActief } from '../config';
+import { site, telHref, mailHref, whatsappHref, whatsappKnopTekst, vestigingRegels, menu, zetelTekst, cookiesActief, zustermerk } from '../config';
 const jaar = new Date().getFullYear();
 ---
 <footer class="sitefooter">
@@ -8,6 +8,7 @@ const jaar = new Date().getFullYear();
       <div>
         <img class="sitefooter__logo" src="/logo/logo.svg" alt={site.logoAlt} width="339" height="27" loading="lazy" />
         <p>{site.baseline} in {site.regioTekst}.</p>
+        <p class="sitefooter__zus">Eén wagen voor dagelijks gebruik? Zie ons zustermerk <a href={zustermerk.url} rel="noopener">{zustermerk.naam}</a>.</p>
       </div>
       <div>
         <h2 class="sitefooter__kop">Contact</h2>
@@ -59,6 +60,7 @@ const jaar = new Date().getFullYear();
 </script>
 
 <style>
+  .sitefooter__zus { font-size: 0.95rem; color: var(--kleur-tekst-zacht); }
   .sitefooter__tekstknop { margin: -1rem 0 1rem; max-width: none; }
   .sitefooter {
     background: var(--kleur-achtergrond);

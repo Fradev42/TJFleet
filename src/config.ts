@@ -230,3 +230,13 @@ export const adresRegels = [
   site.adres.straat,
   `${site.adres.postcode} ${site.adres.gemeente}`,
 ];
+
+/**
+ * Zustermerk voor wie één wagen voor dagelijks gebruik heeft (geen collectie): APEX Detailing, met online planner.
+ * ?bron=collection-care zorgt dat die boekingen in /beheer/?herkomst van APEX Detailing als "Site APEX Collection Care" verschijnen.
+ */
+export const zustermerk = {
+  naam: 'APEX Detailing',
+  url: 'https://apexdetailing.be/?bron=collection-care',
+  afspraakUrl: 'https://apexdetailing.be/afspraak/?bron=collection-care',
+};

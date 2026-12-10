@@ -2,6 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import Contactformulier from '../../components/Contactformulier.astro';
 import { site, telHref, mailHref, whatsappHref, whatsappKnopTekst, vestigingRegels, zetelTekst } from '../../config';
+import DetailingVerwijzing from '../../components/DetailingVerwijzing.astro';
 ---
 <Base
   title="Contact en kennismaking"
@@ -62,6 +63,7 @@ import { site, telHref, mailHref, whatsappHref, whatsappKnopTekst, vestigingRege
             <a href={mailHref}>{site.email}</a>
           </address>
         </div>
+        <DetailingVerwijzing compact />
       </aside>
     </div>
   </section>
