@@ -40,9 +40,38 @@ const isHuidig = (href: string) => (href === '/' ? pad === '/' : pad.startsWith(
       nav.classList.toggle('is-open', open);
     };
     knop.addEventListener('click', () => zet(knop.getAttribute('aria-expanded') !== 'true'));
+    document.addEventListener('click', (e) => {
+      if (knop.getAttribute('aria-expanded') === 'true' && !(e.target as Element).closest('.sitekop')) zet(false);
+    });
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape' && knop.getAttribute('aria-expanded') === 'true') { zet(false); knop.focus(); }
     });
+  }
+
+  // Gsm: kop blijft bereikbaar. Hij verdwijnt bij naar beneden scrollen (meer leesruimte in de
+  // lange gidsen) en komt terug zodra u een beetje naar boven scrolt.
+  const kop = document.querySelector<HTMLElement>('.sitekop');
+  if (kop) {
+    const html = document.documentElement;
+    const meet = () => html.style.setProperty('--kop-hoogte', `${kop.offsetHeight}px`);
+    meet();
+    if ('ResizeObserver' in window) new ResizeObserver(meet).observe(kop);
+    let vorige = scrollY;
+    let wacht = false;
+    addEventListener('scroll', () => {
+      if (wacht) return;
+      wacht = true;
+      requestAnimationFrame(() => {
+        const y = scrollY;
+        const menuOpen = kop.querySelector('.menuknop')?.getAttribute('aria-expanded') === 'true';
+        if (menuOpen || y < 120 || y < vorige - 6) kop.classList.remove('is-weg');
+        else if (y > vorige + 6) kop.classList.add('is-weg');
+        vorige = y;
+        wacht = false;
+      });
+    }, { passive: true });
+    // Een veld of anker dat focus krijgt, mag niet achter de kop vallen.
+    document.addEventListener('focusin', (e) => { if (!kop.contains(e.target as Node)) kop.classList.add('is-weg'); });
   }
 </script>
 
@@ -100,6 +129,7 @@ const isHuidig = (href: string) => (href === '/' ? pad === '/' : pad.startsWith(
   .menuknop[aria-expanded='true'] .menuknop__open { display: none; }
   .menuknop[aria-expanded='true'] .menuknop__dicht { display: inline; }
 
+  @media (prefers-reduced-motion: reduce) { .sitekop { transition: none !important; } }
   /* Tablet en desktop: menu altijd zichtbaar. */
   @media (min-width: 48em) {
     .hoofdmenu { display: flex; align-items: center; justify-content: space-between; gap: 2rem; }
@@ -126,5 +156,10 @@ const isHuidig = (href: string) => (href === '/' ? pad === '/' : pad.startsWith(
     .hoofdmenu ul a { min-height: 3.5rem; font-size: 1.15rem; border-bottom: 0; }
     .hoofdmenu ul a[aria-current='page'] { border-left: 3px solid var(--kleur-accent-2); padding-left: 0.85rem; }
     .sitekop__tel { display: none; } /* op mobiel staat "Bel ons" in de vaste balk onderaan */
+    .sitekop { position: sticky; top: 0; z-index: 40; transition: transform 0.25s ease; }
+    .sitekop.is-weg { transform: translateY(-100%); }
+    .sitekop__binnen { padding-block: 0.5rem; }
+    .logo__beeld { height: 2.8rem; }
+    .menuknop { min-height: 2.75rem; }
   }
 </style>

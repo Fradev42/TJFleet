@@ -23,7 +23,7 @@ import hero from '../assets/images/hero.jpg';
     </div>
     <div class="hero__tekst">
       <div class="wrap">
-        <span class="bovenschrift">{site.baseline} · Oost- en West-Vlaanderen</span>
+        <span class="bovenschrift">{site.baseline}<span class="hero__regio"> · Oost- en West-Vlaanderen</span></span>
         <h1 id="hero-titel">Uw collectie in goede handen, altijd rijklaar</h1>
         <p class="hero__sub">Van oldtimer tot exclusieve wagen van vandaag: wij beheren en verzorgen uw wagens, u geniet ervan.</p>
         <div class="knoppen">
@@ -147,7 +147,7 @@ import hero from '../assets/images/hero.jpg';
   .wegwijzers a:hover { box-shadow: 0 0 0 3px var(--kleur-lijn); color: var(--kleur-tekst); }
   .wegwijzers a:hover .wegwijzers__titel { text-decoration: underline; text-decoration-thickness: 2px; }
   .wegwijzers__titel { font-family: var(--font-titel); font-size: 1.3rem; color: var(--kleur-accent); }
-  .wegwijzers__titel::after { content: ' →'; }
+  .wegwijzers__titel::after { content: '\00a0→'; } /* vaste spatie: pijl niet alleen op een regel */
   .app-blok { display: grid; gap: 2rem; align-items: center; }
   @media (min-width: 56em) { .app-blok { grid-template-columns: 1.3fr 1fr; gap: 4rem; } }
   .app-blok > div > :last-child { margin-bottom: 0; }
@@ -173,7 +173,11 @@ import hero from '../assets/images/hero.jpg';
     .hero__tekst { padding-block: 2.5rem 3rem; }
   }
   @media (max-width: 47.99em) {
-    .hero__beeld { aspect-ratio: 4 / 3; }
+    /* Lagere foto en minder witruimte: titel en eerste knoppen komen hoger in beeld. */
+    .hero__beeld { aspect-ratio: 16 / 9; }
+    .hero__tekst { padding-block: 1.75rem 2.25rem; }
+    .hero__sub { margin-bottom: 1.5rem; }
+    .hero__regio { display: none; }
     .hero__beeld :global(img) { object-position: 75% center; }
     .hero .knop { width: 100%; }
   }
