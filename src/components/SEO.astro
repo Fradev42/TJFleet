@@ -16,6 +16,7 @@ interface Props {
   artikel?: { gepubliceerd: string; bijgewerkt: string };
   noindex?: boolean;
 }
+const andereVestigingen = site.vestigingen.filter((v) => v.postcode !== site.adres.postcode);
 const { title, description, ogImage = standaardDeelafbeelding, ogImageAlt, ogType = 'website', artikel, noindex = false } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site ?? site.url).href;
 const ogUrl = new URL(ogImage, Astro.site ?? site.url).href;
@@ -52,11 +53,11 @@ const schema = {
     addressCountry: site.adres.landCode,
   },
   // Andere vestigingen dan de zetel (zonder straat, die publiceren we niet).
-  location: site.vestigingen.filter((v) => v.postcode !== site.adres.postcode).map((v) => ({
+  ...(andereVestigingen.length ? { location: andereVestigingen.map((v) => ({
     '@type': 'Place',
     name: `${site.naam} ${v.gemeente}`,
     address: { '@type': 'PostalAddress', postalCode: v.postcode, addressLocality: v.gemeente, addressRegion: v.provincie, addressCountry: site.adres.landCode },
-  })),
+  })) } : {}),
   openingHoursSpecification: [{
     '@type': 'OpeningHoursSpecification',
     dayOfWeek: site.openingsuren.dagen,

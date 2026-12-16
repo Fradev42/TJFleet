@@ -1,5 +1,5 @@
 ---
-import { site, telHref, mailHref, whatsappHref, whatsappKnopTekst, vestigingRegels, menu, zetelTekst, cookiesActief, zustermerk } from '../config';
+import { site, telHref, mailHref, whatsappHref, whatsappKnopTekst, vestigingRegels, menu, zetelTekst, cookiesActief, zustermerk, afspraak } from '../config';
 const jaar = new Date().getFullYear();
 ---
 <footer class="sitefooter">
@@ -25,6 +25,7 @@ const jaar = new Date().getFullYear();
         <ul>
           {menu.map((i) => <li><a href={i.href}>{i.label}</a></li>)}
           <li><a href="/werkgebied/">Werkgebied</a></li>
+          <li><a href={afspraak.pagina}>Afspraak maken</a></li>
           <li><a href="/privacy/">Privacyverklaring</a></li>
           <li><a href="/cookiebeleid/">Cookiebeleid</a></li>
           {cookiesActief && <li><button type="button" class="sitefooter__cookieknop" data-cookie-instellingen hidden>Cookie-instellingen</button></li>}

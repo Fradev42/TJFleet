@@ -1,5 +1,5 @@
 ---
-import { site, menu, telHref } from '../config';
+import { site, menu, telHref, afspraak } from '../config';
 const pad = Astro.url.pathname;
 const isHuidig = (href: string) => (href === '/' ? pad === '/' : pad.startsWith(href));
 ---
@@ -25,7 +25,10 @@ const isHuidig = (href: string) => (href === '/' ? pad === '/' : pad.startsWith(
           </li>
         ))}
       </ul>
-      <a class="sitekop__tel" href={telHref}>Bel ons</a>
+      <div class="sitekop__acties">
+        <a class="sitekop__tel" href={telHref}>Bel ons</a>
+        <a class="sitekop__afspraak" href={afspraak.pagina} aria-current={pad === afspraak.pagina ? 'page' : undefined}>Afspraak maken</a>
+      </div>
     </nav>
   </div>
 </header>
@@ -115,6 +118,15 @@ const isHuidig = (href: string) => (href === '/' ? pad === '/' : pad.startsWith(
   }
   .sitekop__tel:hover { background: var(--kleur-wit); box-shadow: 0 0 0 3px var(--kleur-lijn); }
   .sitekop__tel:hover { text-decoration: underline; text-underline-offset: 0.2em; }
+  .sitekop__acties { display: flex; gap: 0.75rem; align-items: center; }
+  .sitekop__afspraak {
+    display: inline-flex; align-items: center; justify-content: center;
+    min-height: 3rem; padding: 0.5rem 1.4rem;
+    font-weight: 650; text-decoration: none; white-space: nowrap;
+    border: 2px solid var(--kleur-accent); border-radius: var(--radius);
+    background: var(--kleur-accent); color: #fff !important; line-height: 1.2;
+  }
+  .sitekop__afspraak:hover { background: var(--kleur-accent-donker); text-decoration: underline; text-underline-offset: 0.2em; box-shadow: 0 0 0 3px var(--kleur-lijn); }
 
   .menuknop {
     display: none;
@@ -138,7 +150,10 @@ const isHuidig = (href: string) => (href === '/' ? pad === '/' : pad.startsWith(
   /* Staande tablet: menu op een eigen regel onder de naam. */
   @media (min-width: 48em) and (max-width: 63.99em) {
     .hoofdmenu { flex-basis: 100%; border-top: 1px solid var(--kleur-lijn); padding-top: 0.5rem; gap: 1rem; }
-    .hoofdmenu ul { gap: 1.1rem; }
+    .hoofdmenu ul { gap: 0.6rem; }
+    /* Te weinig plaats voor twee knoppen: "Bel ons" staat ook in de footer en op elke pagina onderaan. */
+    .sitekop__tel { display: none; }
+    .sitekop__afspraak { padding-inline: 1rem; }
   }
 
   /* Smartphone: de "Menu"-knop verschijnt alleen als JavaScript werkt;
@@ -155,7 +170,7 @@ const isHuidig = (href: string) => (href === '/' ? pad === '/' : pad.startsWith(
     .hoofdmenu li { border-bottom: 1px solid var(--kleur-lijn); }
     .hoofdmenu ul a { min-height: 3.5rem; font-size: 1.15rem; border-bottom: 0; }
     .hoofdmenu ul a[aria-current='page'] { border-left: 3px solid var(--kleur-accent-2); padding-left: 0.85rem; }
-    .sitekop__tel { display: none; } /* op mobiel staat "Bel ons" in de vaste balk onderaan */
+    .sitekop__acties { display: none; } /* op mobiel staan "Bel ons" en "Afspraak" in de vaste balk onderaan */
     .sitekop { position: sticky; top: 0; z-index: 40; transition: transform 0.25s ease; }
     .sitekop.is-weg { transform: translateY(-100%); }
     .sitekop__binnen { padding-block: 0.5rem; }

@@ -5,7 +5,7 @@ import WhatsAppIcoon from '../components/WhatsAppIcoon.astro';
  * Voegt Service-, BreadcrumbList- en FAQPage-schema toe.
  */
 import Base from './Base.astro';
-import { site, telHref, whatsappHref, whatsappKnopTekst } from '../config';
+import { site, telHref, whatsappHref, whatsappKnopTekst, afspraak } from '../config';
 import { Image } from 'astro:assets';
 import { paginafoto, deelafbeelding } from '../lib/paginafotos';
 
@@ -89,9 +89,9 @@ const faq = vragen.length ? {
         <p class="dienst__uitnodiging-titel">{uitnodiging.titel}</p>
         <p>{uitnodiging.tekst}</p>
         <div class="knoppen">
-          <a class="knop" href={telHref}>Bel ons</a>
+          <a class="knop" href={afspraak.pagina}>{afspraak.knop}</a>
           <a class="knop knop--tweede" href={whatsappHref} rel="noopener"><WhatsAppIcoon />{whatsappKnopTekst}</a>
-          <a class="knop knop--tweede" href="/contact/">Kennismaking aanvragen</a>
+          <a class="knop knop--tweede" href={telHref}>Bel ons</a>
         </div>
       </aside>
     </div></div>

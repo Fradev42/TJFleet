@@ -8,6 +8,19 @@ Legende: 🔴 blokkerend voor livegang · 🟠 belangrijk · 🟢 kleiner
 
 ---
 
+## 🟠 00. Online afspraken en landingspagina's (16 december 2026)
+
+- `/afspraak/`: bezoekers plannen zelf een kosteloze kennismaking (bij u thuis, 90 minuten in de agenda, of telefonisch, 30 minuten), rechtstreeks in de agenda van het team. Dat is dezelfde agenda als APEX Detailing: de afspraken staan in apexdetailing.be/beheer/ (bruin gekleurd) en in het agenda-abonnement. Een detailingbeurt maakt dat moment dus ook onbeschikbaar voor een kennismaking, en omgekeerd.
+- Alle knoppen "Kennismaking aanvragen" leiden nu naar `/afspraak/`. Het oude formulier op /contact/ blijft ("Of laat u terugbellen"), en verschijnt ook op /afspraak/ als de agenda niet bereikbaar is.
+- Nieuwe landingspagina's (inhoud in `src/data/funnel.ts`): 4 doelgroepen onder `/voor/` en 8 steden onder `/werkgebied/`.
+- Mails: de klant krijgt een bevestiging van "APEX Collection Care <afspraken@send.apexdetailing.be>" met antwoordadres info@apexcollectioncare.be; het team krijgt een mail op info@apexcollectioncare.be.
+
+Nog te doen door de eigenaars:
+- [ ] 🔑 **Duur nakijken**: 90 minuten voor een kennismaking aan huis en 30 minuten telefonisch, plus 30 minuten buffer ervoor en erna. Aanpassen in de repo apex-detailing, `src/lib/merken.js`.
+- [ ] 🔑 **Eén testafspraak** maken op www.apexcollectioncare.be/afspraak/ en ze daarna annuleren in /beheer/ (dan krijgt u ook de annuleringsmail te zien).
+- [ ] De nieuwe pagina's laten indexeren in Google Search Console (sitemap opnieuw indienen).
+- [x] Zwijnaarde is geen vestiging meer (Simon, 16 december 2026): weggehaald uit footer, contact, home, over ons, werkgebied en JSON-LD.
+
 ## 🔴 0. Uit de funnelaudit van 10 december 2026
 
 Rapport: https://claude.ai/artifact/XrftoW9Q6VgNHBEiTixKmC. Gebouwd in deze ronde: compacte cookiebanner op gsm (bedekte ± 60 % van het scherm, ook boven het formulier), ontbrekende spatie in de bannertekst, WhatsApp-bericht met het onderwerp van de pagina, en een verwijzing naar APEX Detailing voor wie één wagen voor dagelijks gebruik heeft (dienst Reiniging en coating, contactpagina, footer).
@@ -76,7 +89,7 @@ Nog te doen door de eigenaars:
 ## ✅ 8. Straatadres van de vestiging in Sint-Eloois-Winkel (16 december 2026)
 
 - Simon gaf het adres door: **Kapelstraat 38, 8880 Sint-Eloois-Winkel**. Het is sinds 16 december 2026 ook de maatschappelijke zetel (`site.adres` in `src/config.ts`), dus het staat in de footer, op /contact/, in de privacyverklaring en als `address` in de JSON-LD.
-- De andere vestiging (Zwijnaarde) blijft als `Place` in de JSON-LD, zonder straat.
+- Zwijnaarde is sinds 16 december 2026 geen vestiging meer en staat nergens meer op de site.
 
 ## ✅ 9. Auteur per gids (afgerond op 4 november 2026)
 

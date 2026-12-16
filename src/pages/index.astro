@@ -2,7 +2,7 @@
 import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import BelBlok from '../components/BelBlok.astro';
-import { site, telHref, getuigenissen } from '../config';
+import { site, telHref, getuigenissen, afspraak } from '../config';
 const getuigenis = getuigenissen[0];
 import hero from '../assets/images/hero.jpg';
 ---
@@ -28,7 +28,7 @@ import hero from '../assets/images/hero.jpg';
         <p class="hero__sub">Van oldtimer tot exclusieve wagen van vandaag: wij beheren en verzorgen uw wagens, u geniet ervan.</p>
         <div class="knoppen">
           <a class="knop knop--groot" href={telHref}>Bel ons</a>
-          <a class="knop knop--groot knop--tweede" href="/contact/">Kennismaking aanvragen</a>
+          <a class="knop knop--groot knop--tweede" href={afspraak.pagina}>{afspraak.knop}</a>
         </div>
       </div>
     </div>
@@ -42,7 +42,7 @@ import hero from '../assets/images/hero.jpg';
         <li><a href="/diensten/"><span class="wegwijzers__titel">Onze diensten</span><span>Verzorging, onderhoud en keuring, restauratie via vaste specialisten, verzekering en transport.</span></a></li>
         <li><a href="/werkwijze/"><span class="wegwijzers__titel">Onze werkwijze</span><span>Van kennismaking bij u thuis tot een plan per wagen.</span></a></li>
         <li><a href="/werkgebied/"><span class="wegwijzers__titel">Ons werkgebied</span><span>Gent, Brugge, Kortrijk en heel Oost- en West-Vlaanderen.</span></a></li>
-        <li><a href="/contact/"><span class="wegwijzers__titel">Kennismaking aanvragen</span><span>Bel ons of laat u terugbellen, vrijblijvend.</span></a></li>
+        <li><a href={afspraak.pagina}><span class="wegwijzers__titel">{afspraak.knop}</span><span>Kies zelf een moment, bij u thuis of telefonisch. Kosteloos.</span></a></li>
       </ul>
     </div>
   </section>
@@ -112,7 +112,7 @@ import hero from '../assets/images/hero.jpg';
     <div class="wrap">
       <span class="bovenschrift">Werkgebied</span>
       <h2 id="regio-titel">In Gent, Brugge, Kortrijk en daartussen</h2>
-      <p class="intro">Vanuit Zwijnaarde en Sint-Eloois-Winkel komen we bij u langs in heel Oost- en West-Vlaanderen: van Gent, Sint-Martens-Latem, Deinze, Aalst en Oudenaarde tot Brugge, Knokke-Heist, Kortrijk, Waregem en Roeselare.</p>
+      <p class="intro">Vanuit Sint-Eloois-Winkel komen we bij u langs in heel Oost- en West-Vlaanderen: van Gent, Sint-Martens-Latem, Deinze, Aalst en Oudenaarde tot Brugge, Knokke-Heist, Kortrijk, Waregem en Roeselare.</p>
       <p><a class="knop knop--tweede" href="/werkgebied/">Meer over ons werkgebied</a></p>
     </div>
   </section>
