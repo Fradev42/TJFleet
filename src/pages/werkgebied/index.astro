@@ -1,7 +1,8 @@
 ---
-import Base from '../layouts/Base.astro';
-import BelBlok from '../components/BelBlok.astro';
-import { site } from '../config';
+import Base from '../../layouts/Base.astro';
+import BelBlok from '../../components/BelBlok.astro';
+import { site, afspraak } from '../../config';
+import { steden } from '../../data/funnel';
 
 const gebieden = [
   {
@@ -67,6 +68,15 @@ const gebieden = [
     </div>
   </section>
 
+  <section class="sectie" aria-labelledby="steden-titel">
+    <div class="wrap gebied-tekst">
+      <h2 id="steden-titel">Per stad en streek</h2>
+      <ul class="plaatsen plaatsen--links">
+        {steden.map((s) => <li><a href={`/werkgebied/${s.slug}/`}>{s.kort}</a></li>)}
+      </ul>
+    </div>
+  </section>
+
   <section class="sectie" aria-labelledby="buiten-titel">
     <div class="wrap gebied-tekst">
       <h2 id="buiten-titel">Buiten Oost- en West-Vlaanderen?</h2>
@@ -79,8 +89,8 @@ const gebieden = [
       <h2 id="bezoek-titel">Hoe een kennismaking bij u thuis verloopt</h2>
       <ol class="stappen stappen--rij" style="margin-top: 2.5rem;">
         <li>
-          <h3>U belt of laat u terugbellen</h3>
-          <p>We spreken een moment af dat u goed uitkomt, overdag of op zaterdag.</p>
+          <h3>U kiest online een moment</h3>
+          <p>In <a href={afspraak.pagina}>onze agenda</a> ziet u welke momenten vrij zijn. Liever op zaterdag? Bel ons.</p>
         </li>
         <li>
           <h3>We komen langs</h3>
@@ -91,7 +101,7 @@ const gebieden = [
           <p>Een plan op maat van uw collectie, met een duidelijke prijs. Vrijblijvend en kosteloos.</p>
         </li>
       </ol>
-      <p style="margin-top: 2.5rem;"><a class="knop knop--tweede" href="/werkwijze/">Lees meer over onze werkwijze</a></p>
+      <div class="knoppen" style="margin-top: 2.5rem;"><a class="knop" href={afspraak.pagina}>{afspraak.knop}</a><a class="knop knop--tweede" href="/werkwijze/">Lees meer over onze werkwijze</a></div>
     </div>
   </section>
 
@@ -101,6 +111,9 @@ const gebieden = [
 <style>
   .plaatsen { list-style: none; padding: 0; margin: 0 0 0.75rem; display: flex; flex-wrap: wrap; gap: 0.5rem; }
   .plaatsen li { padding: 0.3rem 0.85rem; border: 1px solid var(--kleur-lijn-sterk); border-radius: 999px; background: var(--kleur-achtergrond); }
+  .plaatsen--links li { padding: 0; }
+  .plaatsen--links a { display: inline-block; padding: 0.45rem 1rem; text-decoration: none; font-weight: 600; color: var(--kleur-accent); }
+  .plaatsen--links a:hover { text-decoration: underline; }
   .klein { color: var(--kleur-tekst-zacht); font-size: 0.95rem; }
   .gebied-tekst { max-width: 46rem; }
   .gebied-tekst li { margin-bottom: 0.6rem; }

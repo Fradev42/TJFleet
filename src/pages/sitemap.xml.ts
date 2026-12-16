@@ -1,10 +1,12 @@
 import type { APIRoute } from 'astro';
 import { site } from '../config';
 import { gidsen } from '../gidsen';
+import { doelgroepen, steden } from '../data/funnel';
 
 // Pagina's die in de sitemap komen. Bedankt- en 404-pagina horen er niet in.
 const paginas = [
-  '/', '/diensten/', '/diensten/reiniging-en-coating/', '/diensten/transport/', '/werkwijze/', '/werkgebied/',
+  '/', '/diensten/', '/diensten/reiniging-en-coating/', '/diensten/transport/', '/werkwijze/', '/werkgebied/', ...steden.map((s) => `/werkgebied/${s.slug}/`),
+  ...doelgroepen.map((d) => `/voor/${d.slug}/`),
   '/gids/', ...gidsen.map((g) => g.href), '/over-ons/', '/afspraak/', '/contact/', '/privacy/', '/cookiebeleid/',
 ];
 

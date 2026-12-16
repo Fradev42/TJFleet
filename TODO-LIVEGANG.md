@@ -8,6 +8,19 @@ Legende: 🔴 blokkerend voor livegang · 🟠 belangrijk · 🟢 kleiner
 
 ---
 
+## 🟠 00. Online afspraken en landingspagina's (16 december 2026)
+
+- `/afspraak/`: bezoekers plannen zelf een kosteloze kennismaking (bij u thuis, 90 minuten in de agenda, of telefonisch, 30 minuten), rechtstreeks in de agenda van het team. Dat is dezelfde agenda als APEX Detailing: de afspraken staan in apexdetailing.be/beheer/ (bruin gekleurd) en in het agenda-abonnement. Een detailingbeurt maakt dat moment dus ook onbeschikbaar voor een kennismaking, en omgekeerd.
+- Alle knoppen "Kennismaking aanvragen" leiden nu naar `/afspraak/`. Het oude formulier op /contact/ blijft ("Of laat u terugbellen"), en verschijnt ook op /afspraak/ als de agenda niet bereikbaar is.
+- Nieuwe landingspagina's (inhoud in `src/data/funnel.ts`): 4 doelgroepen onder `/voor/` en 8 steden onder `/werkgebied/`.
+- Mails: de klant krijgt een bevestiging van "APEX Collection Care <afspraken@send.apexdetailing.be>" met antwoordadres info@apexcollectioncare.be; het team krijgt een mail op info@apexcollectioncare.be.
+
+Nog te doen door de eigenaars:
+- [ ] 🔑 **Duur nakijken**: 90 minuten voor een kennismaking aan huis en 30 minuten telefonisch, plus 30 minuten buffer ervoor en erna. Aanpassen in de repo apex-detailing, `src/lib/merken.js`.
+- [ ] 🔑 **Eén testafspraak** maken op www.apexcollectioncare.be/afspraak/ en ze daarna annuleren in /beheer/ (dan krijgt u ook de annuleringsmail te zien).
+- [ ] De nieuwe pagina's laten indexeren in Google Search Console (sitemap opnieuw indienen).
+- [ ] Zwijnaarde als tweede vestiging: klopt dat nog? (Staat nog in de footer en op /werkgebied/.)
+
 ## 🔴 0. Uit de funnelaudit van 10 december 2026
 
 Rapport: https://claude.ai/artifact/XrftoW9Q6VgNHBEiTixKmC. Gebouwd in deze ronde: compacte cookiebanner op gsm (bedekte ± 60 % van het scherm, ook boven het formulier), ontbrekende spatie in de bannertekst, WhatsApp-bericht met het onderwerp van de pagina, en een verwijzing naar APEX Detailing voor wie één wagen voor dagelijks gebruik heeft (dienst Reiniging en coating, contactpagina, footer).

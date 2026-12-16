@@ -150,7 +150,10 @@ const isHuidig = (href: string) => (href === '/' ? pad === '/' : pad.startsWith(
   /* Staande tablet: menu op een eigen regel onder de naam. */
   @media (min-width: 48em) and (max-width: 63.99em) {
     .hoofdmenu { flex-basis: 100%; border-top: 1px solid var(--kleur-lijn); padding-top: 0.5rem; gap: 1rem; }
-    .hoofdmenu ul { gap: 1.1rem; }
+    .hoofdmenu ul { gap: 0.6rem; }
+    /* Te weinig plaats voor twee knoppen: "Bel ons" staat ook in de footer en op elke pagina onderaan. */
+    .sitekop__tel { display: none; }
+    .sitekop__afspraak { padding-inline: 1rem; }
   }
 
   /* Smartphone: de "Menu"-knop verschijnt alleen als JavaScript werkt;

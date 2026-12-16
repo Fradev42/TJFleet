@@ -1,0 +1,10 @@
+---
+import Funnel from '../../layouts/Funnel.astro';
+import { steden } from '../../data/funnel';
+
+export function getStaticPaths() {
+  return steden.map((pagina) => ({ params: { slug: pagina.slug }, props: { pagina } }));
+}
+const { pagina } = Astro.props;
+---
+<Funnel pagina={pagina} ouder={{ href: '/werkgebied/', label: 'Werkgebied' }} stad />

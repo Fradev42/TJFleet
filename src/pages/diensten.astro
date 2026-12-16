@@ -4,6 +4,7 @@ import Base from '../layouts/Base.astro';
 import BelBlok from '../components/BelBlok.astro';
 import werkplaats from '../assets/images/werkplaats.jpg';
 import { afspraak } from '../config';
+import { doelgroepen } from '../data/funnel';
 
 const diensten = [
   {
@@ -153,6 +154,15 @@ const faqSchema = {
     </div>
   </section>
 
+  <section class="sectie" aria-labelledby="voorwie-titel">
+    <div class="wrap">
+      <h2 id="voorwie-titel">Herkent u zich hierin?</h2>
+      <ul class="voorwie">
+        {doelgroepen.map((d) => <li><a class="kaart voorwie__kaart" href={`/voor/${d.slug}/`}><span class="voorwie__titel">{d.title}</span><span>{d.description.split('. ')[0]}.</span></a></li>)}
+      </ul>
+    </div>
+  </section>
+
   <section class="sectie sectie--vlak" aria-labelledby="prijs-titel">
     <div class="wrap raster raster--2 prijs">
       <div class="foto">
@@ -197,4 +207,10 @@ const faqSchema = {
   .faq__item:last-child { border-bottom: 1px solid var(--kleur-lijn); }
   .faq dt { font-family: var(--font-titel); font-size: 1.25rem; color: var(--kleur-accent); margin-bottom: 0.4rem; }
   .faq dd { margin: 0; }
+  .voorwie { list-style: none; padding: 0; margin: 2rem 0 0; display: grid; gap: 1.25rem; max-width: none; }
+  @media (min-width: 48em) { .voorwie { grid-template-columns: 1fr 1fr; } }
+  .voorwie__kaart { display: grid; gap: 0.4rem; height: 100%; text-decoration: none; color: var(--kleur-tekst); }
+  .voorwie__kaart:hover { border-color: var(--kleur-accent); }
+  .voorwie__kaart:hover .voorwie__titel { text-decoration: underline; }
+  .voorwie__titel { font-family: var(--font-titel); font-size: 1.3rem; color: var(--kleur-accent); }
 </style>

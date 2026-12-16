@@ -1,0 +1,127 @@
+---
+/**
+ * Landingspagina die naar de online afspraak leidt: doelgroepen (/voor/…) en steden (/werkgebied/…).
+ * Inhoud in src/data/funnel.ts. Opbouw: kop met afspraakknop, secties, hoe de kennismaking verloopt,
+ * vragen, verder lezen en opnieuw de afspraakknop. Met Breadcrumb-, Service- en FAQ-schema.
+ */
+import Base from './Base.astro';
+import WhatsAppIcoon from '../components/WhatsAppIcoon.astro';
+import { site, afspraak, telHref, whatsappHref, whatsappKnopTekst } from '../config';
+import type { Funnelpagina } from '../data/funnel';
+
+interface Props { pagina: Funnelpagina; ouder: { href: string; label: string }; stad?: boolean }
+const { pagina: p, ouder, stad = false } = Astro.props;
+const basis = Astro.site ?? site.url;
+const url = new URL(Astro.url.pathname, basis).href;
+
+const kruimels = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: new URL('/', basis).href },
+    { '@type': 'ListItem', position: 2, name: ouder.label, item: new URL(ouder.href, basis).href },
+    { '@type': 'ListItem', position: 3, name: p.kort, item: url },
+  ],
+};
+const dienst = {
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  name: p.title,
+  description: p.description,
+  url,
+  provider: { '@id': `${site.url}/#bedrijf` },
+  areaServed: stad ? { '@type': 'City', name: p.kort } : site.regio.map((r) => ({ '@type': 'AdministrativeArea', name: r })),
+};
+const faq = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: p.vragen.map((v) => ({ '@type': 'Question', name: v.vraag, acceptedAnswer: { '@type': 'Answer', text: v.antwoord } })),
+};
+---
+<Base title={p.title} description={p.description} waOnderwerp={p.waOnderwerp}>
+  <header class="paginakop">
+    <div class="wrap">
+      <nav aria-label="Kruimelpad" class="kruimelpad">
+        <a href="/">Home</a> <span aria-hidden="true">›</span> <a href={ouder.href}>{ouder.label}</a>
+      </nav>
+      <h1>{p.h1}</h1>
+      <p class="intro">{p.intro}</p>
+      <div class="knoppen kop__knoppen">
+        <a class="knop knop--groot" href={afspraak.pagina}>{afspraak.knop}</a>
+        <a class="knop knop--groot knop--tweede" href={telHref}>Bel {site.telefoon.weergave}</a>
+      </div>
+      <p class="kop__klein">Kosteloos en vrijblijvend. Bij u thuis of telefonisch, u kiest zelf het moment.</p>
+    </div>
+  </header>
+
+  <article class="sectie">
+    <div class="wrap funnel">
+      {p.secties.map((s) => (
+        <section>
+          <h2>{s.titel}</h2>
+          {s.alineas.map((a) => <p>{a}</p>)}
+          {s.lijst && <ul>{s.lijst.map((l) => <li>{l}</li>)}</ul>}
+        </section>
+      ))}
+    </div>
+  </article>
+
+  <section class="sectie sectie--vlak" aria-labelledby="kennismaking-titel">
+    <div class="wrap">
+      <h2 id="kennismaking-titel">Zo verloopt de kennismaking</h2>
+      <ol class="stappen stappen--rij" style="margin-top: 2.5rem;">
+        <li><h3>U kiest online een moment</h3><p>In onze agenda ziet u meteen welke momenten vrij zijn. U krijgt een bevestiging per e-mail.</p></li>
+        <li><h3>We maken kennis</h3><p>Ongeveer een uur bij u thuis of in uw stalling, of een halfuur aan de telefoon. We bekijken samen uw wagens.</p></li>
+        <li><h3>U krijgt een voorstel</h3><p>Een plan op maat, met een duidelijke prijs. U beslist in alle rust.</p></li>
+      </ol>
+      <p style="margin-top: 2.5rem;"><a class="knop" href={afspraak.pagina}>{afspraak.knop}</a></p>
+    </div>
+  </section>
+
+  <section class="sectie" aria-labelledby="faq-titel">
+    <div class="wrap funnel">
+      <h2 id="faq-titel">Veelgestelde vragen</h2>
+      <dl class="faq">
+        {p.vragen.map((v) => <div><dt>{v.vraag}</dt><dd>{v.antwoord}</dd></div>)}
+      </dl>
+      <h2>Verder lezen</h2>
+      <ul class="verder">
+        {p.links.map((l) => <li><a href={l.href}>{l.label}</a></li>)}
+      </ul>
+    </div>
+  </section>
+
+  <section class="sectie sectie--groen" aria-labelledby="slot-titel">
+    <div class="wrap">
+      <h2 id="slot-titel">Zullen we kennismaken?</h2>
+      <p class="intro">Kies zelf een moment dat u past. Liever eerst een vraag stellen? Bel of stuur ons een bericht.</p>
+      <div class="knoppen">
+        <a class="knop knop--groot" href={afspraak.pagina}>{afspraak.knop}</a>
+        <a class="knop knop--groot knop--tweede" href={whatsappHref} rel="noopener"><WhatsAppIcoon />{whatsappKnopTekst}</a>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<script type="application/ld+json" set:html={JSON.stringify(kruimels)} />
+<script type="application/ld+json" set:html={JSON.stringify(dienst)} />
+<script type="application/ld+json" set:html={JSON.stringify(faq)} />
+
+<style>
+  .kruimelpad { font-size: 0.95rem; margin-bottom: 1.25rem; color: var(--kleur-tekst-zacht); }
+  .kruimelpad a { display: inline-block; padding-block: 0.4rem; }
+  .paginakop h1 { max-width: 24ch; }
+  .kop__knoppen { margin-top: 2rem; }
+  .kop__klein { margin-top: 0.75rem; font-size: 1rem; color: var(--kleur-tekst-zacht); }
+  .funnel { max-width: 46rem; }
+  .funnel h2 { font-size: clamp(1.45rem, 2.6vw, 1.85rem); margin-top: 2.5rem; }
+  .funnel section:first-child h2, .funnel > h2:first-child { margin-top: 0; }
+  .funnel ul { padding-left: 1.25rem; }
+  .funnel li { margin-bottom: 0.5rem; }
+  .faq { margin: 0; max-width: none; }
+  .faq > div { padding-block: 1rem; border-top: 1px solid var(--kleur-lijn); }
+  .faq > div:last-child { border-bottom: 1px solid var(--kleur-lijn); }
+  .faq dt { font-family: var(--font-titel); font-size: 1.2rem; color: var(--kleur-accent); margin-bottom: 0.35rem; }
+  .faq dd { margin: 0; }
+  @media (max-width: 47.99em) { .kop__knoppen .knop, .sectie--groen .knop { width: 100%; justify-content: center; } }
+</style>
