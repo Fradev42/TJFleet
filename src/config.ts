@@ -162,11 +162,11 @@ export const partners: { naam: string; soort: string; logo: string }[] = [];
 export const cookies = {
   googleTagId: 'G-59TRGMLMHR',
   /** false = alleen Google Analytics (statistieken). true = ook Google Ads: dan verschijnt de categorie "Marketing" in de banner. */
-  advertenties: false,
+  advertenties: true,
   /** Na hoeveel dagen we de bezoeker opnieuw om toestemming vragen. */
   bewaarDagen: 180,
   /** Verhoog dit getal als de categorieën of het beleid wezenlijk veranderen: iedereen krijgt de vraag dan opnieuw. */
-  versie: 1,
+  versie: 2,
   /** Cookietabel voor /cookiebeleid/, per categorie. */
   categorieen: [
     {
