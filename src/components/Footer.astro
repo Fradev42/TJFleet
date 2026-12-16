@@ -19,6 +19,7 @@ const jaar = new Date().getFullYear();
           <a href={whatsappHref} rel="noopener">{whatsappKnopTekst}</a><br />
           <a href={mailHref}>{site.email}</a>
         </address>
+        {site.profielen.length > 0 && <p class="sitefooter__profielen">Volg ons op {site.profielen.map((p, i) => <>{i > 0 && (i === site.profielen.length - 1 ? ' en ' : ', ')}<a href={p.url} rel="noopener">{p.naam}</a></>)}</p>}
       </div>
       <nav aria-label="Voettekst">
         <h2 class="sitefooter__kop">Pagina’s</h2>
@@ -61,6 +62,7 @@ const jaar = new Date().getFullYear();
 </script>
 
 <style>
+  .sitefooter__profielen { margin-top: 0.75rem; }
   .sitefooter__zus { font-size: 0.95rem; color: var(--kleur-tekst-zacht); }
   .sitefooter__tekstknop { margin: -1rem 0 1rem; max-width: none; }
   .sitefooter {
