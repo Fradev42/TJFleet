@@ -52,6 +52,17 @@ const { title, description, noindex, ogImage, ogImageAlt, ogType, artikel, waOnd
     <Footer />
     <MobileBar />
     <script is:inline>
+      // Bron van het eerste bezoek (enkel in deze browsersessie, geen cookie), meegestuurd met een online afspraak:
+      // zo zien we in de planning via welke pagina klanten binnenkomen. Bv. "google | /werkgebied/gent/".
+      (function () {
+        try {
+          if (sessionStorage.getItem('apex-bron')) return;
+          var q = new URLSearchParams(location.search);
+          var r = document.referrer ? new URL(document.referrer).hostname.replace(/^www\./, '') : '';
+          var bron = q.get('utm_source') || q.get('bron') || (r && r !== location.hostname.replace(/^www\./, '') ? r.split('.').slice(-2, -1)[0] || r : 'direct');
+          sessionStorage.setItem('apex-bron', (bron + ' | ' + location.pathname).slice(0, 180));
+        } catch (e) {}
+      })();
       // WhatsApp-bericht met de context van deze pagina, zodat we meteen weten waarover het gaat.
       (function () {
         var onderwerp = document.body.getAttribute('data-wa-onderwerp');

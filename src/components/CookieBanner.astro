@@ -172,7 +172,7 @@ const instellingen = { id: cookies.googleTagId.trim(), dagen: cookies.bewaarDage
     const soort = link.href.startsWith('tel:') ? 'telefoon_klik' : link.href.startsWith('mailto:') ? 'email_klik' : 'whatsapp_klik';
     gtag('event', soort, { link_url: link.href.split('?')[0], pagina: location.pathname });
   });
-  if (location.pathname === '/contact/bedankt/' && document.referrer.includes('/contact')) {
+  if (location.pathname === '/contact/bedankt/' && /\/(contact|afspraak)\//.test(document.referrer)) {
     gtag('event', 'generate_lead', { formulier: 'kennismaking' });
   }
 

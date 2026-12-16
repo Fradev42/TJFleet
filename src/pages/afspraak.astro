@@ -1,0 +1,313 @@
+---
+/**
+ * /afspraak/: online een kennismaking plannen, rechtstreeks in de agenda van het team.
+ * Stap 1 soort gesprek, stap 2 dag en uur, stap 3 gegevens. De vrije momenten komen van de gedeelde
+ * agenda met APEX Detailing (config.ts → afspraak.api). Werkt die niet, dan verschijnt het gewone
+ * kennismakingsformulier. Zonder JavaScript: link naar /contact/.
+ */
+import Base from '../layouts/Base.astro';
+import Contactformulier from '../components/Contactformulier.astro';
+import WhatsAppIcoon from '../components/WhatsAppIcoon.astro';
+import { site, afspraak, telHref, whatsappHref, whatsappKnopTekst } from '../config';
+
+const interesses = [
+  ['verzorging', 'Verzorging en rijklaar houden'],
+  ['onderhoud', 'Onderhoud en keuring opvolgen'],
+  ['restauratie', 'Restauratie via specialisten'],
+  ['papieren', 'Verzekering, inschrijving en LEZ'],
+  ['transport', 'Transport'],
+  ['dossier', 'Een dossier per wagen'],
+  ['alles', 'Het volledige beheer van mijn collectie'],
+];
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'WebPage',
+  name: 'Plan uw kennismaking',
+  url: new URL(afspraak.pagina, site.url).href,
+  potentialAction: {
+    '@type': 'ScheduleAction',
+    name: 'Kosteloze kennismaking plannen',
+    target: new URL(afspraak.pagina, site.url).href,
+  },
+};
+---
+<Base
+  title="Plan uw kennismaking"
+  description="Kies zelf een moment voor een kosteloze kennismaking, bij u thuis of telefonisch. In heel Oost- en West-Vlaanderen. Meteen bevestigd."
+  waOnderwerp="een kennismaking"
+>
+  <header class="paginakop">
+    <div class="wrap">
+      <span class="bovenschrift">Kennismaking</span>
+      <h1>Plan uw kennismaking</h1>
+      <p class="intro">Kies zelf een moment. Wij komen bij u thuis of in uw stalling langs, of we bellen u. Kosteloos en vrijblijvend, en meteen bevestigd.</p>
+    </div>
+  </header>
+
+  <section class="sectie" aria-label="Afspraak plannen">
+    <div class="wrap afspraak">
+      <div class="afspraak__hoofd">
+        <noscript>
+          <div class="kaart melding">
+            <p>Om online een moment te kiezen is JavaScript nodig. U kunt ons ook <a href={telHref}>bellen op {site.telefoon.weergave}</a> of <a href="/contact/">een kennismaking aanvragen</a>, dan bellen wij u terug.</p>
+          </div>
+        </noscript>
+
+        <p class="planner__laden" data-laden>De agenda wordt geladen…</p>
+
+        <form class="planner" data-planner data-api={afspraak.api} hidden novalidate>
+          <!-- Stap 1 -->
+          <fieldset class="stap" data-stap="1">
+            <legend class="stap__kop"><span class="stap__nr" aria-hidden="true">1</span> Hoe maken we kennis?</legend>
+            <div class="keuzes">
+              <label class="keuze">
+                <input type="radio" name="soort" value="thuis" checked />
+                <span class="keuze__titel">Bij u thuis of in uw stalling</span>
+                <span class="keuze__tekst">Ongeveer een uur. We bekijken samen uw wagens en de plek waar ze staan.</span>
+              </label>
+              <label class="keuze">
+                <input type="radio" name="soort" value="telefoon" />
+                <span class="keuze__titel">Telefonisch</span>
+                <span class="keuze__tekst">Ongeveer een halfuur. Handig als u eerst wilt aftasten.</span>
+              </label>
+            </div>
+          </fieldset>
+
+          <!-- Stap 2 -->
+          <fieldset class="stap" data-stap="2">
+            <legend class="stap__kop"><span class="stap__nr" aria-hidden="true">2</span> Kies een dag en een uur</legend>
+            <p class="hint">Maandag tot vrijdag. Liever op zaterdag of op een ander moment? <a href={telHref}>Bel ons</a>.</p>
+            <div class="dagen" data-dagen role="group" aria-label="Beschikbare dagen"></div>
+            <button type="button" class="knop knop--tweede knop--klein" data-meer-dagen hidden>Toon meer dagen</button>
+            <div class="uren-blok" data-uren-blok hidden>
+              <p class="uren-kop" data-uren-kop></p>
+              <div class="uren" data-uren role="group" aria-label="Beschikbare uren"></div>
+            </div>
+            <p class="veld__fout" data-fout-moment hidden>Kies eerst een dag en een uur.</p>
+          </fieldset>
+
+          <!-- Stap 3 -->
+          <fieldset class="stap" data-stap="3">
+            <legend class="stap__kop"><span class="stap__nr" aria-hidden="true">3</span> Uw gegevens</legend>
+            <p class="formulier__samenvatting" role="alert" tabindex="-1" data-samenvatting hidden></p>
+
+            <div class="lokaas" aria-hidden="true">
+              <label for="a-website">Laat dit veld leeg</label>
+              <input id="a-website" name="website" type="text" tabindex="-1" autocomplete="off" />
+            </div>
+
+            <div class="velden">
+              <div class="veld">
+                <label for="a-naam">Uw naam <span class="verplicht">(verplicht)</span></label>
+                <input id="a-naam" name="naam" type="text" autocomplete="name" maxlength="120" aria-describedby="a-naam-fout" />
+                <p class="veld__fout" id="a-naam-fout" hidden></p>
+              </div>
+              <div class="veld">
+                <label for="a-telefoon">Telefoonnummer <span class="verplicht">(verplicht)</span></label>
+                <input id="a-telefoon" name="telefoon" type="tel" autocomplete="tel" inputmode="tel" maxlength="40" aria-describedby="a-telefoon-fout" />
+                <p class="veld__fout" id="a-telefoon-fout" hidden></p>
+              </div>
+              <div class="veld">
+                <label for="a-email">E-mailadres <span class="verplicht">(verplicht)</span></label>
+                <p class="hint" id="a-email-hint">Hierop krijgt u de bevestiging.</p>
+                <input id="a-email" name="email" type="email" autocomplete="email" maxlength="160" aria-describedby="a-email-hint a-email-fout" />
+                <p class="veld__fout" id="a-email-fout" hidden></p>
+              </div>
+              <div class="veld">
+                <label for="a-gemeente" data-label-thuis="Adres waar de wagens staan" data-label-telefoon="Uw gemeente">Adres waar de wagens staan <span class="verplicht">(verplicht)</span></label>
+                <p class="hint" id="a-gemeente-hint" data-hint-thuis="Straat, huisnummer en gemeente." data-hint-telefoon="Zo weten we wie van ons het dichtst bij u woont.">Straat, huisnummer en gemeente.</p>
+                <input id="a-gemeente" name="gemeente" type="text" autocomplete="street-address" maxlength="160" aria-describedby="a-gemeente-hint a-gemeente-fout" />
+                <p class="veld__fout" id="a-gemeente-fout" hidden></p>
+              </div>
+              <div class="veld">
+                <label for="a-aantal">Hoeveel wagens hebt u? <span class="verplicht">(verplicht)</span></label>
+                <select id="a-aantal" name="aantal" aria-describedby="a-aantal-fout">
+                  <option value="">Maak een keuze</option>
+                  <option value="1">1 wagen</option>
+                  <option value="2-5">2 tot 5 wagens</option>
+                  <option value="6-10">6 tot 10 wagens</option>
+                  <option value="10+">Meer dan 10 wagens</option>
+                </select>
+                <p class="veld__fout" id="a-aantal-fout" hidden></p>
+              </div>
+              <div class="veld">
+                <label for="a-wagens">Welke wagens?</label>
+                <p class="hint" id="a-wagens-hint">Bijvoorbeeld merk, model en bouwjaar. Mag u ook leeg laten.</p>
+                <input id="a-wagens" name="wagens" type="text" maxlength="300" aria-describedby="a-wagens-hint" />
+              </div>
+              <fieldset class="veld veld--groep">
+                <legend>Waarvoor wilt u ons spreken?</legend>
+                <div class="vinkjes">
+                  {interesses.map(([waarde, label]) => (
+                    <label class="vinkje"><input type="checkbox" name="interesse" value={waarde} /> {label}</label>
+                  ))}
+                </div>
+              </fieldset>
+              <div class="veld">
+                <label for="a-herkomst">Hoe kent u ons?</label>
+                <select id="a-herkomst" name="herkomst">
+                  <option value="">Zeg ik liever niet</option>
+                  <option value="google">Via Google</option>
+                  <option value="google-maps">Via Google Maps</option>
+                  <option value="via-iemand">Via iemand die u kent</option>
+                  <option value="kaartje">Via een visitekaartje</option>
+                  <option value="sociale-media">Via sociale media</option>
+                  <option value="anders">Anders</option>
+                </select>
+              </div>
+              <div class="veld">
+                <label for="a-boodschap">Nog iets dat we moeten weten?</label>
+                <textarea id="a-boodschap" name="boodschap" rows="4" maxlength="2000"></textarea>
+              </div>
+            </div>
+          </fieldset>
+
+          <div class="overzicht kaart" data-overzicht hidden>
+            <p class="overzicht__kop">Uw kennismaking</p>
+            <p class="overzicht__tekst" data-overzicht-tekst></p>
+          </div>
+
+          <p class="formulier__fout" role="alert" data-fout hidden></p>
+
+          <button class="knop knop--groot" type="submit" data-verstuur>Bevestig mijn kennismaking</button>
+          <p class="formulier__privacy">Kosteloos en vrijblijvend. Wij gebruiken uw gegevens alleen voor deze afspraak. Lees onze <a href="/privacy/">privacyverklaring</a>.</p>
+        </form>
+
+        <div class="gelukt kaart" data-gelukt tabindex="-1" hidden>
+          <p class="bovenschrift">Bevestigd</p>
+          <h2>Uw kennismaking staat ingepland</h2>
+          <p class="gelukt__moment" data-gelukt-moment></p>
+          <p data-gelukt-mail></p>
+          <p class="gelukt__agenda-kop">Zet ze in uw agenda</p>
+          <div class="knoppen">
+            <a class="knop" data-ics href="#">Apple Agenda of Outlook</a>
+            <a class="knop knop--tweede" data-google href="#" target="_blank" rel="noopener">Google Agenda</a>
+          </div>
+          <p class="klein">Past het toch niet? Antwoord op de bevestigingsmail of bel ons op <a href={telHref}>{site.telefoon.weergave}</a>.</p>
+          <p><a href="/gids/">Ondertussen alvast lezen: onze gidsen voor eigenaars</a></p>
+        </div>
+
+        <div class="reserve" data-reserve hidden>
+          <div class="kaart melding">
+            <p><strong>De online agenda is even niet bereikbaar.</strong> Laat hieronder uw gegevens achter, dan bellen wij u binnen één werkdag terug om een moment af te spreken. Of bel ons meteen op <a href={telHref}>{site.telefoon.weergave}</a>.</p>
+          </div>
+          <Contactformulier />
+        </div>
+      </div>
+
+      <aside class="afspraak__zij" aria-label="Wat u mag verwachten">
+        <div class="kaart">
+          <h2 class="zij__kop">Wat u mag verwachten</h2>
+          <ul class="vinklijst">
+            <li>Een gesprek met een van de oprichters, die daarna uw vaste aanspreekpunt wordt.</li>
+            <li>We overlopen uw wagens, wat u zelf wilt blijven doen en wat u uit handen wilt geven.</li>
+            <li>Daarna krijgt u een voorstel op maat.</li>
+            <li>Geen kosten en geen verplichting. Wij verkopen niets ter plaatse.</li>
+          </ul>
+          <h2 class="zij__kop">Liever eerst even praten?</h2>
+          <div class="knoppen knoppen--stapel">
+            <a class="knop knop--tweede" href={telHref}>Bel {site.telefoon.weergave}</a>
+            <a class="knop knop--tweede" href={whatsappHref} rel="noopener"><WhatsAppIcoon />{whatsappKnopTekst}</a>
+          </div>
+          <p class="klein">Wij werken in heel {site.regioTekst}. <a href="/werkgebied/">Bekijk ons werkgebied</a>.</p>
+        </div>
+      </aside>
+    </div>
+  </section>
+</Base>
+
+<script type="application/ld+json" set:html={JSON.stringify(schema)} />
+
+<script>
+  import { planner } from '../lib/afspraak-planner';
+  planner();
+</script>
+
+<style>
+  .afspraak { display: grid; gap: 3rem; }
+  .afspraak > * { min-width: 0; }
+  @media (min-width: 60em) { .afspraak { grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 4rem; align-items: start; } .afspraak__zij { position: sticky; top: 1.5rem; } }
+
+  .planner { display: grid; gap: 2.5rem; max-width: 42rem; }
+  .planner p { margin: 0; }
+  .planner__laden { color: var(--kleur-tekst-zacht); }
+  .stap { border: 0; padding: 0; margin: 0; min-width: 0; display: grid; gap: 1rem; }
+  .stap__kop { font-family: var(--font-titel); font-size: clamp(1.35rem, 2.4vw, 1.65rem); color: var(--kleur-accent); padding: 0; margin-bottom: 1rem; display: flex; align-items: center; gap: 0.75rem; }
+  .stap__nr { display: inline-grid; place-items: center; width: 2.1rem; height: 2.1rem; flex: none; border-radius: 50%; background: var(--kleur-accent); color: #fff; font-family: var(--font-tekst); font-size: 1rem; font-weight: 700; }
+
+  .keuzes { display: grid; gap: 1rem; }
+  @media (min-width: 40em) { .keuzes { grid-template-columns: 1fr 1fr; } }
+  .keuze { position: relative; display: grid; gap: 0.35rem; padding: 1.25rem 1.25rem 1.25rem 3.25rem; background: var(--kleur-wit); border: 2px solid var(--kleur-lijn-sterk); border-radius: var(--radius); cursor: pointer; }
+  .keuze:hover { border-color: var(--kleur-accent); }
+  .keuze input { position: absolute; left: 1.1rem; top: 1.4rem; width: 1.3rem; height: 1.3rem; accent-color: var(--kleur-accent); margin: 0; }
+  .keuze:has(input:checked) { border-color: var(--kleur-accent); box-shadow: inset 0 0 0 1px var(--kleur-accent); background: #f3f1ea; }
+  .keuze:has(input:focus-visible) { outline: 3px solid var(--kleur-focus); outline-offset: 2px; }
+  .keuze__titel { font-weight: 700; color: var(--kleur-accent); }
+  .keuze__tekst { font-size: 1rem; color: var(--kleur-tekst-zacht); }
+
+  .hint { font-size: 1rem; color: var(--kleur-tekst-zacht); }
+  .dagen { display: grid; grid-template-columns: repeat(auto-fill, minmax(6.5rem, 1fr)); gap: 0.6rem; }
+  .uren { display: grid; grid-template-columns: repeat(auto-fill, minmax(5rem, 1fr)); gap: 0.6rem; }
+  :global(.dag), :global(.uur) { font: inherit; min-height: 3.25rem; padding: 0.5rem; background: var(--kleur-wit); color: var(--kleur-accent); border: 1.5px solid var(--kleur-lijn-sterk); border-radius: var(--radius); cursor: pointer; line-height: 1.2; }
+  :global(.dag) { display: grid; gap: 0.1rem; text-align: center; }
+  :global(.dag__wd) { font-size: 0.85rem; font-weight: 650; text-transform: uppercase; letter-spacing: 0.06em; color: var(--kleur-tekst-zacht); }
+  :global(.dag__dm) { font-weight: 700; }
+  :global(.dag):hover:not(:disabled), :global(.uur):hover { border-color: var(--kleur-accent); }
+  :global(.dag)[aria-pressed='true'], :global(.uur)[aria-pressed='true'] { background: var(--kleur-accent); color: #fff; border-color: var(--kleur-accent); }
+  :global(.dag)[aria-pressed='true'] :global(.dag__wd) { color: #e9dcc7; }
+  :global(.dag):disabled { cursor: not-allowed; background: transparent; color: var(--kleur-tekst-zacht); border-style: dashed; opacity: 0.7; }
+  :global(.dag):disabled :global(.dag__dm) { text-decoration: line-through; font-weight: 400; }
+  :global(.dag):focus-visible, :global(.uur):focus-visible { outline: 3px solid var(--kleur-focus); outline-offset: 2px; }
+  .knop--klein { min-height: 2.75rem; font-size: 1rem; padding-inline: 1.2rem; justify-self: start; }
+  .uren-blok { display: grid; gap: 0.75rem; margin-top: 0.5rem; }
+  .uren-kop { font-weight: 650; }
+
+  .velden { display: grid; gap: 1.5rem; }
+  .veld { display: flex; flex-direction: column; gap: 0.35rem; }
+  .veld--groep { border: 0; padding: 0; margin: 0; min-width: 0; }
+  .veld--groep legend { font-weight: 650; padding: 0; margin-bottom: 0.5rem; }
+  label, .veld > label { font-weight: 650; }
+  .vinkjes { display: grid; gap: 0.5rem; }
+  @media (min-width: 40em) { .vinkjes { grid-template-columns: 1fr 1fr; } }
+  .vinkje { display: flex; gap: 0.6rem; align-items: flex-start; font-weight: 400; cursor: pointer; padding-block: 0.3rem; }
+  .vinkje input { width: 1.25rem; height: 1.25rem; margin-top: 0.25rem; flex: none; accent-color: var(--kleur-accent); }
+  .verplicht { font-weight: 400; color: var(--kleur-accent-2); }
+  .velden input:not([type=checkbox]), .velden select, .velden textarea {
+    font: inherit; font-size: max(1rem, 18px); color: var(--kleur-tekst); background: var(--kleur-wit);
+    border: 1.5px solid var(--kleur-lijn-sterk); border-radius: var(--radius); padding: 0.75rem 0.9rem; min-height: 3.25rem; width: 100%;
+  }
+  .velden textarea { resize: vertical; min-height: 7rem; }
+  .velden input:focus-visible, .velden select:focus-visible, .velden textarea:focus-visible { outline: 3px solid var(--kleur-focus); outline-offset: 1px; border-color: var(--kleur-accent); }
+  .velden [aria-invalid='true'] { border-color: var(--kleur-accent-2); border-width: 2px; }
+  .veld__fout { font-weight: 600; color: var(--kleur-accent-2); }
+  .veld__fout::before { content: '⚠ '; }
+  .formulier__samenvatting, .formulier__fout { padding: 1rem 1.25rem; border-left: 4px solid var(--kleur-accent-2); background: #f6e9e7; }
+  .formulier__samenvatting:focus { outline: none; }
+  .formulier__privacy { font-size: 1rem; color: var(--kleur-tekst-zacht); }
+  .planner .knop--groot { justify-self: start; }
+  .planner .knop:disabled { opacity: 0.8; cursor: wait; }
+  @media (max-width: 47.99em) { .planner .knop--groot { justify-self: stretch; } }
+  .lokaas { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+
+  .overzicht { border-left: 4px solid var(--kleur-accent); }
+  .overzicht__kop { font-size: 0.85rem; font-weight: 650; letter-spacing: 0.1em; text-transform: uppercase; color: var(--kleur-tekst-zacht); }
+  .overzicht__tekst { font-family: var(--font-titel); font-size: 1.25rem; color: var(--kleur-accent); }
+
+  .gelukt { max-width: 42rem; border-top: 4px solid var(--kleur-accent); }
+  .gelukt:focus { outline: none; }
+  .gelukt h2 { margin-top: 0.25rem; }
+  .gelukt__moment { font-family: var(--font-titel); font-size: 1.3rem; color: var(--kleur-accent); }
+  .gelukt__agenda-kop { font-weight: 650; margin-top: 1.5rem; }
+  .gelukt .knoppen { margin-bottom: 1.5rem; }
+  .klein { font-size: 1rem; color: var(--kleur-tekst-zacht); }
+  .melding { border-left: 4px solid var(--kleur-accent-2); margin-bottom: 2rem; }
+  .melding p { margin: 0; }
+
+  .zij__kop { font-family: var(--font-tekst); font-size: 0.9rem; font-weight: 650; letter-spacing: 0.1em; text-transform: uppercase; color: var(--kleur-tekst); margin: 1.75rem 0 0.75rem; }
+  .zij__kop:first-child { margin-top: 0; }
+  .vinklijst { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.75rem; }
+  .vinklijst li { position: relative; padding-left: 1.75rem; }
+  .vinklijst li::before { content: '✓'; position: absolute; left: 0; font-weight: 700; color: var(--kleur-accent); }
+  .knoppen--stapel { flex-direction: column; align-items: stretch; }
+  .knoppen--stapel .knop { justify-content: center; }
+</style>

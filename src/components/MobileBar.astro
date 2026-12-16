@@ -1,13 +1,13 @@
 ---
-import { telHref, whatsappHref, whatsappKnopTekst } from '../config';
+import { telHref, whatsappHref, whatsappKnopTekst, afspraak } from '../config';
 import WhatsAppIcoon from './WhatsAppIcoon.astro';
-// Op de contactpagina zelf geen knop "Contact": die linkt naar dezelfde pagina.
-const opContact = Astro.url.pathname.startsWith('/contact');
+// Op de afspraakpagina zelf geen knop "Afspraak": die linkt naar dezelfde pagina.
+const opContact = Astro.url.pathname.startsWith(afspraak.pagina);
 ---
 <div class={`mobiele-balk${opContact ? ' mobiele-balk--twee' : ''}`} role="navigation" aria-label="Snel contact">
   <a class="mobiele-balk__knop mobiele-balk__knop--bel" href={telHref}>Bel ons</a>
   <a class="mobiele-balk__knop" href={whatsappHref} rel="noopener" aria-label={whatsappKnopTekst}><WhatsAppIcoon />WhatsApp</a>
-  {!opContact && <a class="mobiele-balk__knop" href="/contact/">Contact</a>}
+  {!opContact && <a class="mobiele-balk__knop mobiele-balk__knop--afspraak" href={afspraak.pagina}>Afspraak</a>}
 </div>
 
 <script>

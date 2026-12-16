@@ -1,7 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import Contactformulier from '../../components/Contactformulier.astro';
-import { site, telHref, mailHref, whatsappHref, whatsappKnopTekst, vestigingRegels, zetelTekst } from '../../config';
+import { site, telHref, mailHref, whatsappHref, whatsappKnopTekst, vestigingRegels, zetelTekst, afspraak } from '../../config';
 import DetailingVerwijzing from '../../components/DetailingVerwijzing.astro';
 ---
 <Base
@@ -34,7 +34,12 @@ import DetailingVerwijzing from '../../components/DetailingVerwijzing.astro';
   <section class="sectie" aria-labelledby="formulier-titel">
     <div class="wrap contact">
       <div>
-        <h2 id="formulier-titel">Kennismaking aanvragen</h2>
+        <div class="kaart online">
+          <h2 class="online__titel">Liever meteen zelf een moment kiezen?</h2>
+          <p>In onze online agenda ziet u welke momenten vrij zijn. Bij u thuis of telefonisch, en meteen bevestigd.</p>
+          <a class="knop" href={afspraak.pagina}>{afspraak.knop}</a>
+        </div>
+        <h2 id="formulier-titel">Of laat u terugbellen</h2>
         <Contactformulier />
       </div>
       <aside class="contact__info" aria-label="Adres en bereikbaarheid">
@@ -88,6 +93,8 @@ import DetailingVerwijzing from '../../components/DetailingVerwijzing.astro';
   .contactlijn__waarde--wa { font-size: clamp(1.3rem, 3vw, 1.8rem); }
   .contactlijn__waarde--mail { font-size: clamp(1.3rem, 3vw, 1.8rem); overflow-wrap: anywhere; }
 
+  .online { margin-bottom: 3rem; border-left: 4px solid var(--kleur-accent); }
+  .online__titel { font-size: clamp(1.35rem, 2.4vw, 1.65rem); margin-top: 0; }
   .contact { display: grid; gap: 3rem; }
   .contact > * { min-width: 0; }
   @media (min-width: 56em) { .contact { grid-template-columns: 1.5fr 1fr; gap: 4rem; align-items: start; } }

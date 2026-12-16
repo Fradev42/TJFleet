@@ -3,6 +3,7 @@ import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import BelBlok from '../components/BelBlok.astro';
 import werkplaats from '../assets/images/werkplaats.jpg';
+import { afspraak } from '../config';
 
 const diensten = [
   {
@@ -161,7 +162,7 @@ const faqSchema = {
         <h2 id="prijs-titel">Wat kost het?</h2>
         <p class="nota">U krijgt na de kennismaking een vaste prijs op maat, zonder verrassingen. Het eerste gesprek is kosteloos.</p>
         <p>Geen twee collecties zijn gelijk. Daarom maken we het voorstel pas na een eerste gesprek, afgestemd op het aantal wagens, hun toestand en wat u zelf wilt blijven doen.</p>
-        <p><a class="knop" href="/contact/">Kennismaking aanvragen</a></p>
+        <p><a class="knop" href={afspraak.pagina}>{afspraak.knop}</a></p>
       </div>
     </div>
   </section>

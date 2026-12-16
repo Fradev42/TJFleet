@@ -241,3 +241,17 @@ export const zustermerk = {
   url: 'https://apexdetailing.be/?bron=collection-care',
   afspraakUrl: 'https://apexdetailing.be/afspraak/?bron=collection-care',
 };
+
+/**
+ * Online afspraakpagina /afspraak/ (16 december 2026): kennismaking bij u thuis of telefonisch, rechtstreeks
+ * in de gedeelde agenda van het team (dezelfde als APEX Detailing, zichtbaar in apexdetailing.be/beheer/).
+ * De vrije momenten en het inplannen lopen via de API van APEX Detailing (CORS, enkel voor deze site).
+ * Lokaal testen met een andere API: PUBLIC_AFSPRAAK_API=http://localhost:8788/api/cc npm run build
+ * Werkt de agenda niet, dan toont de pagina het gewone kennismakingsformulier van /contact/.
+ */
+export const afspraak = {
+  pagina: '/afspraak/',
+  api: (import.meta.env?.PUBLIC_AFSPRAAK_API as string | undefined) || 'https://apexdetailing.be/api/cc',
+  /** Tekst van de knoppen die naar de afspraakpagina leiden, overal dezelfde. */
+  knop: 'Plan een kennismaking',
+};
