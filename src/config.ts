@@ -162,11 +162,13 @@ export const partners: { naam: string; soort: string; logo: string }[] = [];
 export const cookies = {
   googleTagId: 'G-59TRGMLMHR',
   /** false = alleen Google Analytics (statistieken). true = ook Google Ads: dan verschijnt de categorie "Marketing" in de banner. */
-  advertenties: false,
+  advertenties: true,
+  /** Google Ads (account 409-055-3368): tag-ID en conversielabel "Afspraak Collection Care". Enkel gebruikt als advertenties true is. */
+  googleAds: { id: 'AW-18011519566', afspraakLabel: 'bAZ3CPHG4M0dEM70x4xD' },
   /** Na hoeveel dagen we de bezoeker opnieuw om toestemming vragen. */
   bewaarDagen: 180,
   /** Verhoog dit getal als de categorieën of het beleid wezenlijk veranderen: iedereen krijgt de vraag dan opnieuw. */
-  versie: 1,
+  versie: 2,
   /** Cookietabel voor /cookiebeleid/, per categorie. */
   categorieen: [
     {

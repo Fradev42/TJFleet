@@ -10,7 +10,8 @@
  */
 import { cookies, actieveCategorieen } from '../config';
 const keuzes = actieveCategorieen.filter((c) => !c.altijdAan);
-const instellingen = { id: cookies.googleTagId.trim(), dagen: cookies.bewaarDagen, versie: cookies.versie, advertenties: cookies.advertenties };
+const instellingen = { id: cookies.googleTagId.trim(), dagen: cookies.bewaarDagen, versie: cookies.versie, advertenties: cookies.advertenties,
+  ads: cookies.advertenties ? cookies.googleAds.id : '', adsAfspraak: cookies.advertenties ? `${cookies.googleAds.id}/${cookies.googleAds.afspraakLabel}` : '' };
 ---
 <script is:inline define:vars={{ instellingen }}>
   // Consent Mode v2: standaard alles geweigerd, vóór er ook maar iets van Google geladen wordt.
@@ -61,7 +62,7 @@ const instellingen = { id: cookies.googleTagId.trim(), dagen: cookies.bewaarDage
 <script>
   type Keuze = { versie: number; datum: number; statistieken: boolean; marketing: boolean };
   const SLEUTEL = 'apex-cookiekeuze';
-  const cfg = (window as any).__apexCookies as { id: string; dagen: number; versie: number; advertenties: boolean };
+  const cfg = (window as any).__apexCookies as { id: string; dagen: number; versie: number; advertenties: boolean; ads: string; adsAfspraak: string };
   const gtag = (...args: unknown[]) => (window as any).gtag(...args);
   const banner = document.getElementById('cookiebanner') as HTMLElement;
   const keuzesForm = document.getElementById('cookiebanner-keuzes') as HTMLFormElement;
@@ -90,6 +91,7 @@ const instellingen = { id: cookies.googleTagId.trim(), dagen: cookies.bewaarDage
       s.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(cfg.id)}`;
       gtag('js', new Date());
       gtag('config', cfg.id);
+      if (cfg.ads) gtag('config', cfg.ads);
     }
     document.head.appendChild(s);
   };
@@ -174,6 +176,7 @@ const instellingen = { id: cookies.googleTagId.trim(), dagen: cookies.bewaarDage
   });
   if (location.pathname === '/contact/bedankt/' && /\/(contact|afspraak)\//.test(document.referrer)) {
     gtag('event', 'generate_lead', { formulier: 'kennismaking' });
+    if (cfg.adsAfspraak) gtag('event', 'conversion', { send_to: cfg.adsAfspraak });
   }
 
   const bestaand = lees();

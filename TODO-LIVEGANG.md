@@ -100,7 +100,7 @@ Nog te doen door de eigenaars:
 
 ## ✅ 9b. Google Analytics 4 (2 december 2026)
 
-- **Property:** `apexcollectioncare.be` in het account Frades, Measurement ID `G-59TRGMLMHR` (in `cookies.googleTagId`, `src/config.ts`). Zonder Google Ads: `cookies.advertenties` staat op `false`.
+- **Property:** `apexcollectioncare.be` in het account Frades, Measurement ID `G-59TRGMLMHR` (in `cookies.googleTagId`, `src/config.ts`). Sinds 16 december 2026 met Google Ads: `cookies.advertenties` staat op `true` en `cookies.versie` op 2, zodat iedereen opnieuw gevraagd wordt. De banner toont dan ook de categorie Marketing (`_gcl_au`). Conversie in Google Ads (account 409-055-3368) = de GA4-gebeurtenis `generate_lead`, geïmporteerd.
 - **Instellingen in Analytics:** Google signals uit, gedetailleerde locatie- en apparaatgegevens uit voor de EU, bewaartermijn 14 maanden, geen koppeling met Ads, wel met Search Console. Enhanced measurement: paginaweergaven, scrolls, uitgaande klikken, formulierinteracties en bestanddownloads.
 - **Op de site:** de cookiebanner vraagt alleen toestemming voor statistieken. Getest op 2 december 2026: vóór een keuze en na weigeren gaat er geen enkele aanvraag naar Google; na aanvaarden wordt alleen `analytics_storage` toegestaan, de advertentietoestemmingen blijven geweigerd. Lighthouse blijft 99–100 met de banner.
 - **Privacyverklaring en cookiebeleid** vermelden Google Analytics, het doel en de rechtsgrond (toestemming). Datum: 2 december 2026.
