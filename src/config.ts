@@ -45,6 +45,7 @@ export const site = {
 
   /**
    * Vestigingen zoals ze op de site getoond worden (zonder straat en huisnummer).
+   * De vestiging in Sint-Eloois-Winkel is sinds 16 december 2026 ook de maatschappelijke zetel (site.adres).
    */
   vestigingen: [
     { gemeente: 'Zwijnaarde', postcode: '9052', provincie: 'Oost-Vlaanderen' },
@@ -52,13 +53,13 @@ export const site = {
   ],
 
   /**
-   * Volledig adres van de maatschappelijke zetel (wettelijke vermelding, WER):
+   * Volledig adres van de maatschappelijke zetel (wettelijke vermelding, WER), adreswijziging 16 december 2026:
    * getoond in de footer, op /contact/ en in de privacyverklaring.
    */
   adres: {
-    straat: 'Eedstraat 42A',
-    postcode: '9052',
-    gemeente: 'Zwijnaarde',
+    straat: 'Kapelstraat 38',
+    postcode: '8880',
+    gemeente: 'Sint-Eloois-Winkel',
     land: 'België',
     /** Landcode voor schema.org. */
     landCode: 'BE',
@@ -69,8 +70,8 @@ export const site = {
 
   /** Ondernemingsnummer, bv. 'BE 0123.456.789'. */
   btwNummer: 'BE 1022.876.282',
-  /** Rechtspersonenregister (WER): de ondernemingsrechtbank van de maatschappelijke zetel. */
-  rpr: 'RPR Gent, afdeling Gent',
+  /** Rechtspersonenregister (WER): de ondernemingsrechtbank van de maatschappelijke zetel (Ledegem: Gent, afdeling Kortrijk). */
+  rpr: 'RPR Gent, afdeling Kortrijk',
   /**
    * Officiële profielen van het bedrijf elders, voor schema.org (sameAs). Helpt Google om site en profielen te koppelen.
    * Vul aan zodra ze bestaan, bv. de LinkedIn-bedrijfspagina of de link "Delen" van het Google Bedrijfsprofiel.

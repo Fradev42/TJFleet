@@ -71,14 +71,12 @@ Nog te doen door de eigenaars:
 ## ✅ 7. RPR-vermelding (5 november 2026)
 
 - "RPR Gent, afdeling Gent" staat nu in de footer, op /contact/ (blok "Gegevens") en in de privacyverklaring. De waarde staat op één plek: `site.rpr` in `src/config.ts`.
-- Afgeleid uit de maatschappelijke zetel in Zwijnaarde (Gent). Wijkt de KBO of de oprichtingsakte af, pas dan alleen `site.rpr` aan.
+- Afgeleid uit de maatschappelijke zetel. Sinds de adreswijziging van 16 december 2026 (Kapelstraat 38, 8880 Sint-Eloois-Winkel, gemeente Ledegem) is dat **RPR Gent, afdeling Kortrijk**. Kijk dit na op het KBO-uittreksel zodra de zetelwijziging daar staat; wijkt het af, pas dan alleen `site.rpr` aan.
 
-## 🟠 8. Straatadres van de vestiging in Sint-Eloois-Winkel
+## ✅ 8. Straatadres van de vestiging in Sint-Eloois-Winkel (16 december 2026)
 
-- **Wat:** het straatadres van de tweede vestiging, voor de JSON-LD (`location`).
-- **Geblokkeerd door:** het adres is niet bekend, en de eigenaars moeten beslissen of het publiek mag.
-- **Al gedaan:** de vestiging staat al als `Place` in de JSON-LD, met postcode en gemeente.
-- **Daarna:** in `src/config.ts` bij `vestigingen` een `straat` toevoegen, en in `src/components/SEO.astro` (`location` → `address`) `streetAddress: v.straat` toevoegen.
+- Simon gaf het adres door: **Kapelstraat 38, 8880 Sint-Eloois-Winkel**. Het is sinds 16 december 2026 ook de maatschappelijke zetel (`site.adres` in `src/config.ts`), dus het staat in de footer, op /contact/, in de privacyverklaring en als `address` in de JSON-LD.
+- De andere vestiging (Zwijnaarde) blijft als `Place` in de JSON-LD, zonder straat.
 
 ## ✅ 9. Auteur per gids (afgerond op 4 november 2026)
 
