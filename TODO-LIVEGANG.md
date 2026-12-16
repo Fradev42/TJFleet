@@ -19,7 +19,7 @@ Nog te doen door de eigenaars:
 - [ ] 🔑 **Duur nakijken**: 90 minuten voor een kennismaking aan huis en 30 minuten telefonisch, plus 30 minuten buffer ervoor en erna. Aanpassen in de repo apex-detailing, `src/lib/merken.js`.
 - [ ] 🔑 **Eén testafspraak** maken op www.apexcollectioncare.be/afspraak/ en ze daarna annuleren in /beheer/ (dan krijgt u ook de annuleringsmail te zien).
 - [ ] De nieuwe pagina's laten indexeren in Google Search Console (sitemap opnieuw indienen).
-- [ ] Zwijnaarde als tweede vestiging: klopt dat nog? (Staat nog in de footer en op /werkgebied/.)
+- [x] Zwijnaarde is geen vestiging meer (Simon, 16 december 2026): weggehaald uit footer, contact, home, over ons, werkgebied en JSON-LD.
 
 ## 🔴 0. Uit de funnelaudit van 10 december 2026
 
@@ -89,7 +89,7 @@ Nog te doen door de eigenaars:
 ## ✅ 8. Straatadres van de vestiging in Sint-Eloois-Winkel (16 december 2026)
 
 - Simon gaf het adres door: **Kapelstraat 38, 8880 Sint-Eloois-Winkel**. Het is sinds 16 december 2026 ook de maatschappelijke zetel (`site.adres` in `src/config.ts`), dus het staat in de footer, op /contact/, in de privacyverklaring en als `address` in de JSON-LD.
-- De andere vestiging (Zwijnaarde) blijft als `Place` in de JSON-LD, zonder straat.
+- Zwijnaarde is sinds 16 december 2026 geen vestiging meer en staat nergens meer op de site.
 
 ## ✅ 9. Auteur per gids (afgerond op 4 november 2026)
 

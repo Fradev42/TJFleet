@@ -48,7 +48,6 @@ export const site = {
    * De vestiging in Sint-Eloois-Winkel is sinds 16 december 2026 ook de maatschappelijke zetel (site.adres).
    */
   vestigingen: [
-    { gemeente: 'Zwijnaarde', postcode: '9052', provincie: 'Oost-Vlaanderen' },
     { gemeente: 'Sint-Eloois-Winkel', postcode: '8880', provincie: 'West-Vlaanderen' },
   ],
 
