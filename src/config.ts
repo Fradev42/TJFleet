@@ -73,9 +73,13 @@ export const site = {
   rpr: 'RPR Gent, afdeling Kortrijk',
   /**
    * Officiële profielen van het bedrijf elders, voor schema.org (sameAs). Helpt Google om site en profielen te koppelen.
-   * Vul aan zodra ze bestaan, bv. de LinkedIn-bedrijfspagina of de link "Delen" van het Google Bedrijfsprofiel.
+   * Ook getoond in de footer. Handles gekozen 16 december 2026. Het Google Bedrijfsprofiel komt erbij na de verificatie (link "Delen").
    */
-  profielen: [] as string[],
+  profielen: [
+    { naam: 'Instagram', url: 'https://www.instagram.com/apexcollectioncare/' },
+    { naam: 'Facebook', url: 'https://www.facebook.com/apexcollectioncare' },
+    { naam: 'LinkedIn', url: 'https://www.linkedin.com/company/apex-collection-care/' },
+  ] as { naam: string; url: string }[],
 
   /** Openingsuren voor schema.org (zaterdag op afspraak hoort hier bewust niet bij). */
   openingsuren: { dagen: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'], van: '09:00', tot: '18:00' },
