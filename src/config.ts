@@ -78,6 +78,7 @@ export const site = {
   profielen: [
     { naam: 'Instagram', url: 'https://www.instagram.com/apexcollectioncare/' },
     { naam: 'Facebook', url: 'https://www.facebook.com/apexcollectioncare' },
+    { naam: 'LinkedIn', url: 'https://www.linkedin.com/company/apex-collection-care/' },
   ] as { naam: string; url: string }[],
 
   /** Openingsuren voor schema.org (zaterdag op afspraak hoort hier bewust niet bij). */
