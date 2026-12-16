@@ -51,8 +51,8 @@ const schema = {
     addressLocality: site.adres.gemeente,
     addressCountry: site.adres.landCode,
   },
-  // Tweede vestiging, zonder straat zolang die niet bekend is.
-  location: site.vestigingen.slice(1).map((v) => ({
+  // Andere vestigingen dan de zetel (zonder straat, die publiceren we niet).
+  location: site.vestigingen.filter((v) => v.postcode !== site.adres.postcode).map((v) => ({
     '@type': 'Place',
     name: `${site.naam} ${v.gemeente}`,
     address: { '@type': 'PostalAddress', postalCode: v.postcode, addressLocality: v.gemeente, addressRegion: v.provincie, addressCountry: site.adres.landCode },
