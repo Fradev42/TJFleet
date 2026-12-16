@@ -241,6 +241,9 @@ export function planner() {
     kaart.focus();
     kaart.scrollIntoView({ behavior: 'smooth', block: 'start' });
     window.gtag?.('event', 'generate_lead', { formulier: 'afspraak', soort: soort() });
+    // Google Ads-conversie "Afspraak Collection Care" (enkel verstuurd als de bezoeker marketingcookies aanvaardde).
+    const ads = (window as any).__apexCookies?.adsAfspraak as string | undefined;
+    if (ads) window.gtag?.('event', 'conversion', { send_to: ads });
   }
 
   // Start: werkt de agenda? Anders meteen het gewone formulier.
