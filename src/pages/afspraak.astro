@@ -33,14 +33,14 @@ const schema = {
 ---
 <Base
   title="Plan uw kennismaking"
-  description="Kies zelf een moment voor een kosteloze kennismaking, bij u thuis of telefonisch. In heel Oost- en West-Vlaanderen. Meteen bevestigd."
+  description="Kies zelf een moment voor een kosteloze kennismaking, bij u thuis of telefonisch. In heel Oost- en West-Vlaanderen. Bevestigd per e-mail."
   waOnderwerp="een kennismaking"
 >
   <header class="paginakop">
     <div class="wrap">
       <span class="bovenschrift">Kennismaking</span>
       <h1>Plan uw kennismaking</h1>
-      <p class="intro">Kies zelf een moment. Wij komen bij u thuis of in uw stalling langs, of we bellen u. Kosteloos en vrijblijvend, en meteen bevestigd.</p>
+      <p class="intro">Kies zelf een moment. Wij komen bij u thuis of in uw stalling langs, of we bellen u. Kosteloos en vrijblijvend. Wij bevestigen uw afspraak binnen één werkdag.</p>
     </div>
   </header>
 
@@ -109,7 +109,7 @@ const schema = {
               </div>
               <div class="veld">
                 <label for="a-email">E-mailadres <span class="verplicht">(verplicht)</span></label>
-                <p class="hint" id="a-email-hint">Hierop krijgt u de bevestiging.</p>
+                <p class="hint" id="a-email-hint">Hierop krijgt u onze bevestiging.</p>
                 <input id="a-email" name="email" type="email" autocomplete="email" maxlength="160" aria-describedby="a-email-hint a-email-fout" />
                 <p class="veld__fout" id="a-email-fout" hidden></p>
               </div>
@@ -120,7 +120,7 @@ const schema = {
                 <p class="veld__fout" id="a-gemeente-fout" hidden></p>
               </div>
               <div class="veld">
-                <label for="a-aantal">Hoeveel wagens hebt u? <span class="verplicht">(verplicht)</span></label>
+                <label for="a-aantal">Hoeveel wagens hebt u? <span class="verplicht" data-enkel="thuis">(verplicht)</span></label>
                 <select id="a-aantal" name="aantal" aria-describedby="a-aantal-fout">
                   <option value="">Maak een keuze</option>
                   <option value="1">1 wagen</option>
@@ -130,10 +130,25 @@ const schema = {
                 </select>
                 <p class="veld__fout" id="a-aantal-fout" hidden></p>
               </div>
-              <div class="veld">
+              <div class="veld" data-enkel="thuis">
                 <label for="a-wagens">Welke wagens?</label>
                 <p class="hint" id="a-wagens-hint">Bijvoorbeeld merk, model en bouwjaar. Mag u ook leeg laten.</p>
                 <input id="a-wagens" name="wagens" type="text" maxlength="300" aria-describedby="a-wagens-hint" />
+              </div>
+              <div class="veld" data-enkel="thuis">
+                <label for="a-stalling">Waar staan de wagens?</label>
+                <select id="a-stalling" name="stalling">
+                  <option value="">Maak een keuze</option>
+                  <option value="thuis">Thuis, in een garage of schuur</option>
+                  <option value="extern">In een externe stalling</option>
+                  <option value="verspreid">Op verschillende plaatsen</option>
+                  <option value="buiten">Buiten of onder een carport</option>
+                </select>
+              </div>
+              <div class="veld" data-enkel="thuis">
+                <label for="a-toegang">Toegang en parkeren</label>
+                <p class="hint" id="a-toegang-hint">Bijvoorbeeld een poort, een code of waar wij kunnen parkeren.</p>
+                <input id="a-toegang" name="toegang" type="text" maxlength="200" aria-describedby="a-toegang-hint" />
               </div>
               <fieldset class="veld veld--groep">
                 <legend>Waarvoor wilt u ons spreken?</legend>
@@ -169,21 +184,17 @@ const schema = {
 
           <p class="formulier__fout" role="alert" data-fout hidden></p>
 
-          <button class="knop knop--groot" type="submit" data-verstuur>Bevestig mijn kennismaking</button>
-          <p class="formulier__privacy">Kosteloos en vrijblijvend. Wij gebruiken uw gegevens alleen voor deze afspraak. Lees onze <a href="/privacy/">privacyverklaring</a>.</p>
+          <button class="knop knop--groot" type="submit" data-verstuur>Vraag deze kennismaking aan</button>
+          <p class="formulier__privacy">Uw afspraak is definitief zodra wij ze per e-mail bevestigen, binnen één werkdag. Kosteloos en vrijblijvend. Wij gebruiken uw gegevens alleen voor deze afspraak. Lees onze <a href="/privacy/">privacyverklaring</a>.</p>
         </form>
 
         <div class="gelukt kaart" data-gelukt tabindex="-1" hidden>
-          <p class="bovenschrift">Bevestigd</p>
-          <h2>Uw kennismaking staat ingepland</h2>
+          <p class="bovenschrift">Aanvraag ontvangen</p>
+          <h2>Wij bevestigen uw kennismaking nog</h2>
           <p class="gelukt__moment" data-gelukt-moment></p>
           <p data-gelukt-mail></p>
-          <p class="gelukt__agenda-kop">Zet ze in uw agenda</p>
-          <div class="knoppen">
-            <a class="knop" data-ics href="#">Apple Agenda of Outlook</a>
-            <a class="knop knop--tweede" data-google href="#" target="_blank" rel="noopener">Google Agenda</a>
-          </div>
-          <p class="klein">Past het toch niet? Antwoord op de bevestigingsmail of bel ons op <a href={telHref}>{site.telefoon.weergave}</a>.</p>
+          <p>Uw afspraak is nog niet definitief. Wij kijken ze na en bevestigen ze binnen één werkdag. Tot dan houden wij dit moment voor u vrij.</p>
+          <p class="klein">Past het toch niet? Antwoord op de e-mail of bel ons op <a href={telHref}>{site.telefoon.weergave}</a>.</p>
           <p><a href="/gids/">Ondertussen alvast lezen: onze gidsen voor eigenaars</a></p>
         </div>
 
@@ -297,8 +308,6 @@ const schema = {
   .gelukt:focus { outline: none; }
   .gelukt h2 { margin-top: 0.25rem; }
   .gelukt__moment { font-family: var(--font-titel); font-size: 1.3rem; color: var(--kleur-accent); }
-  .gelukt__agenda-kop { font-weight: 650; margin-top: 1.5rem; }
-  .gelukt .knoppen { margin-bottom: 1.5rem; }
   .klein { font-size: 1rem; color: var(--kleur-tekst-zacht); }
   .melding { border-left: 4px solid var(--kleur-accent-2); margin-bottom: 2rem; }
   .melding p { margin: 0; }
