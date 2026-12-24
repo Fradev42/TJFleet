@@ -10,14 +10,14 @@ Legende: 🔴 blokkerend voor livegang · 🟠 belangrijk · 🟢 kleiner
 
 ## 🟠 00. Online afspraken en landingspagina's (16 december 2026)
 
-- `/afspraak/`: bezoekers plannen zelf een kosteloze kennismaking (bij u thuis, 90 minuten in de agenda, of telefonisch, 30 minuten), rechtstreeks in de agenda van het team. Dat is dezelfde agenda als APEX Detailing: de afspraken staan in apexdetailing.be/beheer/ (bruin gekleurd) en in het agenda-abonnement. Een detailingbeurt maakt dat moment dus ook onbeschikbaar voor een kennismaking, en omgekeerd.
+- `/afspraak/`: bezoekers plannen zelf een kosteloze kennismaking (bij u thuis, 90 minuten in de agenda, of online via video, 30 minuten), rechtstreeks in de agenda van het team. Dat is dezelfde agenda als APEX Detailing: de afspraken staan in apexdetailing.be/beheer/ (bruin gekleurd) en in het agenda-abonnement. Een detailingbeurt maakt dat moment dus ook onbeschikbaar voor een kennismaking, en omgekeerd.
 - Alle knoppen "Kennismaking aanvragen" leiden nu naar `/afspraak/`. Het oude formulier op /contact/ blijft ("Of laat u terugbellen"), en verschijnt ook op /afspraak/ als de agenda niet bereikbaar is.
 - Nieuwe landingspagina's (inhoud in `src/data/funnel.ts`): 4 doelgroepen onder `/voor/` en 8 steden onder `/werkgebied/`.
 - Sinds 24 december 2026 is een afspraak pas definitief als het team ze bevestigt in apexdetailing.be/beheer/. De klant krijgt eerst een mail "nog te bevestigen" en daarna een mail "bevestigd". De site belooft dat binnen één werkdag. Aan huis vraagt het formulier ook waar de wagens staan en hoe we binnen raken; telefonisch vraagt het minder.
 - Mails: de klant krijgt ze van "APEX Collection Care <afspraken@send.apexdetailing.be>", met antwoordadres info@apexcollectioncare.be; het team krijgt een mail op info@apexcollectioncare.be.
 
 Nog te doen door de eigenaars:
-- [ ] 🔑 **Duur nakijken**: 90 minuten voor een kennismaking aan huis en 30 minuten telefonisch, plus 30 minuten buffer ervoor en erna. Aanpassen in de repo apex-detailing, `src/lib/merken.js`.
+- [ ] 🔑 **Duur nakijken**: 90 minuten voor een kennismaking aan huis en 30 minuten via video, plus 30 minuten buffer ervoor en erna. Aanpassen in de repo apex-detailing, `src/lib/merken.js`.
 - [ ] 🔑 **Eén testafspraak** maken op www.apexcollectioncare.be/afspraak/ en ze daarna annuleren in /beheer/ (dan krijgt u ook de annuleringsmail te zien).
 - [ ] De nieuwe pagina's laten indexeren in Google Search Console (sitemap opnieuw indienen).
 - [x] Zwijnaarde is geen vestiging meer (Simon, 16 december 2026): weggehaald uit footer, contact, home, over ons, werkgebied en JSON-LD.

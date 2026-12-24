@@ -19,7 +19,7 @@ const MELDINGEN: Record<string, string> = {
   naam: 'Vul uw naam in.',
   telefoon: 'Vul een telefoonnummer in waarop we u kunnen bereiken, bijvoorbeeld 0470 12 34 56.',
   email: 'Vul een geldig e-mailadres in. Hierop krijgt u onze bevestiging.',
-  gemeente: 'Vul in waar we moeten zijn (of uw gemeente bij een telefonische kennismaking).',
+  gemeente: 'Vul in waar we moeten zijn (of uw gemeente bij een kennismaking via video).',
   aantal: 'Kies hoeveel wagens u hebt.',
 };
 const SERVERFOUTEN: Record<string, string> = {
@@ -57,6 +57,7 @@ export function planner() {
   let vraag = 0;
 
   const soort = () => (form.querySelector<HTMLInputElement>('[name="soort"]:checked')?.value || 'thuis');
+  const soortNaam = () => (soort() === 'video' ? 'Kennismaking via video' : 'Kennismaking bij u thuis');
 
   function reserve() {
     laden.hidden = true;
@@ -74,8 +75,7 @@ export function planner() {
     const klaar = datum && start !== null;
     overzicht.hidden = !klaar;
     if (klaar) {
-      const wat = soort() === 'telefoon' ? 'Telefonische kennismaking' : 'Kennismaking bij u thuis';
-      overzichtTekst.textContent = `${wat}, ${langDatum(datum)} om ${uur(start!)}`;
+      overzichtTekst.textContent = `${soortNaam()}, ${langDatum(datum)} om ${uur(start!)}`;
     }
   }
 
@@ -151,8 +151,8 @@ export function planner() {
     const s = soort();
     const label = form.querySelector<HTMLLabelElement>('label[for="a-gemeente"]')!;
     const hint = document.getElementById('a-gemeente-hint')!;
-    label.firstChild!.textContent = `${label.dataset[s === 'thuis' ? 'labelThuis' : 'labelTelefoon']} `;
-    hint.textContent = hint.dataset[s === 'thuis' ? 'hintThuis' : 'hintTelefoon']!;
+    label.firstChild!.textContent = `${label.dataset[s === 'thuis' ? 'labelThuis' : 'labelVideo']} `;
+    hint.textContent = hint.dataset[s === 'thuis' ? 'hintThuis' : 'hintVideo']!;
     form.querySelectorAll<HTMLElement>('[data-enkel]').forEach((el) => { el.hidden = el.dataset.enkel !== s; });
     veld('gemeente').autocomplete = s === 'thuis' ? 'street-address' : 'address-level2';
   }
@@ -232,7 +232,7 @@ export function planner() {
     form.hidden = true;
     const kaart = $('[data-gelukt]');
     kaart.hidden = false;
-    if (b) $('[data-gelukt-moment]').textContent = `${soort() === 'telefoon' ? 'Telefonische kennismaking' : 'Kennismaking bij u thuis'}, ${langDatum(b.datum)} om ${uur(b.start)}`;
+    if (b) $('[data-gelukt-moment]').textContent = `${soortNaam()}, ${langDatum(b.datum)} om ${uur(b.start)}`;
     $('[data-gelukt-mail]').textContent = data.mail
       ? `U krijgt nu een e-mail met uw aanvraag op ${veld('email').value.trim()}, en een tweede e-mail zodra uw afspraak bevestigd is. Kijk ook even in uw spam.`
       : 'We bellen of mailen u nog om het moment te bevestigen.';
