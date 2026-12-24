@@ -1,6 +1,6 @@
 /**
  * Browserkant van /afspraak/: vrije dagen en uren ophalen uit de gedeelde agenda (API van APEX Detailing,
- * zie config.ts → afspraak) en de kennismaking inplannen. Geen cookies; enkel de bron van het eerste
+ * zie config.ts → afspraak) en de kennismaking aanvragen (het team bevestigt ze daarna). Geen cookies; enkel de bron van het eerste
  * bezoek uit sessionStorage (zie Base.astro), zodat we weten via welke pagina klanten binnenkomen.
  */
 import { telefoonGeldig, emailGeldig } from './formulier-logica.js';
@@ -18,7 +18,7 @@ const uur = (m: number) => `${Math.floor(m / 60)}:${String(m % 60).padStart(2, '
 const MELDINGEN: Record<string, string> = {
   naam: 'Vul uw naam in.',
   telefoon: 'Vul een telefoonnummer in waarop we u kunnen bereiken, bijvoorbeeld 0470 12 34 56.',
-  email: 'Vul een geldig e-mailadres in. Hierop krijgt u de bevestiging.',
+  email: 'Vul een geldig e-mailadres in. Hierop krijgt u onze bevestiging.',
   gemeente: 'Vul in waar we moeten zijn (of uw gemeente bij een telefonische kennismaking).',
   aantal: 'Kies hoeveel wagens u hebt.',
 };
@@ -153,6 +153,7 @@ export function planner() {
     const hint = document.getElementById('a-gemeente-hint')!;
     label.firstChild!.textContent = `${label.dataset[s === 'thuis' ? 'labelThuis' : 'labelTelefoon']} `;
     hint.textContent = hint.dataset[s === 'thuis' ? 'hintThuis' : 'hintTelefoon']!;
+    form.querySelectorAll<HTMLElement>('[data-enkel]').forEach((el) => { el.hidden = el.dataset.enkel !== s; });
     veld('gemeente').autocomplete = s === 'thuis' ? 'street-address' : 'address-level2';
   }
 
@@ -162,7 +163,7 @@ export function planner() {
     if (!telefoonGeldig(veld('telefoon').value.trim())) f.push('telefoon');
     if (!emailGeldig(veld('email').value.trim())) f.push('email');
     if (!veld('gemeente').value.trim()) f.push('gemeente');
-    if (!(form.querySelector<HTMLSelectElement>('[name="aantal"]')!).value) f.push('aantal');
+    if (soort() === 'thuis' && !(form.querySelector<HTMLSelectElement>('[name="aantal"]')!).value) f.push('aantal');
     return f;
   }
 
@@ -203,18 +204,18 @@ export function planner() {
     const invoer = {
       soort: soort(), datum, start,
       naam: fd.get('naam'), telefoon: fd.get('telefoon'), email: fd.get('email'), gemeente: fd.get('gemeente'),
-      aantal: fd.get('aantal'), wagens: fd.get('wagens'), interesse: fd.getAll('interesse'), boodschap: fd.get('boodschap'),
+      aantal: fd.get('aantal'), wagens: fd.get('wagens'), stalling: fd.get('stalling'), toegang: fd.get('toegang'), interesse: fd.getAll('interesse'), boodschap: fd.get('boodschap'),
       herkomst: fd.get('herkomst'), website: fd.get('website'), bron,
     };
     knop.disabled = true;
-    knop.textContent = 'Bezig met inplannen…';
+    knop.textContent = 'Bezig met versturen…';
     try {
       const res = await fetch(`${api}/boeken`, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(invoer) });
       const data = await res.json().catch(() => ({}));
       if (res.ok && data.ok) return gelukt(data);
       if (Array.isArray(data.fouten) && data.fouten.length) toonFouten(data.fouten);
       else {
-        fout.textContent = SERVERFOUTEN[data.fout] || 'Het inplannen is niet gelukt. Probeer het opnieuw, of bel ons.';
+        fout.textContent = SERVERFOUTEN[data.fout] || 'Het versturen is niet gelukt. Probeer het opnieuw, of bel ons.';
         fout.hidden = false;
         if (data.fout === 'moment-niet-meer-vrij') kiesDag(datum);
       }
@@ -223,21 +224,18 @@ export function planner() {
       fout.hidden = false;
     }
     knop.disabled = false;
-    knop.textContent = 'Bevestig mijn kennismaking';
+    knop.textContent = 'Vraag deze kennismaking aan';
   });
 
-  function gelukt(data: { blokken?: { datum: string; start: number }[]; mail?: boolean; agenda?: { ics: string; google: string } }) {
+  function gelukt(data: { blokken?: { datum: string; start: number }[]; mail?: boolean }) {
     const b = data.blokken?.[0];
     form.hidden = true;
     const kaart = $('[data-gelukt]');
     kaart.hidden = false;
     if (b) $('[data-gelukt-moment]').textContent = `${soort() === 'telefoon' ? 'Telefonische kennismaking' : 'Kennismaking bij u thuis'}, ${langDatum(b.datum)} om ${uur(b.start)}`;
     $('[data-gelukt-mail]').textContent = data.mail
-      ? `U krijgt zo een bevestiging per e-mail op ${veld('email').value.trim()}. Kijk ook even in uw spam.`
+      ? `U krijgt nu een e-mail met uw aanvraag op ${veld('email').value.trim()}, en een tweede e-mail zodra uw afspraak bevestigd is. Kijk ook even in uw spam.`
       : 'We bellen of mailen u nog om het moment te bevestigen.';
-    const ics = $<HTMLAnchorElement>('[data-ics]');
-    const google = $<HTMLAnchorElement>('[data-google]');
-    if (data.agenda) { ics.href = data.agenda.ics; google.href = data.agenda.google; } else { ics.parentElement!.hidden = true; }
     kaart.focus();
     kaart.scrollIntoView({ behavior: 'smooth', block: 'start' });
     window.gtag?.('event', 'generate_lead', { formulier: 'afspraak', soort: soort() });
