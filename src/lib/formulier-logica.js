@@ -3,6 +3,9 @@
  * (functions/api/kennismaking.js) en de tests (tests/formulier.test.mjs).
  * Geen Cloudflare- of Astro-specifieke code: puur inlezen, controleren en de e-mailtekst opbouwen.
  */
+import { telefoonGeldig, emailGeldig, isSpam, eenRegel, leesVelden } from '../huisstijl/formulier-basis.js';
+
+export { telefoonGeldig, emailGeldig, isSpam };
 
 export const VELDEN = {
   naam: 'Naam',
@@ -29,22 +32,8 @@ export const KEUZES = {
 };
 
 /** Zet FormData om naar een gewoon object met opgeschoonde, ingekorte tekst. */
-export function leesFormulier(formData) {
-  const gegevens = {};
-  for (const veld of Object.keys(VELDEN)) {
-    const waarde = formData.get(veld);
-    let tekst = typeof waarde === 'string' ? waarde.replace(/\r\n?/g, '\n') : '';
-    // Enkel de boodschap mag uit meerdere regels bestaan.
-    if (veld !== 'boodschap') tekst = tekst.replace(/\n+/g, ' ');
-    gegevens[veld] = tekst.trim().slice(0, MAX[veld]);
-  }
-  const lokaas = formData.get('website');
-  gegevens._lokaas = typeof lokaas === 'string' ? lokaas : '';
-  return gegevens;
-}
+export const leesFormulier = (formData) => leesVelden(formData, Object.keys(VELDEN), MAX);
 
-export const telefoonGeldig = (t) => /^[0-9+()./\s-]{8,40}$/.test(t) && (t.match(/\d/g) || []).length >= 8;
-export const emailGeldig = (e) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e);
 
 /** Geeft de namen van de velden met een fout terug; leeg = in orde. */
 export function controleer(g) {
@@ -55,11 +44,6 @@ export function controleer(g) {
   for (const [veld, lijst] of Object.entries(KEUZES)) if (!lijst.includes(g[veld])) fouten.push(veld);
   return fouten;
 }
-
-/** Spam: het onzichtbare lokaasveld is ingevuld. */
-export const isSpam = (g) => g._lokaas.trim() !== '';
-
-const eenRegel = (t) => t.replace(/[\r\n]+/g, ' ');
 
 /** Bouwt onderwerp en tekst van de e-mail. */
 export function bouwEmail(g) {

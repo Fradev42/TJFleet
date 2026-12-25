@@ -16,13 +16,13 @@ npm run preview    # bekijk de gebouwde site lokaal
 
 ## 2. Gegevens en teksten aanpassen
 
-**Bedrijfsgegevens** — alles staat in één bestand: `src/config.ts`
+**Gedeeld met de andere APEX-applicaties** — kleuren, adres, btw-nummer, telefoon en e-mail komen uit de repo `apex-detailing`, map `huisstijl/` (zie de README daar). Wijzig ze daar, niet hier: `npm test` faalt als een gegenereerd blok met de hand is aangepast.
+
+**Overige gegevens** — alles staat in één bestand: `src/config.ts`
 
 | Wat | Waar in `src/config.ts` |
 |---|---|
 | Naam, ondertitel | `site.naam`, `site.baseline` |
-| Telefoon (getoond + link) | `site.telefoon.weergave` en `site.telefoon.link` (formaat `+3292345678`) |
-| E-mail, adres, BTW-nr. | `site.email`, `site.adres`, `site.btwNummer` |
 | Openingsuren (tekst / schema.org) | `site.bereikbaarheid` / `site.openingsuren` |
 | Team (naam, rol, LinkedIn): auteurs van de gidsen, niet getoond op Over ons | `team` |
 | Webadres: de enige plek met het domein (canonicals, sitemap, robots, JSON-LD) | `site.url` |
