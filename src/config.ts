@@ -1,10 +1,13 @@
 /**
  * ─────────────────────────────────────────────────────────────
- *  ALLE BEDRIJFSGEGEVENS STAAN HIER.
+ *  GEGEVENS VAN DEZE SITE.
+ *  Wat voor alle APEX-merken gelijk is (adres, btw, telefoon) komt uit de repo apex-detailing, huisstijl/bron.mjs.
  *  Pas dit bestand aan; de rest van de site leest het automatisch.
  *  Wat er nog moet gebeuren voor de livegang: zie TODO-LIVEGANG.md.
  * ─────────────────────────────────────────────────────────────
  */
+
+import { bedrijf, merk } from './huisstijl/bedrijf.js';
 
 export const site = {
   /** Naam van de dienst, zoals ze overal op de site verschijnt. */
@@ -31,17 +34,12 @@ export const site = {
    * Het enige telefoonnummer op de site, hetzelfde als op de visitekaartjes van beide merken
    * (beslist 9 december 2026). Telefoon en WhatsApp gebruiken hetzelfde nummer.
    */
-  telefoon: {
-    /** Zoals het nummer getoond wordt (zoals op het visitekaartje). */
-    weergave: '0495 81 60 07',
-    /** Internationaal formaat zonder spaties, voor de tel:-link. Bv. '+3292345678'. */
-    link: '+32495816007',
-  },
+  telefoon: bedrijf.telefoon,
 
   /** WhatsApp-nummer, internationaal zonder + of spaties. */
-  whatsapp: '32495816007',
+  whatsapp: bedrijf.whatsapp,
 
-  email: 'info@apexcollectioncare.be',
+  email: merk.email,
 
   /**
    * Vestigingen zoals ze op de site getoond worden (zonder straat en huisnummer).
@@ -55,22 +53,15 @@ export const site = {
    * Volledig adres van de maatschappelijke zetel (wettelijke vermelding, WER), adreswijziging 16 december 2026:
    * getoond in de footer, op /contact/ en in de privacyverklaring.
    */
-  adres: {
-    straat: 'Kapelstraat 38',
-    postcode: '8880',
-    gemeente: 'Sint-Eloois-Winkel',
-    land: 'België',
-    /** Landcode voor schema.org. */
-    landCode: 'BE',
-  },
+  adres: bedrijf.adres,
 
   /** Juridische naam van de onderneming, getoond bij het adres en het ondernemingsnummer. */
-  juridischeNaam: 'Frades BV',
+  juridischeNaam: bedrijf.juridischeNaam,
 
   /** Ondernemingsnummer, bv. 'BE 0123.456.789'. */
-  btwNummer: 'BE 1022.876.282',
+  btwNummer: bedrijf.btwNummer,
   /** Rechtspersonenregister (WER): de ondernemingsrechtbank van de maatschappelijke zetel (Ledegem: Gent, afdeling Kortrijk). */
-  rpr: 'RPR Gent, afdeling Kortrijk',
+  rpr: bedrijf.rpr,
   /**
    * Officiële profielen van het bedrijf elders, voor schema.org (sameAs). Helpt Google om site en profielen te koppelen.
    * Ook getoond in de footer. Handles gekozen 16 december 2026. Het Google Bedrijfsprofiel komt erbij na de verificatie (link "Delen").
