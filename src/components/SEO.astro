@@ -1,5 +1,6 @@
 ---
 import { site, team } from '../config';
+import { bedrijfsSchema, websiteSchema } from '../huisstijl/schema.js';
 import { standaardDeelafbeelding } from '../lib/deelafbeelding';
 
 interface Props {
@@ -22,28 +23,9 @@ const canonical = new URL(Astro.url.pathname, Astro.site ?? site.url).href;
 const ogUrl = new URL(ogImage, Astro.site ?? site.url).href;
 const volledigeTitel = `${title} | ${site.naam}`;
 
-// Helpt Google om de sitenaam correct te tonen in de zoekresultaten.
-const website = {
-  '@context': 'https://schema.org',
-  '@type': 'WebSite',
-  '@id': `${site.url}/#website`,
-  name: site.naam,
-  url: `${site.url}/`,
-  inLanguage: 'nl-BE',
-  publisher: { '@id': `${site.url}/#bedrijf` },
-};
-
-const schema = {
-  '@context': 'https://schema.org',
-  '@type': 'LocalBusiness',
-  '@id': `${site.url}/#bedrijf`,
-  name: site.naam,
-  legalName: site.juridischeNaam,
+const schema = bedrijfsSchema(site, {
   description: 'Onafhankelijk beheer en verzorging van oldtimers en exclusieve wagens: onderhoud, reiniging met wax of coating, keuring, verzekering, transport en een volledig dossier per wagen.',
-  url: site.url,
-  telephone: site.telefoon.link,
-  email: site.email,
-  vatID: site.btwNummer,
+  logo: new URL('/apple-touch-icon.png', site.url).href,
   image: new URL(standaardDeelafbeelding, Astro.site ?? site.url).href,
   address: {
     '@type': 'PostalAddress',
@@ -58,22 +40,14 @@ const schema = {
     name: `${site.naam} ${v.gemeente}`,
     address: { '@type': 'PostalAddress', postalCode: v.postcode, addressLocality: v.gemeente, addressRegion: v.provincie, addressCountry: site.adres.landCode },
   })) } : {}),
-  openingHoursSpecification: [{
-    '@type': 'OpeningHoursSpecification',
-    dayOfWeek: site.openingsuren.dagen,
-    opens: site.openingsuren.van,
-    closes: site.openingsuren.tot,
-  }],
   areaServed: site.regio.map((r) => ({ '@type': 'AdministrativeArea', name: r })),
   knowsLanguage: ['nl', 'fr', 'en'],
   employee: team.map((p) => ({ '@type': 'Person', name: p.naam, sameAs: [p.linkedin] })),
-  ...(site.profielen.length ? { sameAs: site.profielen.map((p) => p.url) } : {}),
-};
+});
 ---
 <title>{volledigeTitel}</title>
 <meta name="description" content={description} />
-<link rel="canonical" href={canonical} />
-{noindex && <meta name="robots" content="noindex, follow" />}
+{noindex ? <meta name="robots" content="noindex, follow" /> : <link rel="canonical" href={canonical} />}
 
 <meta property="og:type" content={ogType} />
 {artikel && <meta property="article:published_time" content={artikel.gepubliceerd} />}
@@ -90,4 +64,4 @@ const schema = {
 <meta name="twitter:card" content="summary_large_image" />
 
 <script type="application/ld+json" set:html={JSON.stringify(schema)} />
-{Astro.url.pathname === '/' && <script type="application/ld+json" set:html={JSON.stringify(website)} />}
+{Astro.url.pathname === '/' && <script type="application/ld+json" set:html={JSON.stringify(websiteSchema(site))} />}
