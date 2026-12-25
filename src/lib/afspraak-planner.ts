@@ -19,7 +19,7 @@ const MELDINGEN: Record<string, string> = {
   naam: 'Vul uw naam in.',
   telefoon: 'Vul een telefoonnummer in waarop we u kunnen bereiken, bijvoorbeeld 0470 12 34 56.',
   email: 'Vul een geldig e-mailadres in. Hierop krijgt u onze bevestiging.',
-  gemeente: 'Vul in waar we moeten zijn (of uw gemeente bij een kennismaking via video).',
+  gemeente: 'Vul het adres in waar de wagens staan.',
   aantal: 'Kies hoeveel wagens u hebt.',
 };
 const SERVERFOUTEN: Record<string, string> = {
@@ -56,8 +56,6 @@ export function planner() {
   let start: number | null = null;
   let vraag = 0;
 
-  const soort = () => (form.querySelector<HTMLInputElement>('[name="soort"]:checked')?.value || 'thuis');
-  const soortNaam = () => (soort() === 'video' ? 'Kennismaking via video' : 'Kennismaking bij u thuis');
 
   function reserve() {
     laden.hidden = true;
@@ -75,7 +73,7 @@ export function planner() {
     const klaar = datum && start !== null;
     overzicht.hidden = !klaar;
     if (klaar) {
-      overzichtTekst.textContent = `${soortNaam()}, ${langDatum(datum)} om ${uur(start!)}`;
+      overzichtTekst.textContent = `Kennismaking bij u thuis, ${langDatum(datum)} om ${uur(start!)}`;
     }
   }
 
@@ -101,7 +99,7 @@ export function planner() {
     werkOverzichtBij();
     dagenEl.textContent = 'Vrije dagen worden geladen…';
     try {
-      const data = await haal(`beschikbaarheid?soort=${soort()}`);
+      const data = await haal(`beschikbaarheid?soort=thuis`);
       if (nr !== vraag) return;
       dagen = data.dagen || [];
       if (!dagen.some((d) => d.vrij > 0)) {
@@ -124,7 +122,7 @@ export function planner() {
     urenEl.textContent = 'Uren worden geladen…';
     const nr = ++vraag;
     try {
-      const data = await haal(`beschikbaarheid?soort=${soort()}&datum=${d}`);
+      const data = await haal(`beschikbaarheid?soort=thuis&datum=${d}`);
       if (nr !== vraag) return;
       const starts: number[] = data.starts || [];
       if (!starts.length) { urenEl.textContent = 'Deze dag is intussen volzet. Kies een andere dag.'; return; }
@@ -147,23 +145,13 @@ export function planner() {
     }
   }
 
-  function zetSoortTeksten() {
-    const s = soort();
-    const label = form.querySelector<HTMLLabelElement>('label[for="a-gemeente"]')!;
-    const hint = document.getElementById('a-gemeente-hint')!;
-    label.firstChild!.textContent = `${label.dataset[s === 'thuis' ? 'labelThuis' : 'labelVideo']} `;
-    hint.textContent = hint.dataset[s === 'thuis' ? 'hintThuis' : 'hintVideo']!;
-    form.querySelectorAll<HTMLElement>('[data-enkel]').forEach((el) => { el.hidden = el.dataset.enkel !== s; });
-    veld('gemeente').autocomplete = s === 'thuis' ? 'street-address' : 'address-level2';
-  }
-
   function controleer() {
     const f: string[] = [];
     if (!veld('naam').value.trim()) f.push('naam');
     if (!telefoonGeldig(veld('telefoon').value.trim())) f.push('telefoon');
     if (!emailGeldig(veld('email').value.trim())) f.push('email');
     if (!veld('gemeente').value.trim()) f.push('gemeente');
-    if (soort() === 'thuis' && !(form.querySelector<HTMLSelectElement>('[name="aantal"]')!).value) f.push('aantal');
+    if (!(form.querySelector<HTMLSelectElement>('[name="aantal"]')!).value) f.push('aantal');
     return f;
   }
 
@@ -181,9 +169,6 @@ export function planner() {
     if (f.length) form.querySelector<HTMLElement>(`[name="${f[0]}"]`)?.focus();
   }
 
-  form.addEventListener('change', (e) => {
-    if ((e.target as HTMLInputElement).name === 'soort') { zetSoortTeksten(); laadDagen(); }
-  });
   meer.addEventListener('click', () => { toonAantal += 10; tekenDagen(); });
 
   form.addEventListener('submit', async (e) => {
@@ -202,7 +187,7 @@ export function planner() {
     let bron = '';
     try { bron = sessionStorage.getItem('apex-bron') || ''; } catch { /* privé-modus */ }
     const invoer = {
-      soort: soort(), datum, start,
+      soort: 'thuis', datum, start,
       naam: fd.get('naam'), telefoon: fd.get('telefoon'), email: fd.get('email'), gemeente: fd.get('gemeente'),
       aantal: fd.get('aantal'), wagens: fd.get('wagens'), stalling: fd.get('stalling'), toegang: fd.get('toegang'), interesse: fd.getAll('interesse'), boodschap: fd.get('boodschap'),
       herkomst: fd.get('herkomst'), website: fd.get('website'), bron,
@@ -232,20 +217,19 @@ export function planner() {
     form.hidden = true;
     const kaart = $('[data-gelukt]');
     kaart.hidden = false;
-    if (b) $('[data-gelukt-moment]').textContent = `${soortNaam()}, ${langDatum(b.datum)} om ${uur(b.start)}`;
+    if (b) $('[data-gelukt-moment]').textContent = `Kennismaking bij u thuis, ${langDatum(b.datum)} om ${uur(b.start)}`;
     $('[data-gelukt-mail]').textContent = data.mail
       ? `U krijgt nu een e-mail met uw aanvraag op ${veld('email').value.trim()}, en een tweede e-mail zodra uw afspraak bevestigd is. Kijk ook even in uw spam.`
       : 'We bellen of mailen u nog om het moment te bevestigen.';
     kaart.focus();
     kaart.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    window.gtag?.('event', 'generate_lead', { formulier: 'afspraak', soort: soort() });
+    window.gtag?.('event', 'generate_lead', { formulier: 'afspraak', soort: 'thuis' });
     // Google Ads-conversie "Afspraak Collection Care" (enkel verstuurd als de bezoeker marketingcookies aanvaardde).
     const ads = (window as any).__apexCookies?.adsAfspraak as string | undefined;
     if (ads) window.gtag?.('event', 'conversion', { send_to: ads });
   }
 
   // Start: werkt de agenda? Anders meteen het gewone formulier.
-  zetSoortTeksten();
   haal('beschikbaarheid?status')
     .then((s) => {
       if (!s.ok) throw new Error('niet ok');

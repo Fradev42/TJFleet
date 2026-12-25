@@ -1,7 +1,7 @@
 ---
 /**
  * /afspraak/: online een kennismaking plannen, rechtstreeks in de agenda van het team.
- * Stap 1 soort gesprek, stap 2 dag en uur, stap 3 gegevens. De vrije momenten komen van de gedeelde
+ * De kennismaking is altijd in persoon. Stap 1 dag en uur, stap 2 gegevens. De vrije momenten komen van de gedeelde
  * agenda met APEX Detailing (config.ts → afspraak.api). Werkt die niet, dan verschijnt het gewone
  * kennismakingsformulier. Zonder JavaScript: link naar /contact/.
  */
@@ -33,14 +33,14 @@ const schema = {
 ---
 <Base
   title="Plan uw kennismaking"
-  description="Kies zelf een moment voor een kosteloze kennismaking, bij u thuis of online via video. In heel Oost- en West-Vlaanderen. Bevestigd per e-mail."
+  description="Kies zelf een moment voor een kosteloze kennismaking, bij u thuis of in uw stalling. In heel Oost- en West-Vlaanderen. Bevestigd per e-mail."
   waOnderwerp="een kennismaking"
 >
   <header class="paginakop">
     <div class="wrap">
       <span class="bovenschrift">Kennismaking</span>
       <h1>Plan uw kennismaking</h1>
-      <p class="intro">Kies zelf een moment. Wij komen bij u thuis of in uw stalling langs, of we spreken elkaar online via video. Kosteloos en vrijblijvend. Wij bevestigen uw afspraak binnen één werkdag.</p>
+      <p class="intro">Kies zelf een moment. Wij komen bij u thuis of in uw stalling langs en bekijken samen uw wagens. Dat duurt ongeveer een uur. Kosteloos en vrijblijvend. Wij bevestigen uw afspraak binnen één werkdag.</p>
     </div>
   </header>
 
@@ -58,24 +58,7 @@ const schema = {
         <form class="planner" data-planner data-api={afspraak.api} hidden novalidate>
           <!-- Stap 1 -->
           <fieldset class="stap" data-stap="1">
-            <legend class="stap__kop"><span class="stap__nr" aria-hidden="true">1</span> Hoe maken we kennis?</legend>
-            <div class="keuzes">
-              <label class="keuze">
-                <input type="radio" name="soort" value="thuis" checked />
-                <span class="keuze__titel">Bij u thuis of in uw stalling</span>
-                <span class="keuze__tekst">Ongeveer een uur. We bekijken samen uw wagens en de plek waar ze staan.</span>
-              </label>
-              <label class="keuze">
-                <input type="radio" name="soort" value="video" />
-                <span class="keuze__titel">Online via video</span>
-                <span class="keuze__tekst">Ongeveer een halfuur. U krijgt de link per e-mail zodra wij de afspraak bevestigen.</span>
-              </label>
-            </div>
-          </fieldset>
-
-          <!-- Stap 2 -->
-          <fieldset class="stap" data-stap="2">
-            <legend class="stap__kop"><span class="stap__nr" aria-hidden="true">2</span> Kies een dag en een uur</legend>
+            <legend class="stap__kop"><span class="stap__nr" aria-hidden="true">1</span> Kies een dag en een uur</legend>
             <p class="hint">Maandag tot vrijdag. Liever op zaterdag of op een ander moment? <a href={telHref}>Bel ons</a>.</p>
             <div class="dagen" data-dagen role="group" aria-label="Beschikbare dagen"></div>
             <button type="button" class="knop knop--tweede knop--klein" data-meer-dagen hidden>Toon meer dagen</button>
@@ -86,9 +69,9 @@ const schema = {
             <p class="veld__fout" data-fout-moment hidden>Kies eerst een dag en een uur.</p>
           </fieldset>
 
-          <!-- Stap 3 -->
-          <fieldset class="stap" data-stap="3">
-            <legend class="stap__kop"><span class="stap__nr" aria-hidden="true">3</span> Uw gegevens</legend>
+          <!-- Stap 2 -->
+          <fieldset class="stap" data-stap="2">
+            <legend class="stap__kop"><span class="stap__nr" aria-hidden="true">2</span> Uw gegevens</legend>
             <p class="formulier__samenvatting" role="alert" tabindex="-1" data-samenvatting hidden></p>
 
             <div class="lokaas" aria-hidden="true">
@@ -114,13 +97,13 @@ const schema = {
                 <p class="veld__fout" id="a-email-fout" hidden></p>
               </div>
               <div class="veld">
-                <label for="a-gemeente" data-label-thuis="Adres waar de wagens staan" data-label-video="Uw gemeente">Adres waar de wagens staan <span class="verplicht">(verplicht)</span></label>
-                <p class="hint" id="a-gemeente-hint" data-hint-thuis="Straat, huisnummer en gemeente." data-hint-video="Zo weten we wie van ons het dichtst bij u woont.">Straat, huisnummer en gemeente.</p>
+                <label for="a-gemeente">Adres waar de wagens staan <span class="verplicht">(verplicht)</span></label>
+                <p class="hint" id="a-gemeente-hint">Straat, huisnummer en gemeente.</p>
                 <input id="a-gemeente" name="gemeente" type="text" autocomplete="street-address" maxlength="160" aria-describedby="a-gemeente-hint a-gemeente-fout" />
                 <p class="veld__fout" id="a-gemeente-fout" hidden></p>
               </div>
               <div class="veld">
-                <label for="a-aantal">Hoeveel wagens hebt u? <span class="verplicht" data-enkel="thuis">(verplicht)</span></label>
+                <label for="a-aantal">Hoeveel wagens hebt u? <span class="verplicht">(verplicht)</span></label>
                 <select id="a-aantal" name="aantal" aria-describedby="a-aantal-fout">
                   <option value="">Maak een keuze</option>
                   <option value="1">1 wagen</option>
@@ -130,12 +113,12 @@ const schema = {
                 </select>
                 <p class="veld__fout" id="a-aantal-fout" hidden></p>
               </div>
-              <div class="veld" data-enkel="thuis">
+              <div class="veld">
                 <label for="a-wagens">Welke wagens?</label>
                 <p class="hint" id="a-wagens-hint">Bijvoorbeeld merk, model en bouwjaar. Mag u ook leeg laten.</p>
                 <input id="a-wagens" name="wagens" type="text" maxlength="300" aria-describedby="a-wagens-hint" />
               </div>
-              <div class="veld" data-enkel="thuis">
+              <div class="veld">
                 <label for="a-stalling">Waar staan de wagens?</label>
                 <select id="a-stalling" name="stalling">
                   <option value="">Maak een keuze</option>
@@ -145,7 +128,7 @@ const schema = {
                   <option value="buiten">Buiten of onder een carport</option>
                 </select>
               </div>
-              <div class="veld" data-enkel="thuis">
+              <div class="veld">
                 <label for="a-toegang">Toegang en parkeren</label>
                 <p class="hint" id="a-toegang-hint">Bijvoorbeeld een poort, een code of waar wij kunnen parkeren.</p>
                 <input id="a-toegang" name="toegang" type="text" maxlength="200" aria-describedby="a-toegang-hint" />
@@ -246,15 +229,6 @@ const schema = {
   .stap__kop { font-family: var(--font-titel); font-size: clamp(1.35rem, 2.4vw, 1.65rem); color: var(--kleur-accent); padding: 0; margin-bottom: 1rem; display: flex; align-items: center; gap: 0.75rem; }
   .stap__nr { display: inline-grid; place-items: center; width: 2.1rem; height: 2.1rem; flex: none; border-radius: 50%; background: var(--kleur-accent); color: #fff; font-family: var(--font-tekst); font-size: 1rem; font-weight: 700; }
 
-  .keuzes { display: grid; gap: 1rem; }
-  @media (min-width: 40em) { .keuzes { grid-template-columns: 1fr 1fr; } }
-  .keuze { position: relative; display: grid; gap: 0.35rem; padding: 1.25rem 1.25rem 1.25rem 3.25rem; background: var(--kleur-wit); border: 2px solid var(--kleur-lijn-sterk); border-radius: var(--radius); cursor: pointer; }
-  .keuze:hover { border-color: var(--kleur-accent); }
-  .keuze input { position: absolute; left: 1.1rem; top: 1.4rem; width: 1.3rem; height: 1.3rem; accent-color: var(--kleur-accent); margin: 0; }
-  .keuze:has(input:checked) { border-color: var(--kleur-accent); box-shadow: inset 0 0 0 1px var(--kleur-accent); background: #f3f1ea; }
-  .keuze:has(input:focus-visible) { outline: 3px solid var(--kleur-focus); outline-offset: 2px; }
-  .keuze__titel { font-weight: 700; color: var(--kleur-accent); }
-  .keuze__tekst { font-size: 1rem; color: var(--kleur-tekst-zacht); }
 
   .hint { font-size: 1rem; color: var(--kleur-tekst-zacht); }
   .dagen { display: grid; grid-template-columns: repeat(auto-fill, minmax(6.5rem, 1fr)); gap: 0.6rem; }
