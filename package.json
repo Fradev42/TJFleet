@@ -7,7 +7,7 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "test": "node scripts/huisstijl-controle.mjs && node tests/formulier.test.mjs",
+    "test": "node scripts/huisstijl-controle.mjs && node tests/huisstijl.test.mjs && node tests/formulier.test.mjs",
     "dev:functions": "npm run build && wrangler pages dev dist --binding MAIL_DRYRUN=1",
     "og": "node scripts/og-kaarten.mjs",
     "controle": "node scripts/controle.mjs",
