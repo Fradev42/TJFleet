@@ -248,7 +248,7 @@ export const zustermerk = {
 };
 
 /**
- * Online afspraakpagina /afspraak/ (16 december 2026): kennismaking bij u thuis of telefonisch, rechtstreeks
+ * Online afspraakpagina /afspraak/ (16 december 2026): kennismaking bij u thuis of online via video, rechtstreeks
  * in de gedeelde agenda van het team (dezelfde als APEX Detailing, zichtbaar in apexdetailing.be/beheer/).
  * De vrije momenten en het inplannen lopen via de API van APEX Detailing (CORS, enkel voor deze site).
  * Lokaal testen met een andere API: PUBLIC_AFSPRAAK_API=http://localhost:8788/api/cc npm run build
