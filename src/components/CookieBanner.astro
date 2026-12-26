@@ -10,8 +10,11 @@
  */
 import { cookies, actieveCategorieen } from '../config';
 const keuzes = actieveCategorieen.filter((c) => !c.altijdAan);
+/** Adres van een Google Ads-conversie, of leeg als de advertentiemeting uit staat. */
+function adsDoel(label: string) { return cookies.advertenties ? `${cookies.googleAds.id}/${label}` : ''; }
 const instellingen = { id: cookies.googleTagId.trim(), dagen: cookies.bewaarDagen, versie: cookies.versie, advertenties: cookies.advertenties,
-  ads: cookies.advertenties ? cookies.googleAds.id : '', adsAfspraak: cookies.advertenties ? `${cookies.googleAds.id}/${cookies.googleAds.afspraakLabel}` : '' };
+  ads: cookies.advertenties ? cookies.googleAds.id : '', adsAfspraak: adsDoel(cookies.googleAds.afspraakLabel),
+  adsKlik: { telefoon_klik: adsDoel(cookies.googleAds.telefoonLabel), whatsapp_klik: adsDoel(cookies.googleAds.whatsappLabel) } };
 ---
 <script is:inline define:vars={{ instellingen }}>
   // Consent Mode v2: standaard alles geweigerd, vóór er ook maar iets van Google geladen wordt.
@@ -61,7 +64,7 @@ const instellingen = { id: cookies.googleTagId.trim(), dagen: cookies.bewaarDage
 <script>
   type Keuze = { versie: number; datum: number; statistieken: boolean; marketing: boolean };
   const SLEUTEL = 'apex-cookiekeuze';
-  const cfg = (window as any).__apexCookies as { id: string; dagen: number; versie: number; advertenties: boolean; ads: string; adsAfspraak: string };
+  const cfg = (window as any).__apexCookies as { id: string; dagen: number; versie: number; advertenties: boolean; ads: string; adsAfspraak: string; adsKlik: Record<string, string> };
   const gtag = (...args: unknown[]) => (window as any).gtag(...args);
   const banner = document.getElementById('cookiebanner') as HTMLElement;
   const keuzesForm = document.getElementById('cookiebanner-keuzes') as HTMLFormElement;
@@ -198,12 +201,15 @@ const instellingen = { id: cookies.googleTagId.trim(), dagen: cookies.bewaarDage
     b.addEventListener('click', open);
   });
 
-  // Klikken op telefoon, e-mail en WhatsApp meten, enkel met toestemming voor statistieken.
+  // Klikken op telefoon, e-mail en WhatsApp meten: in Analytics met toestemming voor statistieken,
+  // in Google Ads (telefoon en WhatsApp, enkel ter info) met toestemming voor marketing.
   document.addEventListener('click', (e) => {
     const link = (e.target as HTMLElement).closest<HTMLAnchorElement>('a[href^="tel:"], a[href^="mailto:"], a[href^="https://wa.me/"]');
-    if (!link || !gekozen?.statistieken) return;
+    if (!link || !gekozen) return;
     const soort = link.href.startsWith('tel:') ? 'telefoon_klik' : link.href.startsWith('mailto:') ? 'email_klik' : 'whatsapp_klik';
-    gtag('event', soort, { link_url: link.href.split('?')[0], pagina: location.pathname });
+    if (gekozen.statistieken) gtag('event', soort, { link_url: link.href.split('?')[0], pagina: location.pathname });
+    const doel = cfg.adsKlik[soort];
+    if (gekozen.marketing && doel) gtag('event', 'conversion', { send_to: doel });
   });
   // De planner op /afspraak/ meldt een geslaagde aanvraag met deze gebeurtenis.
   document.addEventListener('apex:aanvraag', (e) => {

@@ -52,6 +52,7 @@ const landing: Record<string, string> = {
   'oldtimer-verzekeren': 'verzamelaars',
   'oldtimerkeuring': 'verzamelaars',
   'oldtimer-onderhoud-weinig-rijden': 'verzamelaars',
+  'oldtimer-restauratie-kosten': 'oldtimer-onderhoud-restauratie',
   'oldtimer-winterklaar-maken': 'tweede-verblijf-aan-zee',
   'exclusieve-wagen-weinig-rijden': 'exclusieve-wagens',
   'diefstal-dure-wagen-voorkomen': 'exclusieve-wagens',
