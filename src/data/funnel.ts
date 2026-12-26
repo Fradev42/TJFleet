@@ -74,7 +74,7 @@ export const doelgroepen: Funnelpagina[] = [
     slug: 'oldtimer-geerfd',
     kort: 'Oldtimer geërfd',
     title: 'Een oldtimer of autocollectie geërfd?',
-    description: 'U erfde een oldtimer of een collectie en weet niet waar te beginnen? Wij brengen de wagens, papieren en waarde in kaart en houden ze in goede staat.',
+    description: 'U erfde een oldtimer of een collectie en weet niet waar te beginnen? Wij brengen de wagens en papieren in kaart en zoeken een taxateur als dat nodig is.',
     h1: 'Een oldtimer of collectie geërfd? Wij helpen u op weg',
     intro: 'Een geërfde wagen is vaak meer dan een voertuig: er hangt een verhaal aan. Tegelijk komen er vragen op u af waar u niet op zat te wachten. Wij brengen rust: eerst kijken, dan beslissen.',
     secties: [
@@ -144,7 +144,7 @@ export const doelgroepen: Funnelpagina[] = [
       { vraag: 'Kunnen jullie de wagen ook naar huis brengen voor de winter?', antwoord: 'Ja. Samen met een vaste transportpartner vervoeren we hem in een gesloten trailer heen en terug.' },
     ],
     links: [
-      { href: '/werkgebied/knokke-heist/', label: 'Ons werk in Knokke-Heist' },
+      { href: '/werkgebied/knokke-heist/', label: 'Oldtimers en exclusieve wagens in Knokke-Heist' },
       { href: '/gids/oldtimer-winterklaar-maken/', label: 'Gids: uw oldtimer winterklaar maken' },
       { href: '/diensten/transport/', label: 'Transport in een gesloten trailer' },
     ],
@@ -156,7 +156,7 @@ export const doelgroepen: Funnelpagina[] = [
     title: 'Exclusieve wagen die weinig rijdt',
     description: 'Een Porsche, Ferrari of Aston Martin die vooral stilstaat? Wij houden hem rijklaar, beschermen de lak en plannen onderhoud op tijd, bij u thuis.',
     h1: 'Een exclusieve wagen die vooral stilstaat, verdient meer dan een hoes',
-    intro: 'Een sportwagen of grand tourer rijdt vaak maar enkele duizenden kilometers per jaar. Toch veroudert hij: de batterij, de banden, de remvloeistof. Wij zorgen dat hij altijd klaarstaat zoals op de dag dat u hem kocht.',
+    intro: 'Een sportwagen of grand tourer rijdt vaak maar enkele duizenden kilometers per jaar. Toch veroudert hij: de batterij, de banden, de remvloeistof. Wij zorgen dat hij klaarstaat wanneer u wilt rijden.',
     secties: [
       {
         titel: 'Wat stilstaan met een wagen doet',
@@ -177,7 +177,7 @@ export const doelgroepen: Funnelpagina[] = [
     ],
     vragen: [
       { vraag: 'Brengen jullie de wagen naar de dealer?', antwoord: 'Ja. We maken de afspraak, brengen de wagen of laten hem vervoeren in een gesloten trailer, en volgen op wat er gebeurt. U keurt elke extra kost eerst goed.' },
-      { vraag: 'Doen jullie ook keramische coating of folie?', antwoord: 'Wax en coating brengen we zelf aan. Voor beschermfolie verwijzen we u naar een specialist. In onze gids leest u wat bij uw wagen past.' },
+      { vraag: 'Doen jullie ook keramische coating of folie?', antwoord: 'Wax en coating brengen we zelf aan. Voor beschermfolie werken we met een specialist, en wij regelen het vervoer heen en terug. In onze gids leest u wat bij uw wagen past.' },
       { vraag: 'Ook voor een elektrische wagen?', antwoord: 'Ja. Een elektrische wagen die lang stilstaat, vraagt vooral aandacht voor het laadniveau en de kleine 12V-batterij.' },
     ],
     links: [
@@ -255,7 +255,7 @@ export const steden: Funnelpagina[] = [
     links: [
       { href: '/voor/verzamelaars/', label: 'Voor verzamelaars met meerdere wagens' },
       { href: '/gids/leder-hout-cabriodak-verzorgen/', label: 'Gids: leder, hout en cabriodak verzorgen' },
-      { href: '/werkgebied/gent/', label: 'Ons werk in Gent' },
+      { href: '/werkgebied/gent/', label: 'Oldtimers en exclusieve wagens in Gent' },
     ],
     waOnderwerp: 'mijn wagens in Latem',
   },
@@ -283,10 +283,17 @@ export const steden: Funnelpagina[] = [
           'hulp bij papieren, verzekering en inschrijving.',
         ],
       },
+      {
+        titel: 'Kasseien en zeelucht',
+        alineas: [
+          'De Brugse binnenstad heeft veel kasseien. De trillingen kunnen bij een oudere wagen sierlijsten, bouten en rubbers losser maken. Rijdt u er geregeld, dan letten we bij elk bezoek op wat rammelt of loskomt, en laten we het zo nodig herstellen door een specialist.',
+          'Naar Blankenberge en Zeebrugge is het van hieruit niet ver. Zout en zand van een rit langs zee verwijdert u best snel, ook onderaan de wagen, voor ze zich vastzetten. Ook dat hoort bij de verzorging.',
+        ],
+      },
     ],
-    vragen: [vraagThuis],
+    vragen: [vraagThuis, { vraag: 'Ik rijd alleen in de zomer. Is opvolging in de winter dan nodig?', antwoord: 'Juist dan. In de winter lijdt een wagen vooral onder vocht en een lege batterij. We maken hem winterklaar en zetten hem in het voorjaar weer rijklaar.' }],
     links: [
-      { href: '/werkgebied/knokke-heist/', label: 'Ons werk in Knokke-Heist' },
+      { href: '/werkgebied/knokke-heist/', label: 'Oldtimers en exclusieve wagens in Knokke-Heist' },
       { href: '/voor/tweede-verblijf-aan-zee/', label: 'Een wagen in uw tweede verblijf aan zee' },
       { href: '/gids/oldtimer-onderhoud-weinig-rijden/', label: 'Gids: onderhoud van een oldtimer die weinig rijdt' },
     ],
@@ -321,7 +328,7 @@ export const steden: Funnelpagina[] = [
     links: [
       { href: '/voor/tweede-verblijf-aan-zee/', label: 'Een wagen in uw tweede verblijf aan zee' },
       { href: '/gids/oldtimer-concours-rally-voorbereiden/', label: 'Gids: met uw oldtimer naar een concours of rally' },
-      { href: '/werkgebied/brugge/', label: 'Ons werk in Brugge' },
+      { href: '/werkgebied/brugge/', label: 'Oldtimers en exclusieve wagens in Brugge' },
     ],
     waOnderwerp: 'mijn wagen in Knokke-Heist',
   },
@@ -334,7 +341,7 @@ export const steden: Funnelpagina[] = [
     intro: 'Kortrijk ligt vlakbij onze vestiging in Sint-Eloois-Winkel. Van Kuurne en Harelbeke tot Wevelgem, Zwevegem en Lendelede: wij zijn snel bij u.',
     secties: [
       {
-        titel: 'Kort bij, dus snel ter plaatse',
+        titel: 'Dichtbij, dus snel ter plaatse',
         alineas: [
           'Omdat we in de buurt zijn, kunnen we vaker en flexibeler langskomen. Handig als u op korte termijn wilt rijden, of als er na een rit iets nagekeken moet worden.',
         ],
@@ -349,11 +356,18 @@ export const steden: Funnelpagina[] = [
           'papieren, verzekering en een volledig dossier per wagen.',
         ],
       },
+      {
+        titel: 'Een rit over de grens',
+        alineas: [
+          'Vanuit Kortrijk bent u snel op de E17 en in Noord-Frankrijk. Rijdt u met een oudere wagen over de grens, kijk dan vooraf na of uw verzekering en bijstand daar gelden, en of de stad waar u heen rijdt eigen milieuregels heeft.',
+          'Zetten wij een wagen klaar voor zo’n rit, dan kijken we de banden, de vloeistoffen en de batterij na, en leggen we de papieren samen: inschrijvingsbewijs, keuringsbewijs en verzekeringsbewijs.',
+        ],
+      },
     ],
-    vragen: [vraagThuis],
+    vragen: [vraagThuis, { vraag: 'Kunnen jullie op korte termijn langskomen?', antwoord: 'Vaak wel, omdat we vlakbij zitten. In onze online agenda ziet u de eerstvolgende vrije momenten. Is het dringend, bel ons dan.' }],
     links: [
-      { href: '/werkgebied/roeselare/', label: 'Ons werk in Roeselare' },
-      { href: '/werkgebied/waregem/', label: 'Ons werk in Waregem' },
+      { href: '/werkgebied/roeselare/', label: 'Oldtimers en exclusieve wagens in Roeselare' },
+      { href: '/werkgebied/waregem/', label: 'Oldtimers en exclusieve wagens in Waregem' },
       { href: '/gids/oldtimerkeuring/', label: 'Gids: de oldtimerkeuring in Vlaanderen' },
     ],
     waOnderwerp: 'mijn wagens in Kortrijk',
@@ -382,10 +396,17 @@ export const steden: Funnelpagina[] = [
           'een volledig dossier per wagen.',
         ],
       },
+      {
+        titel: 'Een wagen in een loods of bij uw bedrijf',
+        alineas: [
+          'Niet elke wagen staat in een garage naast het huis. Staat de uwe in een loods of bij uw bedrijf, dan komen we daar langs.',
+          'Een grote, onverwarmde ruimte vraagt wel extra aandacht. Bij wisselende temperaturen vormt zich condens op koud metaal, en stof werkt als schuurpapier wanneer u het droog wegveegt. We bekijken met u of een ademende hoes, een onderhoudslader of een andere plek in de ruimte het verschil maakt.',
+        ],
+      },
     ],
-    vragen: [vraagThuis],
+    vragen: [vraagThuis, { vraag: 'Mag de kennismaking ook op mijn bedrijf?', antwoord: 'Ja, als de wagens daar staan. Vul bij uw afspraak het adres in waar we ze kunnen bekijken.' }],
     links: [
-      { href: '/werkgebied/kortrijk/', label: 'Ons werk in Kortrijk' },
+      { href: '/werkgebied/kortrijk/', label: 'Oldtimers en exclusieve wagens in Kortrijk' },
       { href: '/gids/oldtimer-restauratie-kosten/', label: 'Gids: een oldtimer laten restaureren' },
       { href: '/voor/verzamelaars/', label: 'Voor verzamelaars met meerdere wagens' },
     ],
@@ -415,10 +436,17 @@ export const steden: Funnelpagina[] = [
           'transport in een gesloten trailer.',
         ],
       },
+      {
+        titel: 'Tussen de Leie en de Vlaamse Ardennen',
+        alineas: [
+          'Van Waregem rijdt u zo naar de Leie of naar de Vlaamse Ardennen, een dankbare streek voor een zondagse rit. Hellingen vragen wel meer van remmen en koeling dan een rit op het vlakke.',
+          'Vertel ons waar u graag rijdt. Dan stemmen we het plan daarop af: wat er voor het seizoen nagekeken moet worden, wat een specialist best doet en wanneer de wagen opnieuw gereinigd wordt.',
+        ],
+      },
     ],
-    vragen: [vraagThuis],
+    vragen: [vraagThuis, { vraag: 'Hoe vaak komen jullie langs?', antwoord: 'Dat spreken we per wagen met u af, volgens het gebruik en de plek waar hij staat. Een wagen die veel rijdt, vraagt meer zorg dan een wagen in een droge garage.' }],
     links: [
-      { href: '/werkgebied/kortrijk/', label: 'Ons werk in Kortrijk' },
+      { href: '/werkgebied/kortrijk/', label: 'Oldtimers en exclusieve wagens in Kortrijk' },
       { href: '/voor/exclusieve-wagens/', label: 'Exclusieve wagens die weinig rijden' },
       { href: '/gids/oldtimer-winterklaar-maken/', label: 'Gids: uw oldtimer winterklaar maken' },
     ],
@@ -448,10 +476,17 @@ export const steden: Funnelpagina[] = [
           'papieren, verzekering en LEZ, ook voor ritten naar Gent, Antwerpen of Brussel.',
         ],
       },
+      {
+        titel: 'Tussen twee lage-emissiezones',
+        alineas: [
+          'Aalst ligt tussen Gent en Brussel, twee steden met een lage-emissiezone en met verschillende regels. Een registratie in Gent geldt ook in Antwerpen, maar niet in Brussel.',
+          'Hebt u meerdere wagens, dan is het dus niet vanzelfsprekend met welke u waar naartoe mag. We zoeken dat per wagen uit, volgens leeftijd, nummerplaat en euronorm, en houden de registraties bij.',
+        ],
+      },
     ],
-    vragen: [vraagThuis],
+    vragen: [vraagThuis, { vraag: 'Mag ik met mijn oldtimer naar Brussel?', antwoord: 'Voor oldtimers van 30 jaar of ouder met een O-plaat is er voorlopig een uitzondering. Kijk per wagen vooraf na of u ze moet aanvragen. Dat doen wij graag voor u.' }],
     links: [
-      { href: '/werkgebied/gent/', label: 'Ons werk in Gent' },
+      { href: '/werkgebied/gent/', label: 'Oldtimers en exclusieve wagens in Gent' },
       { href: '/gids/oldtimer-lez-gent-antwerpen-brussel/', label: 'Gids: met uw oldtimer in de lage-emissiezone' },
       { href: '/gids/oldtimer-verzekeren/', label: 'Gids: een oldtimer verzekeren' },
     ],
