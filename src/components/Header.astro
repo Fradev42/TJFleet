@@ -1,7 +1,12 @@
 ---
 import { site, menu, telHref, afspraak } from '../config';
 const pad = Astro.url.pathname;
-const isHuidig = (href: string) => (href === '/' ? pad === '/' : pad.startsWith(href));
+/** Actief menu-item: 'page' op de pagina zelf, 'true' op een onderliggende pagina. /voor/… hoort bij Diensten. */
+const huidig = (href: string) => {
+  if (pad === href) return 'page';
+  if (href === '/') return undefined;
+  return pad.startsWith(href) || (href === '/diensten/' && pad.startsWith('/voor/')) ? 'true' : undefined;
+};
 ---
 <header class="sitekop">
   <div class="wrap sitekop__binnen">
@@ -21,13 +26,13 @@ const isHuidig = (href: string) => (href === '/' ? pad === '/' : pad.startsWith(
       <ul>
         {menu.map((item) => (
           <li>
-            <a href={item.href} aria-current={isHuidig(item.href) ? 'page' : undefined}>{item.label}</a>
+            <a href={item.href} aria-current={huidig(item.href)}>{item.label}</a>
           </li>
         ))}
       </ul>
       <div class="sitekop__acties">
         <a class="sitekop__tel" href={telHref}>Bel ons</a>
-        <a class="sitekop__afspraak" href={afspraak.pagina} aria-current={pad === afspraak.pagina ? 'page' : undefined}>Afspraak maken</a>
+        <a class="sitekop__afspraak" href={afspraak.pagina} aria-current={pad === afspraak.pagina ? 'page' : undefined}>{afspraak.knopKort}</a>
       </div>
     </nav>
   </div>
@@ -41,6 +46,7 @@ const isHuidig = (href: string) => (href === '/' ? pad === '/' : pad.startsWith(
     const zet = (open: boolean) => {
       knop.setAttribute('aria-expanded', String(open));
       nav.classList.toggle('is-open', open);
+      if (open) document.querySelector('.sitekop')?.classList.remove('is-weg');
     };
     knop.addEventListener('click', () => zet(knop.getAttribute('aria-expanded') !== 'true'));
     document.addEventListener('click', (e) => {
@@ -73,8 +79,9 @@ const isHuidig = (href: string) => (href === '/' ? pad === '/' : pad.startsWith(
         wacht = false;
       });
     }, { passive: true });
-    // Een veld of anker dat focus krijgt, mag niet achter de kop vallen.
-    document.addEventListener('focusin', (e) => { if (!kop.contains(e.target as Node)) kop.classList.add('is-weg'); });
+    // Een veld of anker dat focus krijgt, mag niet achter de kop vallen. Krijgt iets in de kop zelf focus
+    // (toetsenbord, ook op een computer met 200 % zoom), dan moet de kop juist terugkomen.
+    document.addEventListener('focusin', (e) => { kop.classList.toggle('is-weg', !kop.contains(e.target as Node)); });
   }
 </script>
 
@@ -107,7 +114,7 @@ const isHuidig = (href: string) => (href === '/' ? pad === '/' : pad.startsWith(
     border-bottom: 2px solid transparent;
   }
   .hoofdmenu ul a:hover { border-bottom-color: var(--kleur-lijn-sterk); color: var(--kleur-accent); }
-  .hoofdmenu ul a[aria-current='page'] { border-bottom-color: var(--kleur-accent-2); color: var(--kleur-accent); font-weight: 650; }
+  .hoofdmenu ul a[aria-current] { border-bottom-color: var(--kleur-accent-2); color: var(--kleur-accent); font-weight: 650; }
 
   .sitekop__tel {
     display: inline-flex; align-items: center; justify-content: center;
@@ -156,6 +163,16 @@ const isHuidig = (href: string) => (href === '/' ? pad === '/' : pad.startsWith(
     .sitekop__afspraak { padding-inline: 1rem; }
   }
 
+  /* Desktop: logo en menu op één regel. Met "Tekst groter" valt het menu vanzelf op een tweede regel. */
+  @media (min-width: 80em) {
+    .sitekop__binnen { column-gap: 1.25rem; }
+    .logo__beeld { height: 1.3rem; }
+    .hoofdmenu { gap: 1.25rem; }
+    .hoofdmenu ul { gap: 1rem; }
+    .sitekop__acties { gap: 0.5rem; }
+    .sitekop__tel, .sitekop__afspraak { padding-inline: 1rem; }
+  }
+
   /* Smartphone: de "Menu"-knop verschijnt alleen als JavaScript werkt;
      zonder JavaScript blijft het menu gewoon zichtbaar. */
   @media (max-width: 47.99em) {
@@ -165,12 +182,13 @@ const isHuidig = (href: string) => (href === '/' ? pad === '/' : pad.startsWith(
     :global(html.js) .menuknop { display: inline-flex; align-items: center; justify-content: center; }
     .hoofdmenu { flex-basis: 100%; }
     :global(html.js) .hoofdmenu { display: none; }
-    :global(html.js) .hoofdmenu.is-open { display: block; }
+    /* Laag scherm (liggende gsm, of 200 % zoom): het menu scrolt zelf, anders zijn de laatste items onbereikbaar. */
+    :global(html.js) .hoofdmenu.is-open { display: block; max-height: calc(100vh - 5rem - var(--mobiele-balk)); overflow-y: auto; }
     .hoofdmenu ul { border-top: 1px solid var(--kleur-lijn); }
     .hoofdmenu li { border-bottom: 1px solid var(--kleur-lijn); }
     .hoofdmenu ul a { min-height: 3.5rem; font-size: 1.15rem; border-bottom: 0; }
-    .hoofdmenu ul a[aria-current='page'] { border-left: 3px solid var(--kleur-accent-2); padding-left: 0.85rem; }
-    .sitekop__acties { display: none; } /* op mobiel staan "Bel ons" en "Afspraak" in de vaste balk onderaan */
+    .hoofdmenu ul a[aria-current] { border-left: 3px solid var(--kleur-accent-2); padding-left: 0.85rem; }
+    .sitekop__acties { display: none; } /* op mobiel staan "Bel ons" en "Kennismaken" in de vaste balk onderaan */
     .sitekop { position: sticky; top: 0; z-index: 40; transition: transform 0.25s ease; }
     .sitekop.is-weg { transform: translateY(-100%); }
     .sitekop__binnen { padding-block: 0.5rem; }

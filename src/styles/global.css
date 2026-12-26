@@ -30,6 +30,8 @@
 }
 /* huisstijl:eind */
 :root { --mobiele-balk: 4.5rem; }
+/* Gsm: wat focus krijgt, mag niet achter de vaste balk onderaan vallen. */
+@media (max-width: 47.99em) { html:root { scroll-padding-bottom: calc(var(--mobiele-balk) + 1rem); } }
 
 /* Fallback-lettertypes met aangepaste maten, zodat tekst niet verspringt als de webfont binnenkomt. */
 @font-face {
@@ -56,6 +58,7 @@ html {
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
   scroll-padding-top: 1rem;
+  scroll-padding-bottom: 1rem;
   font-size: var(--maat-tekst);
 }
 
@@ -82,8 +85,8 @@ h1, h2, h3, h4 {
 }
 h1 { font-size: clamp(2.25rem, 5.5vw, 3.75rem); letter-spacing: -0.01em; }
 /* Heel smalle schermen (± 320 px): lange woorden zoals "Privacyverklaring" mogen niet buiten beeld lopen. */
-h1, h2 { overflow-wrap: break-word; hyphens: auto; }
-@media (max-width: 22.5em) { h1 { font-size: 1.85rem; } }
+h1, h2 { overflow-wrap: break-word; }
+@media (max-width: 22.5em) { h1, h2 { hyphens: auto; } h1 { font-size: 1.85rem; } }
 h2 { font-size: clamp(1.75rem, 3.6vw, 2.5rem); }
 h3 { font-size: clamp(1.3rem, 2.2vw, 1.55rem); }
 

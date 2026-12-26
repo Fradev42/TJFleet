@@ -131,6 +131,12 @@ const faqSchema = {
       <span class="bovenschrift">Diensten</span>
       <h1>Alles rond uw wagens, op één plek geregeld</h1>
       <p class="intro">Voor oldtimers, youngtimers en exclusieve wagens van vandaag. Van onderhoud en keuring tot reiniging met wax of coating, restauratie via specialisten, verzekering en transport. U kiest zelf wat u uit handen geeft: één dienst of het volledige beheer van uw collectie. Wij werken altijd in uw belang.</p>
+      <div class="knoppen diensten__knop"><a class="knop" href={afspraak.pagina}>{afspraak.knop}</a></div>
+      <nav class="sprongen" aria-label="Naar een dienst">
+        <ul>
+          {diensten.map((d) => <li><a href={`#${d.id}`}>{d.titel}</a></li>)}
+        </ul>
+      </nav>
     </div>
   </header>
 
@@ -197,6 +203,10 @@ const faqSchema = {
 <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
 
 <style>
+  .diensten__knop { margin-top: 1.75rem; }
+  .sprongen { margin-top: 1.5rem; }
+  .sprongen ul { list-style: none; padding: 0; margin: 0; max-width: none; display: flex; flex-wrap: wrap; column-gap: 1.5rem; }
+  .sprongen a { display: inline-flex; align-items: center; min-height: 2.75rem; }
   .dienst__titel { font-size: clamp(1.45rem, 2.6vw, 1.8rem); }
   .prijs { align-items: center; }
   .dienst__links { list-style: none; padding: 0; margin: 0; }
@@ -209,7 +219,7 @@ const faqSchema = {
   .faq dd { margin: 0; }
   .voorwie { list-style: none; padding: 0; margin: 2rem 0 0; display: grid; gap: 1.25rem; max-width: none; }
   @media (min-width: 48em) { .voorwie { grid-template-columns: 1fr 1fr; } }
-  .voorwie__kaart { display: grid; gap: 0.4rem; height: 100%; text-decoration: none; color: var(--kleur-tekst); }
+  .voorwie__kaart { display: flex; flex-direction: column; gap: 0.4rem; height: 100%; text-decoration: none; color: var(--kleur-tekst); }
   .voorwie__kaart:hover { border-color: var(--kleur-accent); }
   .voorwie__kaart:hover .voorwie__titel { text-decoration: underline; }
   .voorwie__titel { font-family: var(--font-titel); font-size: 1.3rem; color: var(--kleur-accent); }
