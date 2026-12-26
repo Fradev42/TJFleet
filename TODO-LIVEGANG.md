@@ -13,6 +13,11 @@ Legende: 🔴 blokkerend voor livegang · 🟠 belangrijk · 🟢 kleiner
 - [ ] 🔑 **Screenshots van de app** aanleveren (Simon). De app werkt al; de site toont op /werkwijze/ nog een nagebouwd voorbeeld met fictieve wagens (`src/components/AppVoorbeeld.astro`). Liefst een overzicht per wagen, een toestemmingsvraag en een dossier, zonder gegevens van echte klanten.
   - **Daarna:** het voorbeeld vervangen door de echte beelden, nakijken of de beloften over de app kloppen (goedkeuren met één tik, dossier inkijken) en of de privacyverklaring de app moet vermelden.
 
+## 🟢 Keramische coating staat op non-actief (26 december 2026)
+
+- [ ] 🔑 **Terugzetten zodra APEX Detailing keramische coating aanbiedt** (beslissing Simon). Tot dan belooft Collection Care alleen wax. De gids "Wax of keramische coating" blijft staan als uitleg en vermeldt dat we coating nu niet aanbieden.
+  - **Daarna:** de vorige teksten terugzetten uit de git-geschiedenis (commit "Keramische coating op non-actief"), in `src/data/funnel.ts`, `src/components/SEO.astro` en onder `src/pages/`: `index`, `diensten`, `diensten/reiniging-en-coating`, `werkgebied/index` en `gids/wax-of-keramische-coating`. Het adres `/diensten/reiniging-en-coating/` is bewust niet gewijzigd. Ook de Google Ads-advertentie "Exclusieve wagens" nakijken.
+
 ## 🟠 00. Online afspraken en landingspagina's (16 december 2026)
 
 - `/afspraak/`: bezoekers plannen zelf een kosteloze kennismaking (altijd in persoon, 90 minuten in de agenda), rechtstreeks in de agenda van het team. Dat is dezelfde agenda als APEX Detailing: de afspraken staan in apexdetailing.be/beheer/ (bruin gekleurd) en in het agenda-abonnement. Een detailingbeurt maakt dat moment dus ook onbeschikbaar voor een kennismaking, en omgekeerd.

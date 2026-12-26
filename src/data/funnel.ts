@@ -127,7 +127,7 @@ export const doelgroepen: Funnelpagina[] = [
         titel: 'Wat wij doen',
         alineas: ['Wij komen langs op een vast ritme dat we met u afspreken, ook als u er niet bent:'],
         lijst: [
-          'de wagen reinigen en de lak beschermen met wax of coating, met aandacht voor chroom en de onderkant;',
+          'de wagen reinigen en de lak beschermen met wax, met aandacht voor chroom en de onderkant;',
           'batterij, banden en vloeistoffen nakijken, zodat hij start wanneer u aankomt;',
           'de garage of carport bekijken op vocht en ventilatie;',
           'onderhoud en keuring op tijd plannen, en het vervoer regelen naar de garage of naar huis.',
@@ -168,7 +168,7 @@ export const doelgroepen: Funnelpagina[] = [
         titel: 'Onze aanpak',
         alineas: ['Wij komen bij u thuis en volgen uw wagen op zoals u dat wilt:'],
         lijst: [
-          'detailing aan huis: grondige reiniging met de hand, vanbinnen en vanbuiten, en bescherming van de lak met wax of coating;',
+          'detailing aan huis: grondige reiniging met de hand, vanbinnen en vanbuiten, en bescherming van de lak met wax;',
           'rijklaar houden: batterij aan de onderhoudslader, bandenspanning, vloeistoffen;',
           'onderhoud en keuring op tijd, bij de dealer of de specialist van uw keuze, met vervoer heen en terug;',
           'een volledig dossier met elke beurt en factuur, handig bij verkoop of schade.',
@@ -177,7 +177,7 @@ export const doelgroepen: Funnelpagina[] = [
     ],
     vragen: [
       { vraag: 'Brengen jullie de wagen naar de dealer?', antwoord: 'Ja. We maken de afspraak, brengen de wagen of laten hem vervoeren in een gesloten trailer, en volgen op wat er gebeurt. U keurt elke extra kost eerst goed.' },
-      { vraag: 'Doen jullie ook keramische coating of folie?', antwoord: 'Wax en coating brengen we zelf aan. Voor beschermfolie werken we met een specialist, en wij regelen het vervoer heen en terug. In onze gids leest u wat bij uw wagen past.' },
+      { vraag: 'Doen jullie ook keramische coating of folie?', antwoord: 'Een keramische coating bieden we op dit moment niet aan. Wij beschermen de lak met wax. Voor beschermfolie werken we met een specialist, en wij regelen het vervoer heen en terug. In onze gids leest u wat bij uw wagen past.' },
       { vraag: 'Ook voor een elektrische wagen?', antwoord: 'Ja. Een elektrische wagen die lang stilstaat, vraagt vooral aandacht voor het laadniveau en de kleine 12V-batterij.' },
     ],
     links: [
@@ -214,7 +214,7 @@ export const steden: Funnelpagina[] = [
         titel: 'Wat wij doen, bij u ter plaatse',
         alineas: ['Of uw wagens nu in de stad, in Sint-Denijs-Westrem, Merelbeke of Destelbergen staan:'],
         lijst: [
-          'reinigen en de lak beschermen met wax of coating;',
+          'reinigen en de lak beschermen met wax;',
           'rijklaar houden: batterij, banden en vloeistoffen;',
           'onderhoud en keuring op tijd, bij vaste specialisten in de regio;',
           'transport in een gesloten trailer naar garage, restaurateur of evenement.',
@@ -248,7 +248,7 @@ export const steden: Funnelpagina[] = [
         titel: 'Wat we doen',
         alineas: ['We stemmen het af op uw wagens en hoe vaak u rijdt:'],
         lijst: [
-          'verzorging vanbinnen en vanbuiten, met wax of coating;',
+          'verzorging vanbinnen en vanbuiten, met wax;',
           'rijklaar houden voor de mooie dagen en de toerritten in de streek;',
           'onderhoud, keuring en restauratie via vaste specialisten, opgevolgd door ons;',
           'een volledig dossier per wagen.',
@@ -321,7 +321,7 @@ export const steden: Funnelpagina[] = [
         titel: 'Wat we doen',
         alineas: ['Ter plaatse, in uw garage of parkeerplaats:'],
         lijst: [
-          'reinigen en beschermen met wax of coating;',
+          'reinigen en beschermen met wax;',
           'batterij aan de onderhoudslader, banden en vloeistoffen nakijken;',
           'onderhoud en keuring plannen, met transport heen en terug;',
           'de wagen klaarzetten voor een rit, een concours of de terugkeer naar huis.',
@@ -434,7 +434,7 @@ export const steden: Funnelpagina[] = [
         titel: 'Wat wij doen',
         alineas: ['Bij u thuis of in uw stalling:'],
         lijst: [
-          'reiniging en bescherming met wax of coating;',
+          'reiniging en bescherming met wax;',
           'batterij, banden en vloeistoffen;',
           'onderhoud, keuring en restauratie via vaste specialisten;',
           'transport in een gesloten trailer.',
