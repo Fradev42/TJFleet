@@ -27,8 +27,8 @@ import hero from '../assets/images/hero.jpg';
         <h1 id="hero-titel">Uw collectie in goede handen, altijd rijklaar</h1>
         <p class="hero__sub">Van oldtimer tot exclusieve wagen van vandaag: wij beheren en verzorgen uw wagens, u geniet ervan.</p>
         <div class="knoppen">
-          <a class="knop knop--groot" href={telHref}>Bel ons</a>
-          <a class="knop knop--groot knop--tweede" href={afspraak.pagina}>{afspraak.knop}</a>
+          <a class="knop knop--groot" href={afspraak.pagina}>{afspraak.knop}</a>
+          <a class="knop knop--groot knop--tweede" href={telHref}>Bel {site.telefoon.weergave}</a>
         </div>
       </div>
     </div>
@@ -165,6 +165,8 @@ import hero from '../assets/images/hero.jpg';
   .hero__tekst { position: relative; padding-block: clamp(5rem, 14vw, 10rem); }
   .hero h1 { color: #fff; max-width: 17ch; }
   .hero .bovenschrift { color: #e9dcc7; }
+  /* Liggende tablet: de regel afbreken vóór het lichte raam in de foto, anders is ze onleesbaar. */
+  @media (min-width: 64em) and (max-width: 71.99em) { .hero .bovenschrift { max-width: 38rem; } }
   .hero__sub { font-size: clamp(1.25rem, 2.4vw, 1.6rem); line-height: 1.45; max-width: 34ch; margin-bottom: 2.25rem; color: #f7f4ee; }
   /* Smartphone en staande tablet: foto bovenaan, tekst eronder op groen. */
   @media (max-width: 63.99em) {

@@ -1,5 +1,5 @@
 ---
-import { telHref, whatsappHref, whatsappKnopTekst, afspraak } from '../config';
+import { site, telHref, whatsappHref, whatsappKnopTekst, afspraak } from '../config';
 import WhatsAppIcoon from './WhatsAppIcoon.astro';
 interface Props { titel?: string; tekst?: string; }
 const {
@@ -14,9 +14,9 @@ const {
       <p class="intro">{tekst}</p>
     </div>
     <div class="belblok__acties">
-      <a class="knop knop--groot" href={telHref}>Bel ons</a>
+      <a class="knop" href={afspraak.pagina}>{afspraak.knop}</a>
+      <a class="knop knop--tweede" href={telHref}>Bel {site.telefoon.weergave}</a>
       <a class="knop knop--tweede" href={whatsappHref} rel="noopener"><WhatsAppIcoon />{whatsappKnopTekst}</a>
-      <a class="knop knop--tweede" href={afspraak.pagina}>{afspraak.knop}</a>
     </div>
   </div>
 </section>
@@ -25,5 +25,6 @@ const {
   .belblok { display: grid; gap: 2rem; align-items: center; }
   @media (min-width: 56em) { .belblok { grid-template-columns: 1.3fr 1fr; gap: 4rem; } }
   .belblok > div > :last-child { margin-bottom: 0; }
-  .belblok__acties { display: flex; flex-direction: column; align-items: flex-start; gap: 1.25rem; }
+  .belblok__acties { display: flex; flex-direction: column; align-items: stretch; gap: 1rem; max-width: 22rem; }
+  @media (max-width: 47.99em) { .belblok__acties { max-width: none; } .belblok__acties .knop { padding-inline: 0.75rem; } }
 </style>

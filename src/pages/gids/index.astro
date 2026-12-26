@@ -8,6 +8,17 @@ import { paginafoto } from '../../lib/paginafotos';
 
 const fotos = Object.fromEntries(await Promise.all(gidsen.map(async (g) => [g.href, await paginafoto(g.href.split('/').filter(Boolean).pop()!)])));
 
+/** Indeling van het overzicht. Een gids die hier niet staat, komt vanzelf in "Meer gidsen". */
+const indeling = [
+  { id: 'papieren', titel: 'Regels, papieren en verzekering', slugs: ['oldtimer-lez-gent-antwerpen-brussel', 'oldtimer-inschrijven', 'oldtimerkeuring', 'oldtimer-verzekeren', 'youngtimer', 'oldtimers-na-2030', 'diefstal-dure-wagen-voorkomen'] },
+  { id: 'onderhoud', titel: 'Onderhoud, stalling en verzorging', slugs: ['oldtimer-winterklaar-maken', 'oldtimer-onderhoud-weinig-rijden', 'exclusieve-wagen-weinig-rijden', 'elektrische-wagen-lang-stilstaan', 'wax-of-keramische-coating', 'leder-hout-cabriodak-verzorgen', 'oldtimer-concours-rally-voorbereiden'] },
+  { id: 'waarde', titel: 'Waarde, restauratie en overdracht', slugs: ['oldtimer-laten-taxeren', 'oldtimer-restauratie-kosten', 'oldtimer-dossier-documenten', 'oldtimercollectie-overdragen'] },
+];
+const slugVan = (href: string) => href.split('/').filter(Boolean).pop()!;
+const groepen = indeling.map((r) => ({ ...r, gidsen: gidsen.filter((g) => r.slugs.includes(slugVan(g.href))) }));
+const rest = gidsen.filter((g) => !indeling.some((r) => r.slugs.includes(slugVan(g.href))));
+if (rest.length) groepen.push({ id: 'meer', titel: 'Meer gidsen', slugs: [], gidsen: rest });
+
 const basis = Astro.site ?? site.url;
 const schema = {
   '@context': 'https://schema.org',
@@ -32,26 +43,34 @@ const schema = {
       <span class="bovenschrift">Gidsen</span>
       <h1>Gidsen voor eigenaars van klassieke en exclusieve wagens</h1>
       <p class="intro">Van de regels rond oldtimers tot het onderhoud van een wagen die weinig rijdt: in deze gidsen zetten we het belangrijkste op een rij, in gewone taal. Voor onze klanten volgen we dit allemaal op.</p>
+      <nav class="sprongen" aria-label="Naar een onderwerp">
+        <ul>{groepen.map((r) => <li><a href={`#${r.id}`}>{r.titel}</a></li>)}</ul>
+      </nav>
     </div>
   </header>
 
   <section class="sectie" aria-label="Alle gidsen">
     <div class="wrap">
-      <ul class="gidsen">
-        {gidsen.map((g, i) => (
-          <li>
-            <a href={g.href}>
-              {fotos[g.href] && (
-                <Image class="gidsen__foto" src={fotos[g.href].foto} alt={fotos[g.href].alt} widths={[400, 640, 800].filter((w) => w <= fotos[g.href].foto.width)} sizes="(min-width: 75em) 34rem, (min-width: 48em) 46vw, 100vw" loading={i < 2 ? 'eager' : 'lazy'} />
-              )}
-              <span class="gidsen__tekst">
-                <span class="gidsen__titel">{g.titel}</span>
-                <span>{g.tekst}</span>
-              </span>
-            </a>
-          </li>
-        ))}
-      </ul>
+      {groepen.map((r, ri) => (
+        <section class="groep" id={r.id} aria-labelledby={`${r.id}-titel`}>
+          <h2 id={`${r.id}-titel`}>{r.titel}</h2>
+          <ul class="gidsen">
+            {r.gidsen.map((g, i) => (
+              <li>
+                <a href={g.href}>
+                  {fotos[g.href] && (
+                    <Image class="gidsen__foto" src={fotos[g.href].foto} alt={fotos[g.href].alt} widths={[400, 640, 800].filter((w) => w <= fotos[g.href].foto.width)} sizes="(min-width: 75em) 34rem, (min-width: 48em) 46vw, 8rem" loading={ri === 0 && i < 2 ? 'eager' : 'lazy'} />
+                  )}
+                  <span class="gidsen__tekst">
+                    <span class="gidsen__titel">{g.titel}</span>
+                    <span>{g.tekst}</span>
+                  </span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))}
     </div>
   </section>
 
@@ -61,6 +80,10 @@ const schema = {
 <script type="application/ld+json" set:html={JSON.stringify(schema)} />
 
 <style>
+  .sprongen { margin-top: 1.5rem; }
+  .sprongen ul { list-style: none; padding: 0; margin: 0; max-width: none; display: flex; flex-wrap: wrap; column-gap: 1.5rem; }
+  .sprongen a { display: inline-flex; align-items: center; min-height: 2.75rem; }
+  .groep + .groep { margin-top: clamp(3rem, 6vw, 4.5rem); }
   .gidsen { list-style: none; padding: 0; margin: 0; max-width: none; display: grid; gap: 1.25rem; }
   @media (min-width: 48em) { .gidsen { grid-template-columns: repeat(2, 1fr); } }
   .gidsen a {
@@ -75,4 +98,13 @@ const schema = {
   .gidsen__tekst { display: flex; flex-direction: column; gap: 0.5rem; padding: 1.5rem 1.75rem; }
   .gidsen__titel { font-family: var(--font-titel); font-size: 1.4rem; line-height: 1.25; color: var(--kleur-accent); }
   .gidsen__titel::after { content: '\00a0→'; }
+  /* Gsm: kleine foto naast de tekst, zodat er drie of vier gidsen in één scherm passen. */
+  @media (max-width: 47.99em) {
+    .gidsen { gap: 0.75rem; }
+    .gidsen a { flex-direction: row; border-top-width: 1px; }
+    .gidsen__foto { width: 6.5rem; flex: none; aspect-ratio: auto; align-self: stretch; height: auto; }
+    .gidsen__tekst { padding: 0.9rem 1rem; gap: 0.3rem; min-width: 0; }
+    .gidsen__titel { font-size: 1.15rem; overflow-wrap: break-word; }
+    @media (max-width: 22.5em) { .gidsen__titel { hyphens: auto; } .gidsen__foto { width: 5rem; } }
+  }
 </style>
