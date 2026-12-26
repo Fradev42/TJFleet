@@ -187,6 +187,63 @@ export const doelgroepen: Funnelpagina[] = [
     ],
     waOnderwerp: 'mijn exclusieve wagen',
   },
+  {
+    slug: 'oldtimer-onderhoud-restauratie',
+    kort: 'Onderhoud en restauratie',
+    title: 'Oldtimer onderhoud en restauratie',
+    description: 'Geen garage, wel iemand die de juiste vakman voor uw oldtimer kiest en het werk opvolgt, van onderhoud tot restauratie. Plan een kosteloze kennismaking.',
+    h1: 'Uw oldtimer laten onderhouden of restaureren, zonder zelf een garage te zoeken',
+    intro: 'Wij hebben geen eigen garage. Wij kiezen met u de juiste specialist, regelen het vervoer en volgen het werk op. Het poetsen en rijklaar houden doen we zelf, bij u thuis.',
+    secties: [
+      {
+        titel: 'Herkenbaar?',
+        alineas: ['Een goede vakman vinden voor een oldtimer kost tijd. En daarna begint het opvolgen pas.'],
+        lijst: [
+          'Uw garage werkt liever niet meer aan een wagen van die leeftijd.',
+          'U kreeg een offerte voor een restauratie en weet niet of die klopt.',
+          'De wagen staat al maanden bij een restaurateur en u hoort weinig.',
+          'Uw oldtimer rijdt niet en moet toch naar de garage.',
+        ],
+      },
+      {
+        titel: 'Onderhoud: wat wij zelf doen en wat de vakman doet',
+        alineas: [
+          'Bij u ter plaatse reinigen en poetsen we uw oldtimer met de hand en beschermen we de lak met wax. We houden hem rijklaar: de batterij geladen, de banden op spanning en de vloeistoffen op peil.',
+          'Mechanisch onderhoud en herstellingen laten we uitvoeren door vaste specialisten die we goed kennen. Wij maken de afspraak, regelen het vervoer en houden bij wanneer het volgende onderhoud of de keuring eraan komt.',
+        ],
+      },
+      {
+        titel: 'Restauratie, van offerte tot de wagen weer thuis staat',
+        alineas: ['Voor een restauratie werken we met een vaste kring van mecaniciens, carrossiers, bekleders en restaurateurs. Dit nemen wij van u over:'],
+        lijst: [
+          'We bekijken samen de wagen en wat u ermee wilt: rijden, bewaren of volledig herstellen.',
+          'Voor grotere werken vragen we vergelijkbare offertes op en leggen we ze naast elkaar.',
+          'We volgen de werken op en houden u op de hoogte, tot de wagen terug bij u staat.',
+          'Facturen, foto’s en documenten komen in het dossier van uw wagen.',
+        ],
+      },
+      {
+        titel: 'Vervoer in een gesloten trailer',
+        alineas: ['Moet uw oldtimer naar de garage, de keuring of de restaurateur, dan regelen wij het transport heen en terug met een vaste transportpartner. Ook als de wagen niet rijdt.'],
+      },
+      {
+        titel: 'U beslist, wij voeren uit',
+        alineas: ['Wij nemen geen commissie van de specialisten die we inschakelen, dus ons advies is er alleen voor u. Elke kost leggen we eerst aan u voor. Zonder uw akkoord gebeurt er niets.'],
+      },
+    ],
+    vragen: [
+      { vraag: 'Zijn jullie een oldtimergarage?', antwoord: 'Nee. Wij hebben geen eigen garage en doen zelf geen mechanisch werk. Wij kiezen met u de juiste specialist, regelen het vervoer en volgen het werk op.' },
+      { vraag: 'Komen jullie ook aan huis?', antwoord: 'Ja. Reinigen, poetsen en rijklaar houden doen we bij u thuis of in uw eigen stalling, in heel Oost- en West-Vlaanderen. Voor werk in de garage regelen we het vervoer.' },
+      { vraag: 'Mag ik mijn eigen garage of restaurateur houden?', antwoord: 'Ja. Hebt u al een vakman die u vertrouwt, dan werken wij met die vakman verder en nemen we de afspraken en de opvolging over.' },
+      { vraag: 'Wat kost het?', antwoord: 'Dat hangt af van uw wagen en wat u uit handen geeft. Na de kosteloze kennismaking krijgt u een voorstel op maat. De vakman maakt voor zijn werk een offerte, die u vooraf goedkeurt.' },
+    ],
+    links: [
+      { href: '/gids/oldtimer-restauratie-kosten/', label: 'Gids: een oldtimer laten restaureren' },
+      { href: '/gids/oldtimer-onderhoud-weinig-rijden/', label: 'Gids: onderhoud van een oldtimer die weinig rijdt' },
+      { href: '/diensten/transport/', label: 'Meer over transport in een gesloten trailer' },
+    ],
+    waOnderwerp: 'het onderhoud of de restauratie van mijn oldtimer',
+  },
 ];
 
 /** Gemeenschappelijke vraag voor elke stadspagina. */
