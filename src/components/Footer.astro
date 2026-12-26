@@ -17,7 +17,7 @@ const jaar = new Date().getFullYear();
           {vestigingRegels.map((r) => <>{r}<br /></>)}
           <a href={telHref}>{site.telefoon.weergave}</a><br />
           <a href={whatsappHref} rel="noopener">{whatsappKnopTekst}</a><br />
-          <a href={mailHref}>{site.email}</a><br />
+          <a href={mailHref}><span>{site.email.split('@')[0]}@<wbr />{site.email.split('@')[1]}</span></a><br />
           <span class="sitefooter__uren">Ma–vr, {Number(site.openingsuren.van.slice(0, 2))}–{Number(site.openingsuren.tot.slice(0, 2))} u</span>
         </address>
         {site.profielen.length > 0 && <p class="sitefooter__profielen">Volg ons op {site.profielen.map((p, i) => <>{i > 0 && (i === site.profielen.length - 1 ? ' en ' : ', ')}<a href={p.url} rel="noopener">{p.naam}</a></>)}</p>}
@@ -27,7 +27,7 @@ const jaar = new Date().getFullYear();
         <ul>
           {menu.map((i) => <li><a href={i.href}>{i.label}</a></li>)}
           <li><a href="/werkgebied/">Werkgebied</a></li>
-          <li><a href={afspraak.pagina}>Afspraak maken</a></li>
+          <li><a href={afspraak.pagina}>{afspraak.knop}</a></li>
           <li><a href="/privacy/">Privacyverklaring</a></li>
           <li><a href="/cookiebeleid/">Cookiebeleid</a></li>
           {cookiesActief && <li><button type="button" class="sitefooter__cookieknop" data-cookie-instellingen hidden>Cookie-instellingen</button></li>}

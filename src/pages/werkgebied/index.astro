@@ -58,20 +58,11 @@ const gebieden = [
           {g.alineas.map((t) => <p>{t}</p>)}
           <p class="klein">Onder meer in:</p>
           <ul class="plaatsen">
-            {g.plaatsen.map((p) => <li>{p}</li>)}
+            {g.plaatsen.map((p) => { const stad = steden.find((s) => s.kort === p); return <li class={stad && 'met-link'}>{stad ? <a href={`/werkgebied/${stad.slug}/`}>{p}</a> : p}</li>; })}
           </ul>
           <p class="klein">En de gemeenten daartussen.</p>
         </article>
       ))}
-    </div>
-  </section>
-
-  <section class="sectie" aria-labelledby="steden-titel">
-    <div class="wrap gebied-tekst">
-      <h2 id="steden-titel">Per stad en streek</h2>
-      <ul class="plaatsen plaatsen--links">
-        {steden.map((s) => <li><a href={`/werkgebied/${s.slug}/`}>{s.kort}</a></li>)}
-      </ul>
     </div>
   </section>
 
@@ -108,11 +99,11 @@ const gebieden = [
 
 <style>
   .plaatsen { list-style: none; padding: 0; margin: 0 0 0.75rem; display: flex; flex-wrap: wrap; gap: 0.5rem; }
-  .plaatsen li { padding: 0.3rem 0.85rem; border: 1px solid var(--kleur-lijn-sterk); border-radius: 999px; background: var(--kleur-achtergrond); }
-  .plaatsen--links li { padding: 0; }
-  .plaatsen--links a { display: inline-block; padding: 0.45rem 1rem; text-decoration: none; font-weight: 600; color: var(--kleur-accent); }
-  .plaatsen--links a:hover { text-decoration: underline; }
+  /* Steden met een eigen pagina zijn een knopje met link; de andere gewone tekst, zodat ze niet klikbaar lijken. */
+  .plaatsen { align-items: center; column-gap: 0.75rem; }
+  .plaatsen .met-link { border: 1px solid var(--kleur-lijn-sterk); border-radius: 999px; background: var(--kleur-achtergrond); }
+  .plaatsen a { display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0.3rem 1rem; font-weight: 600; }
   .klein { color: var(--kleur-tekst-zacht); font-size: 0.95rem; }
-  .gebied-tekst { max-width: 46rem; }
+  .gebied-tekst > * { max-width: min(46rem, var(--leesbreedte)); }
   .gebied-tekst li { margin-bottom: 0.6rem; }
 </style>

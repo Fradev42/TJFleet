@@ -29,9 +29,8 @@ const instellingen = { id: cookies.googleTagId.trim(), dagen: cookies.bewaarDage
   <div class="cookiebanner__binnen">
     <h2 class="cookiebanner__titel" id="cookiebanner-titel" tabindex="-1">Cookies op deze website</h2>
     <p>
-      {cookies.advertenties ? 'Wij willen met cookies meten hoe onze website gebruikt wordt en of onze advertenties werken.' : 'Wij willen met cookies meten hoe onze website gebruikt wordt, zodat we ze kunnen verbeteren.'}{' '}
-      Dat doen we alleen als u dat goedvindt. Noodzakelijke opslag gebruiken we altijd.
-      Meer uitleg in ons <a href="/cookiebeleid/">cookiebeleid</a>.
+      {cookies.advertenties ? 'Mogen wij met cookies meten hoe onze website gebruikt wordt en of onze advertenties werken?' : 'Mogen wij met cookies meten hoe onze website gebruikt wordt, zodat we ze kunnen verbeteren?'}{' '}
+      Noodzakelijke opslag gebruiken we altijd. Meer in ons <a href="/cookiebeleid/">cookiebeleid</a>.
     </p>
 
     <form class="cookiebanner__keuzes" id="cookiebanner-keuzes" hidden>
@@ -243,17 +242,23 @@ const instellingen = { id: cookies.googleTagId.trim(), dagen: cookies.bewaarDage
   .cookiebanner__optie input { width: 1.5rem; height: 1.5rem; margin-top: 0.15rem; flex: none; accent-color: var(--kleur-accent); }
   .cookiebanner__knoppen { display: flex; flex-wrap: wrap; gap: 0.75rem; }
   .cookiebanner__knoppen .knop { min-height: 3rem; }
+  /* Desktop: smal blok rechtsonder, zodat de titel en de knoppen links vrij blijven. */
+  @media (min-width: 64em) {
+    .cookiebanner { left: auto; right: 1.5rem; bottom: 1.5rem; width: 25rem; }
+    .cookiebanner__knoppen .knop { flex: 1 1 calc(50% - 0.375rem); padding-inline: 0.5rem; }
+  }
   @media (max-width: 47.99em) {
-    /* Boven de vaste balk "Bel ons / Contact". */
+    /* Boven de vaste balk: daar blijft de knop "Kennismaken" altijd bereikbaar. */
     .cookiebanner { left: 0.5rem; right: 0.5rem; bottom: calc(var(--mobiele-balk) + env(safe-area-inset-bottom) + 0.5rem); max-height: calc(100vh - var(--mobiele-balk) - 2rem); }
     /* Compact op gsm: de banner mag de pagina (en het contactformulier) niet bedekken.
        "Alles weigeren" en "Alles aanvaarden" blijven even groot, naast elkaar. */
-    .cookiebanner__binnen { padding: 0.85rem 1rem 0.9rem; }
-    .cookiebanner__titel { font-size: 1.1rem; margin-bottom: 0.3rem; }
-    .cookiebanner__binnen p { font-size: 0.95rem; line-height: 1.45; margin-bottom: 0.7rem; }
+    .cookiebanner__binnen { padding: 0.75rem 0.9rem 0.6rem; }
+    /* Titel enkel voor schermlezers: scheelt een regel hoogte. */
+    .cookiebanner__titel { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+    .cookiebanner__binnen p { font-size: 0.95rem; line-height: 1.4; margin-bottom: 0.6rem; }
     .cookiebanner__knoppen { gap: 0.5rem; }
-    .cookiebanner__knoppen .knop { flex: 1 1 calc(50% - 0.25rem); min-height: 2.75rem; padding-inline: 0.5rem; font-size: 0.98rem; }
-    .cookiebanner__knoppen [data-keuze="instellingen"] { flex-basis: 100%; min-height: 2.5rem; border-color: transparent; background: transparent; text-decoration: underline; text-underline-offset: 0.2em; }
+    .cookiebanner__knoppen .knop { flex: 1 1 calc(50% - 0.25rem); min-height: 2.75rem; padding-inline: 0.25rem; font-size: 0.95rem; }
+    .cookiebanner__knoppen [data-keuze="instellingen"] { flex-basis: 100%; min-height: 2.45rem; padding-block: 0; margin-bottom: -0.4rem; border-color: transparent; background: transparent; text-decoration: underline; text-underline-offset: 0.2em; }
   }
   @media print { .cookiebanner { display: none !important; } }
 </style>

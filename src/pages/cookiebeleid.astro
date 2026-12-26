@@ -32,7 +32,7 @@ const tagId = cookies.googleTagId.trim();
                 <table>
                   <thead><tr><th scope="col">Naam</th><th scope="col">Aanbieder</th><th scope="col">Doel</th><th scope="col">Bewaartermijn</th></tr></thead>
                   <tbody>
-                    {c.items.map((i) => <tr><td><code>{i.naam}</code></td><td>{i.aanbieder}</td><td>{i.doel}</td><td>{i.duur}</td></tr>)}
+                    {c.items.map((i) => <tr><td data-kop="Naam"><code>{i.naam}</code></td><td data-kop="Aanbieder">{i.aanbieder}</td><td data-kop="Doel">{i.doel}</td><td data-kop="Bewaartermijn">{i.duur}</td></tr>)}
                   </tbody>
                 </table>
               </div>
@@ -72,6 +72,15 @@ const tagId = cookies.googleTagId.trim();
   table { width: 100%; border-collapse: collapse; font-size: 1rem; min-width: 32rem; }
   th, td { text-align: left; vertical-align: top; padding: 0.6rem 0.75rem 0.6rem 0; border-bottom: 1px solid var(--kleur-lijn); }
   th { font-weight: 650; border-bottom: 1.5px solid var(--kleur-lijn-sterk); }
+  /* Gsm: elke cookie als een blokje onder elkaar, zodat niets rechts uit beeld valt. */
+  @media (max-width: 47.99em) {
+    table { min-width: 0; }
+    table, tbody, tr, td { display: block; }
+    thead { display: none; }
+    tr { padding-block: 0.75rem; border-top: 1px solid var(--kleur-lijn-sterk); }
+    td { display: grid; grid-template-columns: 7.5rem minmax(0, 1fr); gap: 0.5rem; padding: 0.2rem 0; border: 0; }
+    td::before { content: attr(data-kop); font-weight: 650; }
+  }
   code { font-size: 0.95em; overflow-wrap: anywhere; }
   .bijgewerkt { margin-top: 2.5rem; color: var(--kleur-tekst-zacht); }
 </style>

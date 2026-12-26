@@ -5,6 +5,8 @@
  * vragen, verder lezen en opnieuw de afspraakknop. Met Breadcrumb-, Service- en FAQ-schema.
  */
 import Base from './Base.astro';
+import { Image } from 'astro:assets';
+import { paginafoto } from '../lib/paginafotos';
 import WhatsAppIcoon from '../components/WhatsAppIcoon.astro';
 import { site, afspraak, telHref, whatsappHref, whatsappKnopTekst } from '../config';
 import type { Funnelpagina } from '../data/funnel';
@@ -15,6 +17,23 @@ const { pagina: p, ouder, stad = false } = Astro.props;
 const basis = Astro.site ?? site.url;
 const url = new URL(Astro.url.pathname, basis).href;
 const afbeelding = await deelafbeelding(p.slug);
+
+/** Foto per landingspagina: slug van de pagina → bestand in src/assets/paginafotos/ (alt-tekst in lib/paginafotos.ts). */
+const fotoVan: Record<string, string> = {
+  'verzamelaars': 'oldtimer-onderhoud-weinig-rijden',
+  'oldtimer-geerfd': 'oldtimercollectie-overdragen',
+  'tweede-verblijf-aan-zee': 'oldtimers-na-2030',
+  'exclusieve-wagens': 'exclusieve-wagen-weinig-rijden',
+  'gent': 'oldtimer-lez-gent-antwerpen-brussel',
+  'sint-martens-latem': 'reiniging-en-coating',
+  'brugge': 'oldtimer-concours-rally-voorbereiden',
+  'knokke-heist': 'leder-hout-cabriodak-verzorgen',
+  'kortrijk': 'transport',
+  'roeselare': 'oldtimerkeuring',
+  'waregem': 'wax-of-keramische-coating',
+  'aalst': 'youngtimer',
+};
+const foto = fotoVan[p.slug] ? await paginafoto(fotoVan[p.slug]) : undefined;
 
 const kruimels = {
   '@context': 'https://schema.org',
@@ -42,7 +61,8 @@ const faq = {
 ---
 <Base title={p.title} description={p.description} ogImage={afbeelding} waOnderwerp={p.waOnderwerp}>
   <header class="paginakop">
-    <div class="wrap">
+    <div class="wrap kop">
+      <div>
       <nav aria-label="Kruimelpad" class="kruimelpad">
         <a href="/">Home</a> <span aria-hidden="true">›</span> <a href={ouder.href}>{ouder.label}</a>
       </nav>
@@ -53,6 +73,12 @@ const faq = {
         <a class="knop knop--groot knop--tweede" href={telHref}>Bel {site.telefoon.weergave}</a>
       </div>
       <p class="kop__klein">Kosteloos en vrijblijvend. Bij u thuis of in uw stalling, u kiest zelf het moment.</p>
+      </div>
+      {foto && (
+        <div class="kop__foto">
+          <Image src={foto.foto} alt={foto.alt} widths={[480, 800, 1200].filter((w) => w <= foto.foto.width)} sizes="(min-width: 75em) 34rem, (min-width: 64em) 42vw, 100vw" loading="eager" />
+        </div>
+      )}
     </div>
   </header>
 
@@ -115,7 +141,25 @@ const faq = {
   .paginakop h1 { max-width: 24ch; }
   .kop__knoppen { margin-top: 2rem; }
   .kop__klein { margin-top: 0.75rem; font-size: 1rem; color: var(--kleur-tekst-zacht); }
-  .funnel { max-width: 46rem; }
+  /* Desktop: foto naast de titel. Gsm en tablet: foto onder de knoppen, zodat die in het eerste scherm blijven. */
+  .kop { display: grid; gap: 2rem; }
+  .kop > * { min-width: 0; }
+  .kop__foto img { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: var(--radius); }
+  @media (min-width: 64em) {
+    .kop { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 3.5rem; align-items: center; }
+    .paginakop h1 { font-size: clamp(2.25rem, 3.9vw, 3.1rem); }
+    .kop__foto img { aspect-ratio: 4 / 3; }
+  }
+  @media (max-width: 47.99em) {
+    .paginakop { padding-top: 0.6rem; }
+    .kruimelpad { margin-bottom: 0.4rem; }
+    .paginakop h1 { font-size: clamp(1.6rem, 7.7vw, 2rem); margin-bottom: 0.35em; }
+    .paginakop .intro { font-size: 1.05em; line-height: 1.5; margin-bottom: 0; }
+    .kop__knoppen { margin-top: 1rem; gap: 0.75rem; }
+    .kop__knoppen .knop { min-height: 3.1rem; font-size: 1.1rem; }
+  }
+  .funnel > * { max-width: 46rem; }
+  .funnel :global(a) { display: inline-block; padding-block: 0.4rem; }
   .funnel h2 { font-size: clamp(1.45rem, 2.6vw, 1.85rem); margin-top: 2.5rem; }
   .funnel section:first-child h2, .funnel > h2:first-child { margin-top: 0; }
   .funnel ul { padding-left: 1.25rem; }
