@@ -168,7 +168,7 @@ export const doelgroepen: Funnelpagina[] = [
         titel: 'Onze aanpak',
         alineas: ['Wij komen bij u thuis en volgen uw wagen op zoals u dat wilt:'],
         lijst: [
-          'grondige reiniging met de hand, vanbinnen en vanbuiten, en bescherming van de lak met wax of coating;',
+          'detailing aan huis: grondige reiniging met de hand, vanbinnen en vanbuiten, en bescherming van de lak met wax of coating;',
           'rijklaar houden: batterij aan de onderhoudslader, bandenspanning, vloeistoffen;',
           'onderhoud en keuring op tijd, bij de dealer of de specialist van uw keuze, met vervoer heen en terug;',
           'een volledig dossier met elke beurt en factuur, handig bij verkoop of schade.',
@@ -191,6 +191,9 @@ export const doelgroepen: Funnelpagina[] = [
 
 /** Gemeenschappelijke vraag voor elke stadspagina. */
 const vraagThuis: Vraag = { vraag: 'Moet ik mijn wagens ergens naartoe brengen?', antwoord: 'Nee. Wij hebben geen eigen garage of stalling en komen naar u: bij u thuis of in uw eigen stalling. Moet een wagen naar een specialist of de keuring, dan regelen wij het vervoer.' };
+/** Zelfde beloftes als in de advertenties voor de steden (één vast aanspreekpunt, geen commissie, poetsen en detailing). */
+const vraagAanspreekpunt: Vraag = { vraag: 'Wie volgt mijn wagens op?', antwoord: 'U krijgt één vast aanspreekpunt: een van de oprichters. Wij nemen geen commissie van de garages en specialisten die we voor u inschakelen, en zonder uw akkoord gebeurt er niets.' };
+const vraagPoetsen: Vraag = { vraag: 'Poetsen jullie de wagens ook zelf?', antwoord: 'Ja. Wij reinigen en poetsen uw oldtimer, klassieke wagen of sportwagen met de hand, vanbinnen en vanbuiten, bij u ter plaatse. Zo’n grondige beurt heet ook wel detailing. Voor mechanisch werk schakelen we vaste specialisten in.' };
 
 export const steden: Funnelpagina[] = [
   {
@@ -218,7 +221,7 @@ export const steden: Funnelpagina[] = [
         ],
       },
     ],
-    vragen: [vraagThuis, { vraag: 'Regelen jullie de LEZ-registratie?', antwoord: 'Ja. We kijken per wagen na of hij de zone in mag en wat ervoor nodig is, en houden de registratie bij. Een registratie in Gent geldt ook voor Antwerpen; Brussel heeft eigen regels.' }],
+    vragen: [vraagThuis, vraagAanspreekpunt, vraagPoetsen, { vraag: 'Regelen jullie de LEZ-registratie?', antwoord: 'Ja. We kijken per wagen na of hij de zone in mag en wat ervoor nodig is, en houden de registratie bij. Een registratie in Gent geldt ook voor Antwerpen; Brussel heeft eigen regels.' }],
     links: [
       { href: '/gids/oldtimer-lez-gent-antwerpen-brussel/', label: 'Gids: met uw oldtimer in de lage-emissiezone' },
       { href: '/werkgebied/sint-martens-latem/', label: 'Sint-Martens-Latem en de Leiestreek' },
@@ -252,7 +255,7 @@ export const steden: Funnelpagina[] = [
         ],
       },
     ],
-    vragen: [vraagThuis, { vraag: 'Ook in Deurle, De Pinte en Deinze?', antwoord: 'Ja, in de hele Leiestreek en verder in heel Oost- en West-Vlaanderen.' }],
+    vragen: [vraagThuis, vraagAanspreekpunt, vraagPoetsen, { vraag: 'Ook in Deurle, De Pinte en Deinze?', antwoord: 'Ja, in de hele Leiestreek en verder in heel Oost- en West-Vlaanderen.' }],
     links: [
       { href: '/voor/verzamelaars/', label: 'Voor verzamelaars met meerdere wagens' },
       { href: '/gids/leder-hout-cabriodak-verzorgen/', label: 'Gids: leder, hout en cabriodak verzorgen' },
@@ -292,7 +295,7 @@ export const steden: Funnelpagina[] = [
         ],
       },
     ],
-    vragen: [vraagThuis, { vraag: 'Ik rijd alleen in de zomer. Is opvolging in de winter dan nodig?', antwoord: 'Juist dan. In de winter lijdt een wagen vooral onder vocht en een lege batterij. We maken hem winterklaar en zetten hem in het voorjaar weer rijklaar.' }],
+    vragen: [vraagThuis, vraagAanspreekpunt, vraagPoetsen, { vraag: 'Ik rijd alleen in de zomer. Is opvolging in de winter dan nodig?', antwoord: 'Juist dan. In de winter lijdt een wagen vooral onder vocht en een lege batterij. We maken hem winterklaar en zetten hem in het voorjaar weer rijklaar.' }],
     links: [
       { href: '/werkgebied/knokke-heist/', label: 'Oldtimers en exclusieve wagens in Knokke-Heist' },
       { href: '/voor/tweede-verblijf-aan-zee/', label: 'Een wagen in uw tweede verblijf aan zee' },
@@ -325,7 +328,7 @@ export const steden: Funnelpagina[] = [
         ],
       },
     ],
-    vragen: [vraagThuis, { vraag: 'Kunnen jullie langskomen als ik in het buitenland ben?', antwoord: 'Ja. We spreken vooraf af hoe we binnenkomen en houden u op de hoogte.' }],
+    vragen: [vraagThuis, vraagAanspreekpunt, vraagPoetsen, { vraag: 'Kunnen jullie langskomen als ik in het buitenland ben?', antwoord: 'Ja. We spreken vooraf af hoe we binnenkomen en houden u op de hoogte.' }],
     links: [
       { href: '/voor/tweede-verblijf-aan-zee/', label: 'Een wagen in uw tweede verblijf aan zee' },
       { href: '/gids/oldtimer-concours-rally-voorbereiden/', label: 'Gids: met uw oldtimer naar een concours of rally' },
@@ -365,7 +368,7 @@ export const steden: Funnelpagina[] = [
         ],
       },
     ],
-    vragen: [vraagThuis, { vraag: 'Kunnen jullie op korte termijn langskomen?', antwoord: 'Vaak wel, omdat we vlakbij zitten. In onze online agenda ziet u de eerstvolgende vrije momenten. Is het dringend, bel ons dan.' }],
+    vragen: [vraagThuis, vraagAanspreekpunt, vraagPoetsen, { vraag: 'Kunnen jullie op korte termijn langskomen?', antwoord: 'Vaak wel, omdat we vlakbij zitten. In onze online agenda ziet u de eerstvolgende vrije momenten. Is het dringend, bel ons dan.' }],
     links: [
       { href: '/werkgebied/roeselare/', label: 'Oldtimers en exclusieve wagens in Roeselare' },
       { href: '/werkgebied/waregem/', label: 'Oldtimers en exclusieve wagens in Waregem' },
@@ -405,7 +408,7 @@ export const steden: Funnelpagina[] = [
         ],
       },
     ],
-    vragen: [vraagThuis, { vraag: 'Mag de kennismaking ook op mijn bedrijf?', antwoord: 'Ja, als de wagens daar staan. Vul bij uw afspraak het adres in waar we ze kunnen bekijken.' }],
+    vragen: [vraagThuis, vraagAanspreekpunt, vraagPoetsen, { vraag: 'Mag de kennismaking ook op mijn bedrijf?', antwoord: 'Ja, als de wagens daar staan. Vul bij uw afspraak het adres in waar we ze kunnen bekijken.' }],
     links: [
       { href: '/werkgebied/kortrijk/', label: 'Oldtimers en exclusieve wagens in Kortrijk' },
       { href: '/gids/oldtimer-restauratie-kosten/', label: 'Gids: een oldtimer laten restaureren' },
@@ -445,7 +448,7 @@ export const steden: Funnelpagina[] = [
         ],
       },
     ],
-    vragen: [vraagThuis, { vraag: 'Hoe vaak komen jullie langs?', antwoord: 'Dat spreken we per wagen met u af, volgens het gebruik en de plek waar hij staat. Een wagen die veel rijdt, vraagt meer zorg dan een wagen in een droge garage.' }],
+    vragen: [vraagThuis, vraagAanspreekpunt, vraagPoetsen, { vraag: 'Hoe vaak komen jullie langs?', antwoord: 'Dat spreken we per wagen met u af, volgens het gebruik en de plek waar hij staat. Een wagen die veel rijdt, vraagt meer zorg dan een wagen in een droge garage.' }],
     links: [
       { href: '/werkgebied/kortrijk/', label: 'Oldtimers en exclusieve wagens in Kortrijk' },
       { href: '/voor/exclusieve-wagens/', label: 'Exclusieve wagens die weinig rijden' },
@@ -485,7 +488,7 @@ export const steden: Funnelpagina[] = [
         ],
       },
     ],
-    vragen: [vraagThuis, { vraag: 'Mag ik met mijn oldtimer naar Brussel?', antwoord: 'Voor oldtimers van 30 jaar of ouder met een O-plaat is er voorlopig een uitzondering. Kijk per wagen vooraf na of u ze moet aanvragen. Dat doen wij graag voor u.' }],
+    vragen: [vraagThuis, vraagAanspreekpunt, vraagPoetsen, { vraag: 'Mag ik met mijn oldtimer naar Brussel?', antwoord: 'Voor oldtimers van 30 jaar of ouder met een O-plaat is er voorlopig een uitzondering. Kijk per wagen vooraf na of u ze moet aanvragen. Dat doen wij graag voor u.' }],
     links: [
       { href: '/werkgebied/gent/', label: 'Oldtimers en exclusieve wagens in Gent' },
       { href: '/gids/oldtimer-lez-gent-antwerpen-brussel/', label: 'Gids: met uw oldtimer in de lage-emissiezone' },

@@ -59,7 +59,7 @@ const schema = {
           <!-- Stap 1 -->
           <fieldset class="stap" data-stap="1">
             <legend class="stap__kop"><span class="stap__nr" aria-hidden="true">1</span> Kies een dag en een uur</legend>
-            <p class="hint">Maandag tot vrijdag. Liever op zaterdag of op een ander moment? <a href={telHref}>Bel ons</a>.</p>
+            <p class="hint">Maandag tot vrijdag. Liever vroeger, op zaterdag of op een ander moment? <a href={telHref}>Bel ons</a>.</p>
             <p class="veld__fout" role="alert" data-fout-moment hidden></p>
             <div class="dagen" data-dagen role="group" aria-label="Beschikbare dagen"></div>
             <button type="button" class="knop knop--tweede knop--klein" data-meer-dagen hidden>Toon meer dagen</button>
@@ -183,7 +183,8 @@ const schema = {
         </div>
 
         <div class="reserve" data-reserve hidden>
-          <div class="kaart melding">
+          <div class="kaart melding" data-reserve-melding tabindex="-1">
+            <p data-reserve-verzenden hidden><strong>Uw aanvraag is niet doorgekomen.</strong> Er ging iets mis met de online agenda. Uw gegevens staan hieronder al klaar. Verstuur ze opnieuw, dan bellen wij u binnen één werkdag terug om het moment af te spreken. Of bel ons meteen op <a href={telHref}>{site.telefoon.weergave}</a>.</p>
             <p data-reserve-volzet hidden><strong>De komende weken is alles volzet.</strong> Laat hieronder uw gegevens achter, dan bellen wij u binnen één werkdag terug en zoeken we samen een moment. Of bel ons meteen op <a href={telHref}>{site.telefoon.weergave}</a>.</p>
             <p data-reserve-storing hidden><strong>De online agenda is even niet bereikbaar.</strong> Laat hieronder uw gegevens achter, dan bellen wij u binnen één werkdag terug om een moment af te spreken. Of bel ons meteen op <a href={telHref}>{site.telefoon.weergave}</a>.</p>
           </div>
@@ -289,6 +290,7 @@ const schema = {
   .klein { font-size: 1rem; color: var(--kleur-tekst-zacht); }
   .melding { border-left: 4px solid var(--kleur-accent-2); margin-bottom: 2rem; }
   .melding p { margin: 0; }
+  .melding:focus { outline: none; }
 
   .zij__kop { font-family: var(--font-tekst); font-size: 0.9rem; font-weight: 650; letter-spacing: 0.1em; text-transform: uppercase; color: var(--kleur-tekst); margin: 1.75rem 0 0.75rem; }
   .zij__kop:first-child { margin-top: 0; }

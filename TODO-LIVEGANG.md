@@ -16,7 +16,7 @@ Legende: 🔴 blokkerend voor livegang · 🟠 belangrijk · 🟢 kleiner
 ## 🟠 00. Online afspraken en landingspagina's (16 december 2026)
 
 - `/afspraak/`: bezoekers plannen zelf een kosteloze kennismaking (altijd in persoon, 90 minuten in de agenda), rechtstreeks in de agenda van het team. Dat is dezelfde agenda als APEX Detailing: de afspraken staan in apexdetailing.be/beheer/ (bruin gekleurd) en in het agenda-abonnement. Een detailingbeurt maakt dat moment dus ook onbeschikbaar voor een kennismaking, en omgekeerd.
-- Alle knoppen "Kennismaking aanvragen" leiden nu naar `/afspraak/`. Het oude formulier op /contact/ blijft ("Of laat u terugbellen"), en verschijnt ook op /afspraak/ als de agenda niet bereikbaar is.
+- Alle knoppen "Kennismaking aanvragen" leiden nu naar `/afspraak/`. Het oude formulier op /contact/ blijft ("Of laat u terugbellen"), en verschijnt ook op /afspraak/ als de agenda niet bereikbaar is of als het verzenden door een storing mislukt (dan met de ingevulde gegevens erbij).
 - Nieuwe landingspagina's (inhoud in `src/data/funnel.ts`): 4 doelgroepen onder `/voor/` en 8 steden onder `/werkgebied/`.
 - Sinds 24 december 2026 is een afspraak pas definitief als het team ze bevestigt in apexdetailing.be/beheer/. De klant krijgt eerst een mail "nog te bevestigen" en daarna een mail "bevestigd". De site belooft dat binnen één werkdag. Het formulier vraagt ook waar de wagens staan en hoe we binnen raken.
 - Mails: de klant krijgt ze van "APEX Collection Care <afspraken@send.apexdetailing.be>", met antwoordadres info@apexcollectioncare.be; het team krijgt een mail op info@apexcollectioncare.be.

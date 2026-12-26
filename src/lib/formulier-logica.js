@@ -14,6 +14,7 @@ export const VELDEN = {
   aantal_wagens: 'Aantal wagens',
   voorkeursmoment: 'Beste belmoment',
   boodschap: 'Boodschap',
+  bron: 'Eerste bezoek (bron | pagina)',
 };
 
 /** Foutmeldingen zoals de bezoeker ze te zien krijgt. */
@@ -25,7 +26,7 @@ export const FOUTMELDINGEN = {
   voorkeursmoment: 'Kies een van de mogelijkheden in de lijst.',
 };
 
-const MAX = { naam: 120, telefoon: 40, email: 160, aantal_wagens: 10, voorkeursmoment: 20, boodschap: 3000 };
+const MAX = { naam: 120, telefoon: 40, email: 160, aantal_wagens: 10, voorkeursmoment: 20, boodschap: 3000, bron: 200 };
 export const KEUZES = {
   aantal_wagens: ['', '1-3', '4-9', '10+'],
   voorkeursmoment: ['', 'voormiddag', 'namiddag', 'zaterdag'],
