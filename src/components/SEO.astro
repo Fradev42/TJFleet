@@ -24,7 +24,7 @@ const ogUrl = new URL(ogImage, Astro.site ?? site.url).href;
 const volledigeTitel = `${title} | ${site.naam}`;
 
 const schema = bedrijfsSchema(site, {
-  description: 'Onafhankelijk beheer en verzorging van oldtimers en exclusieve wagens: onderhoud, reiniging met wax of coating, keuring, verzekering, transport en een volledig dossier per wagen.',
+  description: 'Onafhankelijk beheer en verzorging van oldtimers en exclusieve wagens: onderhoud, reiniging met wax, keuring, verzekering, transport en een volledig dossier per wagen.',
   logo: new URL('/apple-touch-icon.png', site.url).href,
   image: new URL(standaardDeelafbeelding, Astro.site ?? site.url).href,
   address: {
