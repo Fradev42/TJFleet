@@ -1,6 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
-import { site, telHref } from '../config';
+import { site, telHref, afspraak } from '../config';
 ---
 <Base title="Pagina niet gevonden" description="Deze pagina bestaat niet (meer)." noindex>
   <section class="sectie">
@@ -8,6 +8,18 @@ import { site, telHref } from '../config';
       <h1>Deze pagina vinden we niet</h1>
       <p class="intro">Misschien is het adres veranderd. Ga terug naar de startpagina, of bel ons op <a href={telHref}>{site.telefoon.weergave}</a>.</p>
       <p><a class="knop" href="/">Naar de startpagina</a></p>
+      <p>Of ga meteen naar:</p>
+      <ul class="verder">
+        <li><a href="/diensten/">Onze diensten</a></li>
+        <li><a href="/gids/">Gidsen voor eigenaars</a></li>
+        <li><a href="/werkgebied/">Ons werkgebied</a></li>
+        <li><a href={afspraak.pagina}>{afspraak.knop}</a></li>
+      </ul>
     </div>
   </section>
 </Base>
+
+<style>
+  .verder { list-style: none; padding: 0; margin: 0; }
+  .verder a { display: inline-flex; align-items: center; min-height: 2.75rem; }
+</style>

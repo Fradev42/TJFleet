@@ -250,4 +250,6 @@ export const afspraak = {
   api: (import.meta.env?.PUBLIC_AFSPRAAK_API as string | undefined) || 'https://apexdetailing.be/api/cc',
   /** Tekst van de knoppen die naar de afspraakpagina leiden, overal dezelfde. */
   knop: 'Plan een kennismaking',
+  /** Korte vorm, enkel waar weinig plaats is: de kop en de vaste balk op gsm. */
+  knopKort: 'Kennismaken',
 };
