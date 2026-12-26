@@ -32,6 +32,8 @@ const SERVERFOUTEN: Record<string, string> = {
 
 /** Antwoordt de agenda niet binnen deze tijd, dan tonen we het terugbelformulier. */
 const WACHTTIJD = 6000;
+/** Versturen mag langer duren: de server stuurt dan ook de mails. */
+const WACHTTIJD_VERSTUREN = 20000;
 
 export function planner() {
   const form = document.querySelector<HTMLFormElement>('[data-planner]');
@@ -59,12 +61,40 @@ export function planner() {
   let start: number | null = null;
   let vraag = 0;
 
-  /** Het terugbelformulier in de plaats van de agenda: bij een storing, of als alles volzet is. */
-  function reserve(reden: 'storing' | 'volzet') {
+  /** Het terugbelformulier in de plaats van de agenda: bij een storing (ook tijdens het verzenden), of als alles volzet is. */
+  function reserve(reden: 'storing' | 'volzet' | 'verzenden') {
     laden.hidden = true;
     form.hidden = true;
     $('[data-reserve]').hidden = false;
     $(`[data-reserve-${reden}]`).hidden = false;
+  }
+
+  /** Mislukt het verzenden door een storing, dan zet dit alles wat al ingevuld was klaar in het terugbelformulier. */
+  function reserveMetGegevens() {
+    const keuze = (n: string) => {
+      const s = form!.querySelector<HTMLSelectElement>(`select[name="${n}"]`)!;
+      return s.value ? s.selectedOptions[0].text : '';
+    };
+    const interesse = [...form!.querySelectorAll<HTMLInputElement>('[name="interesse"]:checked')].map((v) => v.closest('label')!.textContent!.trim());
+    const doel = document.querySelector<HTMLFormElement>('form.formulier');
+    if (doel) {
+      const zet = (n: string, waarde: string) => { doel.querySelector<HTMLInputElement>(`[name="${n}"]`)!.value = waarde; };
+      for (const n of ['naam', 'telefoon', 'email']) zet(n, veld(n).value.trim());
+      zet('boodschap', [
+        ['Gewenst moment', `${langDatum(datum)} om ${uur(start!)}`],
+        ['Adres', veld('gemeente').value.trim()],
+        ['Aantal wagens', keuze('aantal')],
+        ['Wagens', veld('wagens').value.trim()],
+        ['Stalling', keuze('stalling')],
+        ['Toegang en parkeren', veld('toegang').value.trim()],
+        ['Interesse', interesse.join(', ')],
+        ['Boodschap', veld('boodschap').value.trim()],
+      ].filter(([, w]) => w).map(([k, w]) => `${k}: ${w}`).join('\n'));
+    }
+    reserve('verzenden');
+    const melding = $('[data-reserve-melding]');
+    melding.focus({ preventScroll: true });
+    melding.scrollIntoView({ block: 'center' });
   }
 
   function verbergFoutMoment() {
@@ -232,10 +262,13 @@ export function planner() {
     };
     knop.disabled = true;
     knop.textContent = 'Bezig met versturen…';
+    const stop = new AbortController();
+    const klok = setTimeout(() => stop.abort(), WACHTTIJD_VERSTUREN);
     try {
-      const res = await fetch(`${api}/boeken`, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(invoer) });
+      const res = await fetch(`${api}/boeken`, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(invoer), signal: stop.signal });
       const data = await res.json().catch(() => ({}));
       if (res.ok && data.ok) return gelukt(data);
+      if (res.status >= 500) return reserveMetGegevens();
       const veldfouten = (Array.isArray(data.fouten) ? data.fouten : []).filter((n: string) => n in MELDINGEN);
       if (veldfouten.length) toonFouten(veldfouten);
       else {
@@ -244,8 +277,12 @@ export function planner() {
         if (data.fout === 'moment-niet-meer-vrij') kiesDag(datum);
       }
     } catch {
-      fout.textContent = 'Geen verbinding met de agenda. Probeer het opnieuw, of bel ons.';
+      // Zonder internet lukt ook het terugbelformulier niet: dan blijft alles staan om opnieuw te proberen.
+      if (navigator.onLine) return reserveMetGegevens();
+      fout.textContent = 'U hebt geen internetverbinding. Probeer het opnieuw zodra u weer verbinding hebt, of bel ons.';
       fout.hidden = false;
+    } finally {
+      clearTimeout(klok);
     }
     knop.disabled = false;
     knop.textContent = 'Vraag deze kennismaking aan';
@@ -263,6 +300,8 @@ export function planner() {
     kaart.focus();
     kaart.scrollIntoView({ behavior: 'smooth', block: 'start' });
     // CookieBanner.astro meet de aanvraag (Google Analytics en Google Ads), enkel met toestemming.
+    // Zonder geboekt moment was het een robot die het lokaasveld invulde: die telt niet mee.
+    if (!b) return;
     document.dispatchEvent(new CustomEvent('apex:aanvraag', { detail: { id: nieuwKenmerk(), formulier: 'afspraak' } }));
   }
 

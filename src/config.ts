@@ -192,6 +192,7 @@ export const cookies = {
       altijdAan: false,
       items: [
         { naam: '_gcl_au', aanbieder: 'Google (Google Ads)', doel: 'Meet welke advertentie tot een bezoek of aanvraag leidde.', duur: '90 dagen' },
+        { naam: '_gcl_aw', aanbieder: 'Google (Google Ads)', doel: 'Onthoudt op welke advertentie u klikte. Enkel als u via een advertentie op onze site komt.', duur: '90 dagen' },
       ],
     },
   ],

@@ -18,6 +18,8 @@ const m = bouwEmail(leesFormulier(fd({ naam: 'Eve\r\nBcc: x@y.z', telefoon: '047
 assert.equal(m.onderwerp, 'Kennismaking aangevraagd: Eve Bcc: x@y.z');
 assert.equal(m.antwoordAan, 'a@b.be');
 assert.match(m.tekst, /Beste belmoment: -/);
+assert.match(m.tekst, /Eerste bezoek \(bron \| pagina\): -/, 'zonder JavaScript is er geen bron');
+assert.match(bouwEmail(leesFormulier(fd({ naam: 'A', telefoon: '0470123456', bron: 'google-ads | /werkgebied/gent/' }))).tekst, /google-ads \| \/werkgebied\/gent\//);
 const info = { naam: 'APEX Collection Care', telefoon: '0495 81 60 07', email: 'info@apexcollectioncare.be' };
 assert.equal(bouwBevestiging(leesFormulier(fd({ naam: 'A', telefoon: '0470123456' })), info), undefined, 'geen e-mail, geen bevestiging');
 const b = bouwBevestiging(leesFormulier(fd({ naam: 'Spam tekst http://x', telefoon: '0470123456', email: 'a@b.be', boodschap: 'koop nu' })), info);

@@ -18,6 +18,9 @@ import { formulier, site, telHref, mailHref, whatsappHref } from '../config';
     <input id="website" name="website" type="text" tabindex="-1" autocomplete="off" />
   </div>
 
+  <!-- Bron van het bezoek (zie huisstijl/bezoekbron.js); ingevuld door het script hieronder. -->
+  <input type="hidden" name="bron" />
+
   <div class="veld">
     <label for="naam">Uw naam <span class="verplicht">(verplicht)</span></label>
     <input id="naam" name="naam" type="text" autocomplete="name" required maxlength="120" aria-describedby="naam-fout" />
@@ -82,6 +85,7 @@ import { formulier, site, telHref, mailHref, whatsappHref } from '../config';
   const form = document.querySelector<HTMLFormElement>('form.formulier');
   if (form) {
     form.noValidate = true;
+    try { form.querySelector<HTMLInputElement>('[name="bron"]')!.value = sessionStorage.getItem('apex-bron') || ''; } catch { /* privé-modus */ }
     const samenvatting = form.querySelector<HTMLElement>('.formulier__samenvatting')!;
     const fout = form.querySelector<HTMLElement>('.formulier__fout')!;
     const knop = form.querySelector<HTMLButtonElement>('button[type=submit]')!;
@@ -126,7 +130,8 @@ import { formulier, site, telHref, mailHref, whatsappHref } from '../config';
         const data = await res.json().catch(() => ({}));
         if (res.ok && data.ok) {
           // Het kenmerk zorgt dat CookieBanner.astro elke aanvraag precies één keer meet.
-          window.location.assign(`/contact/bedankt/?aanvraag=${nieuwKenmerk()}`);
+          // Een robot die het lokaasveld invulde, telt niet mee.
+          window.location.assign(veld('website')!.value ? '/contact/bedankt/' : `/contact/bedankt/?aanvraag=${nieuwKenmerk()}`);
           return;
         }
         if (Array.isArray(data.fouten) && data.fouten.length) toonFouten(data.fouten);
