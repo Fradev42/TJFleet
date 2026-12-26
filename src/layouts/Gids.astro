@@ -6,7 +6,7 @@ import WhatsAppIcoon from '../components/WhatsAppIcoon.astro';
  */
 import Base from './Base.astro';
 import { site, telHref, whatsappHref, whatsappKnopTekst, team, standaardAuteur, afspraak } from '../config';
-import { verwanteGidsen } from '../gidsen';
+import { verwanteGidsen, landingVoorGids } from '../gidsen';
 import { Image } from 'astro:assets';
 import { paginafoto, deelafbeelding } from '../lib/paginafotos';
 
@@ -35,6 +35,7 @@ const afbeelding = await deelafbeelding(slug);
 const persoon = team.find((p) => p.naam === auteur);
 if (!persoon) throw new Error(`Onbekende auteur "${auteur}" in ${Astro.url.pathname}; gebruik een naam uit team in src/config.ts.`);
 const verder = verwanteGidsen(Astro.url.pathname);
+const landing = landingVoorGids(Astro.url.pathname);
 const fmt = (d: string) => new Date(d).toLocaleDateString('nl-BE', { day: 'numeric', month: 'long', year: 'numeric' });
 const pagina = new URL(Astro.url.pathname, Astro.site ?? site.url).href;
 
@@ -115,6 +116,7 @@ const kruimels = {
           <h2 id="verder-titel">Verder lezen</h2>
           <ul>
             {verder.map((g) => <li><a href={g.href}><span class="gids__verder-titel">{g.titel}</span><span>{g.tekst}</span></a></li>)}
+            {landing && <li><a href={`/voor/${landing.slug}/`}><span class="gids__verder-titel">{landing.title}</span><span>Wat wij voor u kunnen doen.</span></a></li>}
           </ul>
         </nav>
       )}

@@ -1,5 +1,5 @@
 /**
- * Maakt per gids en dienstpagina een deelafbeelding (1200 × 630) in public/og/<slug>.jpg,
+ * Maakt per gids, dienstpagina en landingspagina een deelafbeelding (1200 × 630) in public/og/<slug>.jpg,
  * met de titel van de pagina. Een eigen foto in src/assets/paginafotos/ gaat altijd voor.
  *
  * Gebruik: npm run build && npm run og && npm run build
@@ -18,7 +18,7 @@ if (!existsSync(dist)) throw new Error('Eerst npm run build uitvoeren.');
 mkdirSync(join(root, 'public', 'og'), { recursive: true });
 
 const paginas = [];
-for (const [map, label] of [['gids', 'Gids'], ['diensten', 'Dienst']]) {
+for (const [map, label] of [['gids', 'Gids'], ['diensten', 'Dienst'], ['voor', 'Voor wie'], ['werkgebied', 'Werkgebied']]) {
   for (const slug of readdirSync(join(dist, map), { withFileTypes: true }).filter((d) => d.isDirectory()).map((d) => d.name)) {
     const html = readFileSync(join(dist, map, slug, 'index.html'), 'utf8');
     const h1 = html.match(/<h1[^>]*>([\s\S]*?)<\/h1>/)?.[1].replace(/<[^>]+>/g, '').trim();

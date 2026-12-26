@@ -4,6 +4,7 @@
  * bezoek uit sessionStorage (zie Base.astro), zodat we weten via welke pagina klanten binnenkomen.
  */
 import { telefoonGeldig, emailGeldig } from './formulier-logica.js';
+import { nieuwKenmerk } from './aanvraag-kenmerk';
 
 type Dag = { datum: string; vrij: number };
 
@@ -29,7 +30,8 @@ const SERVERFOUTEN: Record<string, string> = {
   'te-veel-op-nummer': 'Op dit telefoonnummer staan al twee afspraken gepland. Bel ons als u er nog een wilt.',
 };
 
-declare global { interface Window { gtag?: (...a: unknown[]) => void } }
+/** Antwoordt de agenda niet binnen deze tijd, dan tonen we het terugbelformulier. */
+const WACHTTIJD = 6000;
 
 export function planner() {
   const form = document.querySelector<HTMLFormElement>('[data-planner]');
@@ -43,6 +45,7 @@ export function planner() {
   const urenEl = $('[data-uren]');
   const urenKop = $('[data-uren-kop]');
   const foutMoment = $('[data-fout-moment]');
+  const status = $('[data-status]');
   const overzicht = $('[data-overzicht]');
   const overzichtTekst = $('[data-overzicht-tekst]');
   const samenvatting = $('[data-samenvatting]');
@@ -56,17 +59,29 @@ export function planner() {
   let start: number | null = null;
   let vraag = 0;
 
-
-  function reserve() {
+  /** Het terugbelformulier in de plaats van de agenda: bij een storing, of als alles volzet is. */
+  function reserve(reden: 'storing' | 'volzet') {
     laden.hidden = true;
     form.hidden = true;
     $('[data-reserve]').hidden = false;
+    $(`[data-reserve-${reden}]`).hidden = false;
+  }
+
+  function verbergFoutMoment() {
+    foutMoment.hidden = true;
+    foutMoment.textContent = '';
   }
 
   async function haal(pad: string) {
-    const res = await fetch(`${api}/${pad}`, { headers: { Accept: 'application/json' } });
-    if (!res.ok) throw new Error(String(res.status));
-    return res.json();
+    const stop = new AbortController();
+    const klok = setTimeout(() => stop.abort(), WACHTTIJD);
+    try {
+      const res = await fetch(`${api}/${pad}`, { headers: { Accept: 'application/json' }, signal: stop.signal });
+      if (!res.ok) throw new Error(String(res.status));
+      return await res.json();
+    } finally {
+      clearTimeout(klok);
+    }
   }
 
   function werkOverzichtBij() {
@@ -82,6 +97,7 @@ export function planner() {
       const b = document.createElement('button');
       b.type = 'button';
       b.className = 'dag';
+      b.dataset.datum = d.datum;
       b.disabled = d.vrij === 0;
       b.setAttribute('aria-pressed', String(d.datum === datum));
       b.setAttribute('aria-label', `${langDatum(d.datum)}${d.vrij ? '' : ', volzet'}`);
@@ -90,6 +106,11 @@ export function planner() {
       return b;
     }));
     meer.hidden = toonAantal >= dagen.length;
+  }
+
+  /** Enkel de markering aanpassen, niet de knoppen: zo blijft de focus op de gekozen dag staan. */
+  function markeerDag() {
+    dagenEl.querySelectorAll<HTMLElement>('.dag').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.datum === datum)));
   }
 
   async function laadDagen() {
@@ -103,29 +124,35 @@ export function planner() {
       if (nr !== vraag) return;
       dagen = data.dagen || [];
       if (!dagen.some((d) => d.vrij > 0)) {
-        dagenEl.innerHTML = '<p>De komende weken is alles volzet. Bel ons, dan zoeken we samen een moment.</p>';
+        reserve('volzet');
         return;
       }
       tekenDagen();
     } catch {
-      if (nr === vraag) reserve();
+      if (nr === vraag) reserve('storing');
     }
   }
 
   async function kiesDag(d: string) {
     datum = d; start = null;
-    foutMoment.hidden = true;
-    tekenDagen();
+    verbergFoutMoment();
+    markeerDag();
     werkOverzichtBij();
     urenBlok.hidden = false;
     urenKop.textContent = `Vrije uren op ${langDatum(d)}`;
     urenEl.textContent = 'Uren worden geladen…';
+    status.textContent = '';
     const nr = ++vraag;
     try {
       const data = await haal(`beschikbaarheid?soort=thuis&datum=${d}`);
       if (nr !== vraag) return;
       const starts: number[] = data.starts || [];
-      if (!starts.length) { urenEl.textContent = 'Deze dag is intussen volzet. Kies een andere dag.'; return; }
+      if (!starts.length) {
+        urenEl.textContent = 'Deze dag is intussen volzet. Kies een andere dag.';
+        status.textContent = urenEl.textContent;
+        return;
+      }
+      status.textContent = `${starts.length === 1 ? 'Eén vrij uur' : `${starts.length} vrije uren`} op ${langDatum(d)}. Kies hieronder een uur.`;
       urenEl.replaceChildren(...starts.map((s) => {
         const b = document.createElement('button');
         b.type = 'button';
@@ -135,13 +162,15 @@ export function planner() {
         b.addEventListener('click', () => {
           start = s;
           urenEl.querySelectorAll('.uur').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
-          foutMoment.hidden = true;
+          verbergFoutMoment();
           werkOverzichtBij();
         });
         return b;
       }));
     } catch {
-      if (nr === vraag) urenEl.textContent = 'De uren konden niet geladen worden. Probeer opnieuw of bel ons.';
+      if (nr !== vraag) return;
+      urenEl.textContent = 'De uren konden niet geladen worden. Kies de dag opnieuw of bel ons.';
+      status.textContent = urenEl.textContent;
     }
   }
 
@@ -169,14 +198,23 @@ export function planner() {
     if (f.length) form.querySelector<HTMLElement>(`[name="${f[0]}"]`)?.focus();
   }
 
-  meer.addEventListener('click', () => { toonAantal += 10; tekenDagen(); });
+  meer.addEventListener('click', () => {
+    const eerste = toonAantal;
+    toonAantal += 10;
+    tekenDagen();
+    // Verder op de eerste nieuwe dag: de knop zelf kan verdwenen zijn.
+    [...dagenEl.querySelectorAll<HTMLButtonElement>('.dag')].slice(eerste).find((b) => !b.disabled)?.focus();
+  });
 
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
     fout.hidden = true;
     if (!datum || start === null) {
       foutMoment.hidden = false;
-      (dagenEl.querySelector<HTMLElement>('.dag:not(:disabled)'))?.focus();
+      foutMoment.textContent = datum ? 'Kies nog een uur.' : 'Kies eerst een dag en een uur.';
+      const doel = (datum && urenEl.querySelector<HTMLElement>('.uur')) || dagenEl.querySelector<HTMLElement>('.dag:not(:disabled)');
+      doel?.focus({ preventScroll: true });
+      foutMoment.scrollIntoView({ block: 'center' });
       return;
     }
     const f = controleer();
@@ -198,7 +236,8 @@ export function planner() {
       const res = await fetch(`${api}/boeken`, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(invoer) });
       const data = await res.json().catch(() => ({}));
       if (res.ok && data.ok) return gelukt(data);
-      if (Array.isArray(data.fouten) && data.fouten.length) toonFouten(data.fouten);
+      const veldfouten = (Array.isArray(data.fouten) ? data.fouten : []).filter((n: string) => n in MELDINGEN);
+      if (veldfouten.length) toonFouten(veldfouten);
       else {
         fout.textContent = SERVERFOUTEN[data.fout] || 'Het versturen is niet gelukt. Probeer het opnieuw, of bel ons.';
         fout.hidden = false;
@@ -223,10 +262,8 @@ export function planner() {
       : 'We bellen of mailen u nog om het moment te bevestigen.';
     kaart.focus();
     kaart.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    window.gtag?.('event', 'generate_lead', { formulier: 'afspraak', soort: 'thuis' });
-    // Google Ads-conversie "Afspraak Collection Care" (enkel verstuurd als de bezoeker marketingcookies aanvaardde).
-    const ads = (window as any).__apexCookies?.adsAfspraak as string | undefined;
-    if (ads) window.gtag?.('event', 'conversion', { send_to: ads });
+    // CookieBanner.astro meet de aanvraag (Google Analytics en Google Ads), enkel met toestemming.
+    document.dispatchEvent(new CustomEvent('apex:aanvraag', { detail: { id: nieuwKenmerk(), formulier: 'afspraak' } }));
   }
 
   // Start: werkt de agenda? Anders meteen het gewone formulier.
@@ -237,5 +274,5 @@ export function planner() {
       form.hidden = false;
       return laadDagen();
     })
-    .catch(reserve);
+    .catch(() => reserve('storing'));
 }

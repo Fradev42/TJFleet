@@ -20,6 +20,7 @@ const paginas = [];
 const fouten = [];
 const fout = (pagina, tekst) => fouten.push(`${pagina}: ${tekst}`);
 const ontsnapt = (s) => s.replace(/&amp;/g, '&').replace(/&#39;/g, "'").replace(/&quot;/g, '"');
+const gezien = { title: new Map(), description: new Map() };
 const bestaat = (href) => {
   const pad = decodeURI(href.split('#')[0].split('?')[0]);
   if (pad === '' ) return true;
@@ -37,6 +38,12 @@ for (const bestand of paginas) {
   if (!titel) fout(url, 'geen <title>');
   else if (titel.length > 60 && !noindex) fout(url, `title is ${titel.length} tekens (max. 60): ${titel}`);
   if (!noindex && (beschrijving.length < 110 || beschrijving.length > 160)) fout(url, `description is ${beschrijving.length} tekens (110 tot 160)`);
+
+  // Twee pagina's met dezelfde titel of beschrijving concurreren met elkaar in Google.
+  if (!noindex) for (const [soort, waarde] of [['title', titel], ['description', beschrijving]]) {
+    if (gezien[soort].has(waarde)) fout(url, `zelfde ${soort} als ${gezien[soort].get(waarde)}: ${waarde}`);
+    else gezien[soort].set(waarde, url);
+  }
 
   const h1 = (html.match(/<h1[\s>]/g) || []).length;
   if (h1 !== 1) fout(url, `${h1} keer <h1> in plaats van 1`);

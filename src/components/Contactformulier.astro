@@ -77,6 +77,7 @@ import { formulier, site, telHref, mailHref, whatsappHref } from '../config';
   // Met JavaScript: duidelijke foutmeldingen per veld en verzenden zonder de pagina te verlaten.
   // Zonder JavaScript post het formulier gewoon; de browser en de server controleren de velden.
   import { FOUTMELDINGEN, telefoonGeldig, emailGeldig } from '../lib/formulier-logica.js';
+  import { nieuwKenmerk } from '../lib/aanvraag-kenmerk';
 
   const form = document.querySelector<HTMLFormElement>('form.formulier');
   if (form) {
@@ -124,7 +125,8 @@ import { formulier, site, telHref, mailHref, whatsappHref } from '../config';
         const res = await fetch(form.action, { method: 'POST', headers: { Accept: 'application/json' }, body: new FormData(form) });
         const data = await res.json().catch(() => ({}));
         if (res.ok && data.ok) {
-          window.location.assign('/contact/bedankt/');
+          // Het kenmerk zorgt dat CookieBanner.astro elke aanvraag precies één keer meet.
+          window.location.assign(`/contact/bedankt/?aanvraag=${nieuwKenmerk()}`);
           return;
         }
         if (Array.isArray(data.fouten) && data.fouten.length) toonFouten(data.fouten);

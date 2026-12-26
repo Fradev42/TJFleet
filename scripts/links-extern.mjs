@@ -1,7 +1,7 @@
 /**
  * Controleert of de externe links (vooral de bronnen in de gidsen) nog werken.
  * Gebruik: npm run build && npm run links:extern
- * Sommige sites weigeren automatische aanvragen (403); kijk die links dan even met de hand na.
+ * Sommige sites weigeren automatische aanvragen (403, 999) of zijn even onbereikbaar (5xx); kijk die links met de hand na.
  */
 import { readFileSync, readdirSync, statSync, existsSync } from 'node:fs';
 import { join, resolve } from 'node:path';
@@ -29,7 +29,7 @@ const twijfel = [];
 await Promise.all([...links.keys()].map(async (url) => {
   try {
     const res = await fetch(url, { redirect: 'follow', signal: AbortSignal.timeout(20000), headers: { 'User-Agent': 'Mozilla/5.0 (linkcontrole)' } });
-    if (res.status === 404 || res.status === 410 || res.status >= 500) kapot.push(`${res.status} ${url} (op ${links.get(url).join(', ')})`);
+    if (res.status === 404 || res.status === 410) kapot.push(`${res.status} ${url} (op ${links.get(url).join(', ')})`);
     else if (res.status >= 400) twijfel.push(`${res.status} ${url}`);
   } catch (e) {
     twijfel.push(`geen antwoord ${url}`);

@@ -153,7 +153,7 @@ export const doelgroepen: Funnelpagina[] = [
   {
     slug: 'exclusieve-wagens',
     kort: 'Exclusieve wagens',
-    title: 'Exclusieve wagen die weinig rijdt',
+    title: 'Beheer van exclusieve wagens',
     description: 'Een Porsche, Ferrari of Aston Martin die vooral stilstaat? Wij houden hem rijklaar, beschermen de lak en plannen onderhoud op tijd, bij u thuis.',
     h1: 'Een exclusieve wagen die vooral stilstaat, verdient meer dan een hoes',
     intro: 'Een sportwagen of grand tourer rijdt vaak maar enkele duizenden kilometers per jaar. Toch veroudert hij: de batterij, de banden, de remvloeistof. Wij zorgen dat hij altijd klaarstaat zoals op de dag dat u hem kocht.',
@@ -222,6 +222,7 @@ export const steden: Funnelpagina[] = [
     links: [
       { href: '/gids/oldtimer-lez-gent-antwerpen-brussel/', label: 'Gids: met uw oldtimer in de lage-emissiezone' },
       { href: '/werkgebied/sint-martens-latem/', label: 'Sint-Martens-Latem en de Leiestreek' },
+      { href: '/werkgebied/aalst/', label: 'Aalst en de Denderstreek' },
       { href: '/gids/youngtimer/', label: 'Gids: youngtimers' },
     ],
     waOnderwerp: 'mijn wagens in Gent',
