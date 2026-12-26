@@ -22,9 +22,24 @@ const TELEFOON = site.telefoon.weergave;
 const TEL_LINK = `tel:${site.telefoon.link}`;
 const STANDAARD_ONTVANGER = 'info@apexcollectioncare.be';
 
-const antwoord = maakAntwoord({
+/** public/_headers geldt niet voor antwoorden van functies: zelfde bescherming hier, voor de foutpagina zonder JavaScript. */
+const KOPPEN = {
+  'Strict-Transport-Security': 'max-age=31536000',
+  'X-Content-Type-Options': 'nosniff',
+  'Referrer-Policy': 'strict-origin-when-cross-origin',
+  'X-Frame-Options': 'DENY',
+  'Content-Security-Policy': "default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'",
+};
+const metKoppen = (res) => {
+  const koppen = new Headers(res.headers);
+  for (const [naam, waarde] of Object.entries(KOPPEN)) koppen.set(naam, waarde);
+  return new Response(res.body, { status: res.status, headers: koppen });
+};
+
+const maak = maakAntwoord({
   naam: site.naam, telefoon: site.telefoon, bedankt: BEDANKT, formulier: '/contact/#formulier', foutmeldingen: FOUTMELDINGEN, stijl: PAGINASTIJL,
 });
+const antwoord = (request, uitkomst) => metKoppen(maak(request, uitkomst));
 
 const verstuur = (env, mail) => stuurMail(env, {
   to: [env.MAIL_TO || STANDAARD_ONTVANGER],
@@ -46,9 +61,8 @@ async function bevestig(env, gegevens) {
 }
 
 export async function onRequestPost({ request, env }) {
-  // Enkel aanvragen van de eigen site aanvaarden.
-  const herkomst = request.headers.get('Origin');
-  if (herkomst && herkomst !== new URL(request.url).origin) return new Response('Forbidden', { status: 403 });
+  // Enkel aanvragen van de eigen site aanvaarden. Elke browser stuurt Origin mee bij een POST; ontbreekt hij, dan is het een script.
+  if (request.headers.get('Origin') !== new URL(request.url).origin) return metKoppen(new Response('Forbidden', { status: 403 }));
 
   let gegevens;
   try {
@@ -73,4 +87,4 @@ export async function onRequestPost({ request, env }) {
   }
 }
 
-export const onRequest = () => new Response('Method Not Allowed', { status: 405, headers: { Allow: 'POST' } });
+export const onRequest = () => metKoppen(new Response('Method Not Allowed', { status: 405, headers: { Allow: 'POST' } }));

@@ -3,6 +3,8 @@
  * Voegt u een gids toe in src/pages/gids/, zet hem dan ook hier: zo verschijnt hij in het overzicht, in de sitemap
  * en onder "Verder lezen" bij verwante gidsen (via de tags).
  */
+import { doelgroepen } from './data/funnel';
+
 export type Gids = { href: string; tags: string[]; titel: string; tekst: string };
 
 export const gidsen: Gids[] = [
@@ -40,3 +42,20 @@ export function verwanteGidsen(href: string, aantal = 3): Gids[] {
     .slice(0, aantal)
     .map((x) => x.g);
 }
+
+/** Landingspagina (src/data/funnel.ts) die bij een gids past, voor de laatste link onder "Verder lezen". */
+const landing: Record<string, string> = {
+  'oldtimercollectie-overdragen': 'oldtimer-geerfd',
+  'oldtimer-laten-taxeren': 'oldtimer-geerfd',
+  'oldtimer-inschrijven': 'oldtimer-geerfd',
+  'oldtimer-dossier-documenten': 'verzamelaars',
+  'oldtimer-verzekeren': 'verzamelaars',
+  'oldtimerkeuring': 'verzamelaars',
+  'oldtimer-onderhoud-weinig-rijden': 'verzamelaars',
+  'oldtimer-winterklaar-maken': 'tweede-verblijf-aan-zee',
+  'exclusieve-wagen-weinig-rijden': 'exclusieve-wagens',
+  'diefstal-dure-wagen-voorkomen': 'exclusieve-wagens',
+  'elektrische-wagen-lang-stilstaan': 'exclusieve-wagens',
+  'youngtimer': 'exclusieve-wagens',
+};
+export const landingVoorGids = (href: string) => doelgroepen.find((d) => d.slug === landing[href.split('/').filter(Boolean).pop() ?? '']);

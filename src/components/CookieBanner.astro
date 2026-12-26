@@ -68,6 +68,9 @@ const instellingen = { id: cookies.googleTagId.trim(), dagen: cookies.bewaarDage
   const knopInstellingen = banner.querySelector<HTMLButtonElement>('[data-keuze="instellingen"]')!;
   const knopOpslaan = banner.querySelector<HTMLButtonElement>('[data-keuze="opslaan"]')!;
   let geladen = false;
+  let gekozen: Keuze | null = null;
+  let opener: HTMLElement | null = null;
+  const ingesteld = new Set<string>();
 
   const lees = (): Keuze | null => {
     try {
@@ -78,21 +81,44 @@ const instellingen = { id: cookies.googleTagId.trim(), dagen: cookies.bewaarDage
     } catch { return null; }
   };
 
-  const laadGoogle = () => {
-    if (geladen || !cfg.id) return;
-    geladen = true;
-    const s = document.createElement('script');
-    s.async = true;
-    if (cfg.id.startsWith('GTM-')) {
-      (window as any).dataLayer.push({ 'gtm.start': Date.now(), event: 'gtm.js' });
-      s.src = `https://www.googletagmanager.com/gtm.js?id=${encodeURIComponent(cfg.id)}`;
-    } else {
-      s.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(cfg.id)}`;
-      gtag('js', new Date());
-      gtag('config', cfg.id);
-      if (cfg.ads) gtag('config', cfg.ads);
+  /** Laadt Google en stelt enkel in waarvoor toestemming is: Analytics bij statistieken, Google Ads bij marketing. */
+  const laadGoogle = (k: Keuze) => {
+    if (!cfg.id) return;
+    const isGtm = cfg.id.startsWith('GTM-');
+    const ids = isGtm ? [cfg.id] : [k.statistieken ? cfg.id : '', k.marketing ? cfg.ads : ''].filter(Boolean);
+    if (!ids.length) return;
+    if (!geladen) {
+      geladen = true;
+      const s = document.createElement('script');
+      s.async = true;
+      if (isGtm) {
+        (window as any).dataLayer.push({ 'gtm.start': Date.now(), event: 'gtm.js' });
+        s.src = `https://www.googletagmanager.com/gtm.js?id=${encodeURIComponent(cfg.id)}`;
+      } else {
+        s.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(ids[0])}`;
+        gtag('js', new Date());
+      }
+      document.head.appendChild(s);
     }
-    document.head.appendChild(s);
+    if (isGtm) return;
+    for (const id of ids) {
+      if (ingesteld.has(id)) continue;
+      ingesteld.add(id);
+      gtag('config', id);
+    }
+  };
+
+  // Een aanvraag (kennismaking of terugbelformulier) meten: altijd NA toestemming en instelling, anders telt Google ze niet.
+  // Koos de bezoeker nog niet, dan wacht de meting op deze pagina op zijn keuze; bij weigeren vervalt ze.
+  type Aanvraag = { id: string; formulier: string };
+  let wachtend: Aanvraag[] = [];
+  const meetAanvragen = () => {
+    if (!gekozen) return;
+    for (const a of wachtend) {
+      if (gekozen.statistieken) gtag('event', 'generate_lead', { formulier: a.formulier });
+      if (gekozen.marketing && cfg.adsAfspraak) gtag('event', 'conversion', { send_to: cfg.adsAfspraak, transaction_id: a.id });
+    }
+    wachtend = [];
   };
 
   /** Verwijdert Google-cookies van dit domein, bij het intrekken van toestemming. */
@@ -112,7 +138,9 @@ const instellingen = { id: cookies.googleTagId.trim(), dagen: cookies.bewaarDage
       ad_user_data: k.marketing ? 'granted' : 'denied',
       ad_personalization: k.marketing ? 'granted' : 'denied',
     });
-    if (k.statistieken || k.marketing) laadGoogle();
+    gekozen = k;
+    laadGoogle(k);
+    meetAanvragen();
   };
 
   const toonKeuzes = (open: boolean) => {
@@ -134,9 +162,13 @@ const instellingen = { id: cookies.googleTagId.trim(), dagen: cookies.bewaarDage
     if (ingetrokken && geladen) { wisGoogleCookies(); location.reload(); return; }
     if (ingetrokken) wisGoogleCookies();
     pasToe(k);
+    // Focus terug naar de knop die de banner opende, of naar de inhoud: anders begint het toetsenbord bovenaan opnieuw.
+    (opener ?? document.getElementById('inhoud'))?.focus({ preventScroll: true });
+    opener = null;
   };
 
-  const open = () => {
+  const open = (e: Event) => {
+    opener = e.currentTarget as HTMLElement;
     const k = lees();
     for (const naam of ['statistieken', 'marketing']) {
       const vak = keuzesForm.elements.namedItem(naam) as HTMLInputElement | null;
@@ -166,16 +198,24 @@ const instellingen = { id: cookies.googleTagId.trim(), dagen: cookies.bewaarDage
     b.addEventListener('click', open);
   });
 
-  // Conversies meten. Zonder toestemming wordt Google niet geladen en blijven deze gebeurtenissen lokaal.
+  // Klikken op telefoon, e-mail en WhatsApp meten, enkel met toestemming voor statistieken.
   document.addEventListener('click', (e) => {
     const link = (e.target as HTMLElement).closest<HTMLAnchorElement>('a[href^="tel:"], a[href^="mailto:"], a[href^="https://wa.me/"]');
-    if (!link) return;
+    if (!link || !gekozen?.statistieken) return;
     const soort = link.href.startsWith('tel:') ? 'telefoon_klik' : link.href.startsWith('mailto:') ? 'email_klik' : 'whatsapp_klik';
     gtag('event', soort, { link_url: link.href.split('?')[0], pagina: location.pathname });
   });
-  if (location.pathname === '/contact/bedankt/' && /\/(contact|afspraak)\//.test(document.referrer)) {
-    gtag('event', 'generate_lead', { formulier: 'kennismaking' });
-    if (cfg.adsAfspraak) gtag('event', 'conversion', { send_to: cfg.adsAfspraak });
+  // De planner op /afspraak/ meldt een geslaagde aanvraag met deze gebeurtenis.
+  document.addEventListener('apex:aanvraag', (e) => {
+    wachtend.push((e as CustomEvent<Aanvraag>).detail);
+    meetAanvragen();
+  });
+  // Het contactformulier stuurt door naar /contact/bedankt/?aanvraag=<kenmerk>. Het kenmerk gaat meteen uit het adres,
+  // zodat herladen niet opnieuw telt.
+  const kenmerk = location.pathname === '/contact/bedankt/' && new URLSearchParams(location.search).get('aanvraag');
+  if (kenmerk) {
+    history.replaceState(null, '', location.pathname);
+    wachtend.push({ id: kenmerk.slice(0, 64), formulier: 'kennismaking' });
   }
 
   const bestaand = lees();

@@ -60,13 +60,14 @@ const schema = {
           <fieldset class="stap" data-stap="1">
             <legend class="stap__kop"><span class="stap__nr" aria-hidden="true">1</span> Kies een dag en een uur</legend>
             <p class="hint">Maandag tot vrijdag. Liever op zaterdag of op een ander moment? <a href={telHref}>Bel ons</a>.</p>
+            <p class="veld__fout" role="alert" data-fout-moment hidden></p>
             <div class="dagen" data-dagen role="group" aria-label="Beschikbare dagen"></div>
             <button type="button" class="knop knop--tweede knop--klein" data-meer-dagen hidden>Toon meer dagen</button>
             <div class="uren-blok" data-uren-blok hidden>
               <p class="uren-kop" data-uren-kop></p>
               <div class="uren" data-uren role="group" aria-label="Beschikbare uren"></div>
             </div>
-            <p class="veld__fout" data-fout-moment hidden>Kies eerst een dag en een uur.</p>
+            <p class="visueel-verborgen" role="status" data-status></p>
           </fieldset>
 
           <!-- Stap 2 -->
@@ -130,7 +131,7 @@ const schema = {
               </div>
               <div class="veld">
                 <label for="a-toegang">Toegang en parkeren</label>
-                <p class="hint" id="a-toegang-hint">Bijvoorbeeld een poort, een code of waar wij kunnen parkeren.</p>
+                <p class="hint" id="a-toegang-hint">Bijvoorbeeld een poort of waar wij kunnen parkeren. Geef hier geen codes door; die spreken we telefonisch af.</p>
                 <input id="a-toegang" name="toegang" type="text" maxlength="200" aria-describedby="a-toegang-hint" />
               </div>
               <fieldset class="veld veld--groep">
@@ -183,7 +184,8 @@ const schema = {
 
         <div class="reserve" data-reserve hidden>
           <div class="kaart melding">
-            <p><strong>De online agenda is even niet bereikbaar.</strong> Laat hieronder uw gegevens achter, dan bellen wij u binnen één werkdag terug om een moment af te spreken. Of bel ons meteen op <a href={telHref}>{site.telefoon.weergave}</a>.</p>
+            <p data-reserve-volzet hidden><strong>De komende weken is alles volzet.</strong> Laat hieronder uw gegevens achter, dan bellen wij u binnen één werkdag terug en zoeken we samen een moment. Of bel ons meteen op <a href={telHref}>{site.telefoon.weergave}</a>.</p>
+            <p data-reserve-storing hidden><strong>De online agenda is even niet bereikbaar.</strong> Laat hieronder uw gegevens achter, dan bellen wij u binnen één werkdag terug om een moment af te spreken. Of bel ons meteen op <a href={telHref}>{site.telefoon.weergave}</a>.</p>
           </div>
           <Contactformulier />
         </div>
@@ -203,7 +205,7 @@ const schema = {
             <a class="knop knop--tweede" href={telHref}>Bel {site.telefoon.weergave}</a>
             <a class="knop knop--tweede" href={whatsappHref} rel="noopener"><WhatsAppIcoon />{whatsappKnopTekst}</a>
           </div>
-          <p class="klein">Wij werken in heel {site.regioTekst}. <a href="/werkgebied/">Bekijk ons werkgebied</a>.</p>
+          <p class="klein zij__regio">Wij werken in heel {site.regioTekst}. <a href="/werkgebied/">Bekijk ons werkgebied</a>.</p>
         </div>
       </aside>
     </div>
@@ -224,7 +226,9 @@ const schema = {
 
   .planner { display: grid; gap: 2.5rem; max-width: 42rem; }
   .planner p { margin: 0; }
-  .planner__laden { color: var(--kleur-tekst-zacht); }
+  /* Ruimte vrijhouden tot de agenda er is: zo verspringt de pagina niet. Zonder JavaScript niet tonen. */
+  .planner__laden { color: var(--kleur-tekst-zacht); margin: 0; min-height: 100vh; }
+  :global(html:not(.js)) .planner__laden { display: none; }
   .stap { border: 0; padding: 0; margin: 0; min-width: 0; display: grid; gap: 1rem; }
   .stap__kop { font-family: var(--font-titel); font-size: clamp(1.35rem, 2.4vw, 1.65rem); color: var(--kleur-accent); padding: 0; margin-bottom: 1rem; display: flex; align-items: center; gap: 0.75rem; }
   .stap__nr { display: inline-grid; place-items: center; width: 2.1rem; height: 2.1rem; flex: none; border-radius: 50%; background: var(--kleur-accent); color: #fff; font-family: var(--font-tekst); font-size: 1rem; font-weight: 700; }
@@ -291,6 +295,7 @@ const schema = {
   .vinklijst { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.75rem; }
   .vinklijst li { position: relative; padding-left: 1.75rem; }
   .vinklijst li::before { content: '✓'; position: absolute; left: 0; font-weight: 700; color: var(--kleur-accent); }
+  .zij__regio { margin: 1.25rem 0 0; }
   .knoppen--stapel { flex-direction: column; align-items: stretch; }
   .knoppen--stapel .knop { justify-content: center; }
 </style>

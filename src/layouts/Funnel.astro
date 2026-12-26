@@ -10,11 +10,13 @@ import { paginafoto } from '../lib/paginafotos';
 import WhatsAppIcoon from '../components/WhatsAppIcoon.astro';
 import { site, afspraak, telHref, whatsappHref, whatsappKnopTekst } from '../config';
 import type { Funnelpagina } from '../data/funnel';
+import { deelafbeelding } from '../lib/paginafotos';
 
 interface Props { pagina: Funnelpagina; ouder: { href: string; label: string }; stad?: boolean }
 const { pagina: p, ouder, stad = false } = Astro.props;
 const basis = Astro.site ?? site.url;
 const url = new URL(Astro.url.pathname, basis).href;
+const afbeelding = await deelafbeelding(p.slug);
 
 /** Foto per landingspagina: slug van de pagina → bestand in src/assets/paginafotos/ (alt-tekst in lib/paginafotos.ts). */
 const fotoVan: Record<string, string> = {
@@ -57,7 +59,7 @@ const faq = {
   mainEntity: p.vragen.map((v) => ({ '@type': 'Question', name: v.vraag, acceptedAnswer: { '@type': 'Answer', text: v.antwoord } })),
 };
 ---
-<Base title={p.title} description={p.description} waOnderwerp={p.waOnderwerp}>
+<Base title={p.title} description={p.description} ogImage={afbeelding} waOnderwerp={p.waOnderwerp}>
   <header class="paginakop">
     <div class="wrap kop">
       <div>
