@@ -1,8 +1,8 @@
 ---
 import Base from '../layouts/Base.astro';
-import { site, mailHref, telHref, adresRegels, cookies, cookiesActief } from '../config';
+import { site, mailHref, telHref, adresRegels, cookies, cookiesActief, zustermerk } from '../config';
 ---
-<Base title="Privacyverklaring" description={`Hoe ${site.naam} omgaat met de gegevens uit het contactformulier: wat we bewaren, hoe lang, wie ze verwerkt en welke rechten u hebt.`}>
+<Base title="Privacyverklaring" description={`Hoe ${site.naam} omgaat met uw gegevens uit het contactformulier en de online agenda: wat we bewaren, hoe lang, en welke rechten u hebt.`}>
   <header class="paginakop">
     <div class="wrap">
       <span class="bovenschrift">Privacy</span>
@@ -16,19 +16,22 @@ import { site, mailHref, telHref, adresRegels, cookies, cookiesActief } from '..
       <p>{site.juridischeNaam}, handelend onder de naam {site.naam}, met maatschappelijke zetel in {adresRegels.join(', ')}, ondernemingsnummer {site.btwNummer}, {site.rpr}. U bereikt ons op <a href={mailHref}>{site.email}</a> of <a href={telHref}>{site.telefoon.weergave}</a>.</p>
 
       <h2>Welke gegevens verzamelen we?</h2>
-      <p>Alleen wat u zelf invult in het contactformulier: uw naam en telefoonnummer, en als u dat wilt uw e-mailadres, het aantal wagens, het moment waarop we u best bellen en een korte boodschap.</p>
+      <p>Vult u het <strong>contactformulier</strong> in, dan ontvangen wij uw naam en telefoonnummer, en als u dat wilt uw e-mailadres, het aantal wagens, het moment waarop we u best bellen en een korte boodschap.</p>
+      <p>Vraagt u <strong>online een kennismaking</strong> aan, dan ontvangen wij uw naam, telefoonnummer, e-mailadres, het adres waar de wagens staan, het aantal wagens en het gekozen moment. Als u dat invult, ontvangen wij ook welke wagens het zijn, waar ze staan, hoe wij ter plaatse komen, waarvoor u ons wilt spreken, hoe u ons kent en uw boodschap. Bij uw aanvraag bewaren we ook via welke website of welk kanaal u op onze site kwam, en op welke pagina u binnenkwam.</p>
+      <p>Om misbruik van de online agenda tegen te gaan, bewaren we bij een aanvraag een gecodeerde vorm van uw IP-adres, niet het adres zelf. Daarmee beperken we het aantal aanvragen per dag.</p>
       <p>Zoals elke website ontvangt onze webhost bij uw bezoek technische gegevens, zoals uw IP-adres en het type browser. Die worden enkel gebruikt om de site veilig en goed te laten werken.</p>
 
       <h2>Waarvoor gebruiken we ze?</h2>
-      <p>Enkel om u terug te bellen en uw vraag te beantwoorden. Wij sturen geen nieuwsbrieven en geven uw gegevens nooit door aan derden voor marketing. De rechtsgrond is uw eigen verzoek om contact (stappen vóór een eventuele overeenkomst).</p>
+      <p>Enkel om u terug te bellen, uw vraag te beantwoorden en uw kennismaking te plannen en uit te voeren. Aan het kanaal waarlangs u binnenkwam, zien we welke pagina’s en advertenties werken. Wij sturen geen nieuwsbrieven en geven uw gegevens nooit door aan derden voor marketing. De rechtsgrond is uw eigen verzoek om contact (stappen vóór een eventuele overeenkomst). Voor de beveiliging van de agenda en het kanaal waarlangs u binnenkwam, is dat ons gerechtvaardigd belang: misbruik voorkomen en onze site verbeteren.</p>
 
       <h2>Hoe lang bewaren we ze?</h2>
-      <p>Wordt u geen klant, dan wissen we uw gegevens ten laatste twaalf maanden na ons laatste contact. Wordt u klant, dan bewaren we ze zo lang als nodig voor onze dienstverlening en de wettelijke boekhoudplicht.</p>
+      <p>Wordt u geen klant, dan wissen we uw gegevens ten laatste twaalf maanden na ons laatste contact. Afspraken blijven twaalf maanden na de datum van de afspraak in onze planning staan. Wordt u klant, dan bewaren we ze zo lang als nodig voor onze dienstverlening en de wettelijke boekhoudplicht.</p>
 
       <h2>Wie verwerkt ze nog?</h2>
       <p>Onze website wordt gehost door Cloudflare, Inc. (Cloudflare Pages), die als verwerker optreedt. Cloudflare kan gegevens buiten de Europese Unie verwerken, met de wettelijke waarborgen (EU-standaardcontractbepalingen en het EU-VS Data Privacy Framework).</p>
       <p>Vult u het contactformulier in, dan controleert een kleine toepassing op Cloudflare (Cloudflare Pages Functions) uw aanvraag en stuurt ze als e-mail door naar onze mailbox. De inhoud van het formulier wordt daarbij niet op de website bewaard. Het formulier is beschermd tegen spam zonder cookies of trackers.</p>
-      <p>Voor het versturen van die e-mail gebruiken we Resend (Resend, Inc., Verenigde Staten), die als verwerker optreedt. Resend verwerkt uw aanvraag enkel om ze af te leveren.</p>
+      <p>Vraagt u online een kennismaking aan, dan bewaren we uw aanvraag in onze planning, in een databank bij Cloudflare. Die planning delen we met ons zustermerk {zustermerk.naam}, dat net als {site.naam} een handelsnaam van {site.juridischeNaam} is.</p>
+      <p>Voor het versturen van aanvragen en bevestigingen per e-mail gebruiken we Resend (Resend, Inc., Verenigde Staten), die als verwerker optreedt. Resend verwerkt uw gegevens enkel om die e-mails af te leveren.</p>
       <p>Onze mailbox wordt gehost door Zoho (Zoho Mail), die als verwerker optreedt. Daar bewaren we uw e-mails en aanvragen zolang hierboven staat beschreven.</p>
       <p>Worden uw gegevens daarbij buiten de Europese Unie verwerkt, dan gebeurt dat met de wettelijke waarborgen, zoals de EU-standaardcontractbepalingen.</p>
 
@@ -42,7 +45,7 @@ import { site, mailHref, telHref, adresRegels, cookies, cookiesActief } from '..
       <h2>Uw rechten</h2>
       <p>U mag uw gegevens altijd inkijken, laten verbeteren of laten wissen, en u kunt bezwaar maken tegen het gebruik ervan. Stuur ons daarvoor een e-mail. Bent u niet tevreden over ons antwoord, dan kunt u klacht indienen bij de Gegevensbeschermingsautoriteit, Drukpersstraat 35, 1000 Brussel, <a href="https://www.gegevensbeschermingsautoriteit.be">www.gegevensbeschermingsautoriteit.be</a>.</p>
 
-      <p class="bijgewerkt">Laatst bijgewerkt: 2 december 2026.</p>
+      <p class="bijgewerkt">Laatst bijgewerkt: 26 december 2026.</p>
     </div>
   </section>
 </Base>

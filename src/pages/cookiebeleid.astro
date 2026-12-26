@@ -23,7 +23,7 @@ const tagId = cookies.googleTagId.trim();
       {cookiesActief ? (
         <>
           <h2>Welke cookies gebruiken wij?</h2>
-          <p>Wij gebruiken een Google-tag ({tagId.startsWith('GTM-') ? 'Google Tag Manager' : tagId.startsWith('AW-') ? 'Google Ads' : 'Google Analytics'}). Die wordt pas geladen nadat u toestemming gaf. Zonder uw toestemming plaatsen wij geen cookies voor {cookies.advertenties ? 'statistieken of marketing' : 'statistieken'} en wordt er niets van Google geladen.</p>
+          <p>Wij gebruiken een Google-tag ({tagId.startsWith('GTM-') ? 'Google Tag Manager' : tagId.startsWith('AW-') ? 'Google Ads' : cookies.advertenties ? 'Google Analytics en Google Ads' : 'Google Analytics'}). Die wordt pas geladen nadat u toestemming gaf. Zonder uw toestemming plaatsen wij geen cookies voor {cookies.advertenties ? 'statistieken of marketing' : 'statistieken'} en wordt er niets van Google geladen.</p>
           {actieveCategorieen.map((c) => (
             <>
               <h3>{c.titel}{c.altijdAan ? ' (altijd aan)' : ' (enkel met uw toestemming)'}</h3>
@@ -38,6 +38,13 @@ const tagId = cookies.googleTagId.trim();
               </div>
             </>
           ))}
+
+          <h2>Wat we nog in uw browser bewaren</h2>
+          <p>Naast de cookies hierboven bewaart uw browser twee kleine gegevens voor deze website. Het zijn geen cookies, en Google krijgt ze niet.</p>
+          <ul>
+            <li><code>tekstgrootte</code>: onthoudt of u de knop “Tekst groter” gebruikte. Blijft staan tot u het zelf wist, en wordt niet naar ons verstuurd.</li>
+            <li><code>apex-bron</code>: onthoudt via welke website of welk kanaal u op onze site kwam en op welke pagina u binnenkwam. Verdwijnt als u het tabblad sluit. Dit gaat enkel naar ons als u online een kennismaking aanvraagt.</li>
+          </ul>
 
           <h2>Uw keuze wijzigen of intrekken</h2>
           <p>Bij uw eerste bezoek kiest u zelf: alles weigeren, alles aanvaarden of per soort kiezen. Weigeren is even eenvoudig als aanvaarden, en niets staat vooraf aangevinkt. Uw keuze bewaren we {cookies.bewaarDagen} dagen in uw browser; daarna vragen we het opnieuw.</p>
@@ -59,7 +66,7 @@ const tagId = cookies.googleTagId.trim();
       <h2>Vragen?</h2>
       <p>Mail ons op <a href={mailHref}>{site.email}</a>. Meer over hoe wij met uw gegevens omgaan, leest u in onze <a href="/privacy/">privacyverklaring</a>.</p>
 
-      <p class="bijgewerkt">Laatst bijgewerkt: 2 december 2026.</p>
+      <p class="bijgewerkt">Laatst bijgewerkt: 26 december 2026.</p>
     </div>
   </section>
 </Base>
