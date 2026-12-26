@@ -8,6 +8,11 @@ Legende: 🔴 blokkerend voor livegang · 🟠 belangrijk · 🟢 kleiner
 
 ---
 
+## 🔴 Voor de campagne van Collection Care live gaat (26 december 2026)
+
+- [ ] 🔑 **Screenshots van de app** aanleveren (Simon). De app werkt al; de site toont op /werkwijze/ nog een nagebouwd voorbeeld met fictieve wagens (`src/components/AppVoorbeeld.astro`). Liefst een overzicht per wagen, een toestemmingsvraag en een dossier, zonder gegevens van echte klanten.
+  - **Daarna:** het voorbeeld vervangen door de echte beelden, nakijken of de beloften over de app kloppen (goedkeuren met één tik, dossier inkijken) en of de privacyverklaring de app moet vermelden.
+
 ## 🟠 00. Online afspraken en landingspagina's (16 december 2026)
 
 - `/afspraak/`: bezoekers plannen zelf een kosteloze kennismaking (altijd in persoon, 90 minuten in de agenda), rechtstreeks in de agenda van het team. Dat is dezelfde agenda als APEX Detailing: de afspraken staan in apexdetailing.be/beheer/ (bruin gekleurd) en in het agenda-abonnement. Een detailingbeurt maakt dat moment dus ook onbeschikbaar voor een kennismaking, en omgekeerd.
@@ -192,7 +197,7 @@ Dit kan ik niet zelf invullen; zodra u beslist, bouw ik het.
 - **Afspraak via een online agenda** (bv. Cal.com of Calendly) bij "Kennismaking aanvragen". Nodig: de dienst en de link. Vraagt een aanpassing van de CSP en mogelijk van het cookiebeleid.
 - **Concrete garanties**, bv. "offerte binnen 5 werkdagen", "elke wagen verzekerd tijdens transport", "maandelijks opzegbaar". Nodig: wat u echt kunt beloven.
 - **Korte video** (± 1 minuut) waarin jullie je voorstellen, zonder automatisch afspelen. Nodig: de video. Bij YouTube of Vimeo: CSP en cookiebeleid aanpassen, of de video zelf hosten.
-- **Echte screenshots of een rondleiding van de app**, zodra die werkt, in plaats van het nagebouwde voorbeeld.
+- **Echte screenshots of een rondleiding van de app**: zie bovenaan, "Voor de campagne van Collection Care live gaat".
 - **Algemene voorwaarden** voor de dienstverlening. Die horen in uw offerte; een link op de site kan daarna.
 - **Een test met twee of drie mensen uit de doelgroep:** laat ze een gids zoeken en een aanvraag doen, en kijk mee zonder te helpen.
 - **Jaarlijkse controle van de gidsen**, elk jaar in januari, met `docs/controle-gidsen.md`. Zet een herinnering in uw agenda.
