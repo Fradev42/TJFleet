@@ -1,4 +1,4 @@
-/* huisstijl:begin 41c4b5e767b5f0d8 gegenereerd uit apex-detailing/huisstijl, niet met de hand aanpassen */
+/* huisstijl:begin a48ba8fcfbce3a07 gegenereerd uit apex-detailing/huisstijl, niet met de hand aanpassen */
 /** Onderneming achter alle APEX-merken. */
 export const bedrijf = {
   "juridischeNaam": "Frades BV",
@@ -23,6 +23,10 @@ export const merk = {
   "naam": "APEX Collection Care",
   "url": "https://www.apexcollectioncare.be",
   "email": "info@apexcollectioncare.be",
+  "telefoon": {
+    "weergave": "0473 76 09 09",
+    "link": "+32473760909"
+  },
   "aanspreekvorm": "u"
 };
 /* huisstijl:eind */
