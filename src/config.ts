@@ -36,8 +36,8 @@ export const site = {
    */
   telefoon: merk.telefoon,
 
-  /** WhatsApp-nummer, internationaal zonder + of spaties. Voorlopig nog het gedeelde nummer, niet dat van `telefoon`. */
-  whatsapp: bedrijf.whatsapp,
+  /** WhatsApp-nummer, internationaal zonder + of spaties. Hetzelfde nummer als `telefoon`. */
+  whatsapp: merk.whatsapp,
 
   email: merk.email,
 
