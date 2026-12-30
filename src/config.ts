@@ -31,12 +31,12 @@ export const site = {
   url: 'https://www.apexcollectioncare.be',
 
   /**
-   * Het enige telefoonnummer op de site, hetzelfde als op de visitekaartjes van beide merken
-   * (beslist 9 december 2026). Telefoon en WhatsApp gebruiken hetzelfde nummer.
+   * Eigen telefoonnummer van APEX Collection Care, hetzelfde als op de visitekaartjes
+   * (beslist 30 december 2026). APEX Detailing heeft een ander nummer.
    */
-  telefoon: bedrijf.telefoon,
+  telefoon: merk.telefoon,
 
-  /** WhatsApp-nummer, internationaal zonder + of spaties. */
+  /** WhatsApp-nummer, internationaal zonder + of spaties. Voorlopig nog het gedeelde nummer, niet dat van `telefoon`. */
   whatsapp: bedrijf.whatsapp,
 
   email: merk.email,
