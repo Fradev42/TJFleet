@@ -10,8 +10,9 @@ Legende: 🔴 blokkerend voor livegang · 🟠 belangrijk · 🟢 kleiner
 
 ## 🔴 Voor de campagne van Collection Care live gaat (26 december 2026)
 
-- [ ] 🔑 **Screenshots van de app** aanleveren (Simon). De app werkt al; de site toont op /werkwijze/ nog een nagebouwd voorbeeld met fictieve wagens (`src/components/AppVoorbeeld.astro`). Liefst een overzicht per wagen, een toestemmingsvraag en een dossier, zonder gegevens van echte klanten.
-  - **Daarna:** het voorbeeld vervangen door de echte beelden, nakijken of de beloften over de app kloppen (goedkeuren met één tik, dossier inkijken) en of de privacyverklaring de app moet vermelden.
+- [x] **Schermbeelden van het klantenportaal** op /werkwijze/ (30 december 2026, `src/components/Portaalbeelden.astro`): het echte portaal met verzonnen gegevens. Nieuwe beelden maken: `scripts/portaalbeelden/maak.mjs`.
+- [ ] 🔑 **Beloften over de app nakijken** (Simon beslist). In het portaal voor eigenaars zitten nu geen goedkeuring met één tik, offertes, kosten, facturen of foto's. De site belooft die wel, onder meer op de startpagina, /werkwijze/ en /diensten/.
+- [ ] **Privacyverklaring:** het klantenportaal staat er nog niet in.
 
 ## 🟢 Keramische coating staat op non-actief (26 december 2026)
 
@@ -202,7 +203,6 @@ Dit kan ik niet zelf invullen; zodra u beslist, bouw ik het.
 - **Afspraak via een online agenda** (bv. Cal.com of Calendly) bij "Kennismaking aanvragen". Nodig: de dienst en de link. Vraagt een aanpassing van de CSP en mogelijk van het cookiebeleid.
 - **Concrete garanties**, bv. "offerte binnen 5 werkdagen", "elke wagen verzekerd tijdens transport", "maandelijks opzegbaar". Nodig: wat u echt kunt beloven.
 - **Korte video** (± 1 minuut) waarin jullie je voorstellen, zonder automatisch afspelen. Nodig: de video. Bij YouTube of Vimeo: CSP en cookiebeleid aanpassen, of de video zelf hosten.
-- **Echte screenshots of een rondleiding van de app**: zie bovenaan, "Voor de campagne van Collection Care live gaat".
 - **Algemene voorwaarden** voor de dienstverlening. Die horen in uw offerte; een link op de site kan daarna.
 - **Een test met twee of drie mensen uit de doelgroep:** laat ze een gids zoeken en een aanvraag doen, en kijk mee zonder te helpen.
 - **Jaarlijkse controle van de gidsen**, elk jaar in januari, met `docs/controle-gidsen.md`. Zet een herinnering in uw agenda.
