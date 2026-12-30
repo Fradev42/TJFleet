@@ -138,7 +138,7 @@ Nog te doen door de eigenaars:
   3. **LinkedIn:** een bedrijfspagina voor APEX Collection Care maken, en APEX Collection Care met de website vermelden bij beide oprichters (nu staat er "Frades").
   4. **Over 1 à 2 weken:** in Search Console → Pagina's nakijken of de kernpagina's geïndexeerd zijn. Zo niet, opnieuw indexering aanvragen.
   5. **Beslissen** over één betaalde vermelding bij een vakorganisatie: BEHVA (nu 3 maanden gratis) of Oldtimerweb. En eventueel contact met de oldtimerclubs uit het verslag.
-  6. **Eigen telefoonnummer (30 december 2026):** APEX Collection Care gebruikt 0473 76 09 09, op de site en op de visitekaartjes. De WhatsApp-knop gaat voorlopig nog naar 0495 81 60 07. Zet 0473 76 09 09 ook in het Google Bedrijfsprofiel, Bing Places, Apple Business Connect, LinkedIn en elke andere vermelding van APEX Collection Care waar 0495 81 60 07 staat.
+  6. **Eigen telefoonnummer (30 december 2026):** APEX Collection Care gebruikt 0473 76 09 09, op de site (bellen en WhatsApp) en op de visitekaartjes. Zet 0473 76 09 09 ook in het Google Bedrijfsprofiel, Bing Places, Apple Business Connect, LinkedIn en elke andere vermelding van APEX Collection Care waar 0495 81 60 07 staat.
 - **Daarna, voor mij:** geef me de link van de LinkedIn-bedrijfspagina en de deellink van het Google Bedrijfsprofiel. Ik zet ze in `site.profielen` in `src/config.ts`, zodat ze als `sameAs` in de gegevens voor Google komen.
 
 ## ✅ 10. Teamfoto's (vervallen op 5 november 2026)

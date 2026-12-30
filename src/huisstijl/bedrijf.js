@@ -1,4 +1,4 @@
-/* huisstijl:begin a48ba8fcfbce3a07 gegenereerd uit apex-detailing/huisstijl, niet met de hand aanpassen */
+/* huisstijl:begin 3093e1d11f387aaa gegenereerd uit apex-detailing/huisstijl, niet met de hand aanpassen */
 /** Onderneming achter alle APEX-merken. */
 export const bedrijf = {
   "juridischeNaam": "Frades BV",
@@ -27,6 +27,7 @@ export const merk = {
     "weergave": "0473 76 09 09",
     "link": "+32473760909"
   },
+  "whatsapp": "32473760909",
   "aanspreekvorm": "u"
 };
 /* huisstijl:eind */
