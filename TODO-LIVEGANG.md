@@ -10,7 +10,7 @@ Legende: 🔴 blokkerend voor livegang · 🟠 belangrijk · 🟢 kleiner
 
 ## 🔴 Voor de campagne van Collection Care live gaat (26 december 2026)
 
-- [x] **Schermbeelden van het klantenportaal** op /werkwijze/ (30 december 2026, `src/components/Portaalbeelden.astro`): het echte portaal met verzonnen gegevens. Nieuwe beelden maken: `scripts/portaalbeelden/maak.mjs`.
+- [x] **Schermbeelden van het klantenportaal** op /werkwijze/ (30 december 2026, `src/components/Portaalbeelden.astro`): het echte portaal met een voorbeeldcollectie van bestaande modellen, nooit wagens van klanten. Nieuwe beelden maken: `scripts/portaalbeelden/maak.mjs`.
 - [x] **Beloften over de app** kloppen met het portaal (beslissing Simon, 2 januari 2027). De site belooft geen goedkeuring met één tik, offertes, kosten, facturen, foto's of documenten in de app meer. Komt er zo'n functie in het portaal, pas dan de teksten aan: startpagina, /werkwijze/, /diensten/ en de gidsen.
 - [ ] **Privacyverklaring:** het klantenportaal staat er nog niet in.
 

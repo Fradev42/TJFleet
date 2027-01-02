@@ -1,5 +1,5 @@
 ---
-// Echte schermbeelden van het klantenportaal, met volledig verzonnen wagens en gegevens.
+// Echte schermbeelden van het klantenportaal, met een voorbeeldcollectie: bestaande modellen, nooit wagens van klanten.
 // Nieuwe beelden maken: zie scripts/portaalbeelden/maak.mjs.
 import { Image } from 'astro:assets';
 import wagens from '../assets/portaal/wagens.png';
@@ -8,11 +8,11 @@ import historiek from '../assets/portaal/historiek.png';
 
 const beelden = [
   { src: wagens, titel: 'Al uw wagens in één overzicht', tekst: 'Per wagen het oordeel van de laatste controle en wat aandacht vraagt.',
-    alt: 'Scherm “Mijn wagens” met een voorbeeldcollectie van vijf wagens. De meeste staan op “In orde”; bij de coupé staat dat de keuring binnen 19 dagen vervalt en bij de spider dat de bandenspanning eerst op peil moet.' },
+    alt: 'Scherm “Mijn wagens” met een voorbeeldcollectie van vijf wagens. De meeste staan op “In orde”; bij de Alpine A110 staat dat de keuring binnen 19 dagen vervalt en bij de Austin-Healey 3000 dat de bandenspanning eerst op peil moet.' },
   { src: fiche, titel: 'Een fiche per wagen', tekst: 'Keuring, verzekering en het volgende onderhoud, met de datum erbij.',
-    alt: 'Wagenfiche van een roadster uit 1969: in orde bij de laatste controle, met de geldigheid van de keuring en de verzekering, de datum van het volgende onderhoud en een ingeplande afspraak.' },
+    alt: 'Wagenfiche van een Triumph TR6 uit 1972: in orde bij de laatste controle, met de geldigheid van de keuring en de verzekering, de datum van het volgende onderhoud en een ingeplande afspraak.' },
   { src: historiek, titel: 'De historiek bij de hand', tekst: 'Uitgevoerd onderhoud met datum en kilometerstand, en de technische gegevens.',
-    alt: 'Onderhoudshistorie van dezelfde roadster, met periodiek onderhoud, een nieuwe batterij en werk aan de remmen, telkens met datum en kilometerstand.' },
+    alt: 'Onderhoudshistorie van dezelfde Triumph, met periodiek onderhoud, een nieuwe batterij en werk aan de remmen, telkens met datum en kilometerstand.' },
 ];
 ---
 <figure class="portaal" aria-labelledby="portaal-bijschrift">
@@ -27,7 +27,7 @@ const beelden = [
       </li>
     ))}
   </ul>
-  <figcaption id="portaal-bijschrift">Schermbeelden van het klantenportaal, met verzonnen wagens en gegevens.</figcaption>
+  <figcaption id="portaal-bijschrift">Schermbeelden van het klantenportaal met een voorbeeldcollectie, niet die van een klant.</figcaption>
 </figure>
 
 <style>
