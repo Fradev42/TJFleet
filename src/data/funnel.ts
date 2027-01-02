@@ -169,7 +169,7 @@ export const doelgroepen: Funnelpagina[] = [
         alineas: ['Wij komen bij u thuis en volgen uw wagen op zoals u dat wilt:'],
         lijst: [
           'detailing aan huis: grondige reiniging met de hand, vanbinnen en vanbuiten, en bescherming van de lak met wax;',
-          'rijklaar houden: batterij aan de onderhoudslader, bandenspanning, vloeistoffen;',
+          'rijklaar houden: batterij aan de druppellader, bandenspanning, vloeistoffen;',
           'onderhoud en keuring op tijd, bij de dealer of de specialist van uw keuze, met vervoer heen en terug;',
           'een volledig dossier met elke beurt en factuur, handig bij verkoop of schade.',
         ],
@@ -379,7 +379,7 @@ export const steden: Funnelpagina[] = [
         alineas: ['Ter plaatse, in uw garage of parkeerplaats:'],
         lijst: [
           'reinigen en beschermen met wax;',
-          'batterij aan de onderhoudslader, banden en vloeistoffen nakijken;',
+          'batterij aan de druppellader, banden en vloeistoffen nakijken;',
           'onderhoud en keuring plannen, met transport heen en terug;',
           'de wagen klaarzetten voor een rit, een concours of de terugkeer naar huis.',
         ],
@@ -461,7 +461,7 @@ export const steden: Funnelpagina[] = [
         titel: 'Een wagen in een loods of bij uw bedrijf',
         alineas: [
           'Niet elke wagen staat in een garage naast het huis. Staat de uwe in een loods of bij uw bedrijf, dan komen we daar langs.',
-          'Een grote, onverwarmde ruimte vraagt wel extra aandacht. Bij wisselende temperaturen vormt zich condens op koud metaal, en stof werkt als schuurpapier wanneer u het droog wegveegt. We bekijken met u of een ademende hoes, een onderhoudslader of een andere plek in de ruimte het verschil maakt.',
+          'Een grote, onverwarmde ruimte vraagt wel extra aandacht. Bij wisselende temperaturen vormt zich condens op koud metaal, en stof werkt als schuurpapier wanneer u het droog wegveegt. We bekijken met u of een ademende hoes, een druppellader of een andere plek in de ruimte het verschil maakt.',
         ],
       },
     ],
