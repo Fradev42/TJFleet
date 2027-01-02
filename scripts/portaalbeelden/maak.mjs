@@ -32,7 +32,7 @@ async function open(viewport, mobile) {
   await page.getByLabel('E-mailadres').fill('voorbeeld@example.com');
   await page.getByLabel('Wachtwoord', { exact: true }).fill('verzonnen-wachtwoord');
   await page.getByRole('button', { name: 'Aanmelden', exact: true }).click();
-  await page.locator('.owner-view').getByText('Roadster 2.8 (1969)').first().waitFor({ timeout: 15000 });
+  await page.locator('.owner-view').getByText('Triumph TR6 (1972)').first().waitFor({ timeout: 15000 });
   await page.addStyleTag({ content: '@font-face{font-family:Georgia;src:local("Gelasio"),local("Gelasio Regular")}' });
   await page.evaluate(() => document.fonts.ready); await page.waitForTimeout(1200);
   return page;

@@ -1,10 +1,11 @@
-// Volledig verzonnen gegevens voor de portaalscreenshots op de website. Geen echte klanten, wagens of nummerplaten.
+// Gegevens voor de portaalscreenshots op de website: bestaande klassieke modellen (beslissing Simon, 2 januari 2027),
+// met verzonnen nummerplaten, datums en historiek. Gebruik nooit wagens uit de collectie van een klant.
 const id = (p, n) => `${p}000000-0000-4000-8000-${String(n).padStart(12, '0')}`;
 export const USER = id('0a', 1), C = id('0c', 1), V = n => id('0d', n), VISIT = id('0e', 1);
 const dag = n => new Date(Date.now() + n * 864e5).toISOString().slice(0, 10);
 const wagens = [
-  ['Berline 2.4 (1959)', 'O-VB-01'], ['Coupé 3.8 (1964)', 'O-VB-02'], ['Roadster 2.8 (1969)', 'O-VB-03'],
-  ['Spider 1600 (1971)', 'O-VB-04'], ['Targa 3.2 (1986)', 'O-VB-05'],
+  ['Citroën DS 21 (1967)', 'O-VB-01'], ['Alpine A110 1600 S (1971)', 'O-VB-02'], ['Triumph TR6 (1972)', 'O-VB-03'],
+  ['Austin-Healey 3000 Mk III (1965)', 'O-VB-04'], ['Peugeot 504 Coupé (1975)', 'O-VB-05'],
 ];
 export const collections = [{ id: C, name: 'Collectie Voorbeeld', visit_interval: 'Elke twee weken' }];
 export const vehicles = wagens.map(([name, plate], i) => ({ id: V(i + 1), collection_id: C, plate, name, road_status: 'unknown', status_updated_at: null }));
@@ -22,15 +23,15 @@ export const dates = v => ({ vehicle_id: v, collection_id: C, inspection: { stat
   insurance: { state: 'verified', valid_until: dag(163), days_left: 163 },
   maintenance: { next_date: dag(118), days_left: 118, next_km: '86000', date_reason: null, km_reason: null } });
 export const sheet = v => ({ vehicle_id: v, collection_id: C, server_time: new Date().toISOString(),
-  technical: { identification: { year: '1969' }, engine: { displacement_cc: '2778', power_kw: '125', fuel: 'Benzine' },
+  technical: { identification: { year: '1972' }, engine: { displacement_cc: '2498', fuel: 'Benzine' },
     tyres: { reference: { front_bar: '2,2', rear_bar: '2,4' } },
-    fluids: { engine_oil: '20W-50', engine_oil_litres: '5,5' }, battery: { voltage_v: '12', capacity_ah: '55', installed_on: '2026-03-17' } },
+    fluids: { engine_oil: '20W-50', engine_oil_litres: '4,5' }, battery: { voltage_v: '12', capacity_ah: '55', installed_on: '2026-03-17' } },
   maintenance: { records: [
     { date: '2026-04-21', km: '81240', category: 'Onderhoud', periodic: true }, { date: '2026-03-17', km: '81110', category: 'Batterij' },
     { date: '2025-09-09', km: '79870', category: 'Remmen' }, { date: '2025-04-15', km: '78420', category: 'Onderhoud', periodic: true } ] } });
 const afspraak = (n, ids, description, status, geleden, plan) => ({ id: id('0f', n), collection_id: C, vehicle_id: ids[0] ?? null, vehicle_ids: ids, created_by: USER,
   description, requested_for: null, status, revision: 1, created_at: `${dag(-geleden)}T09:00:00Z`, updated_at: null, plan });
-export const appointments = [afspraak(1, [V(3)], 'Roadster rijklaar maken voor een toerrit.', 'planned', 5,
+export const appointments = [afspraak(1, [V(3)], 'Triumph rijklaar maken voor een toerrit.', 'planned', 5,
   { starts_at: `${dag(13)}T08:00:00Z`, duration_kind: null, duration_minutes: null, agenda_status: 'planned' })];
 export const requests = [{ id: id('0f', 9), collection_id: C, vehicle_id: V(4), created_by: USER, kind: 'defect', description: 'De ruitenwisser links maakt strepen.',
   requested_for: null, status: 'completed', revision: 2, created_at: `${dag(-30)}T09:00:00Z`, updated_at: `${dag(-22)}T09:00:00Z` }];
