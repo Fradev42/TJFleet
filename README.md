@@ -42,7 +42,7 @@ Wat er nog moet gebeuren voor de livegang, staat in `TODO-LIVEGANG.md`.
 | Home (incl. getuigenis) | `src/pages/index.astro` |
 | Diensten | `src/pages/diensten.astro` (de vier blokken staan bovenaan in een lijstje) |
 | Werkwijze | `src/pages/werkwijze.astro` |
-| Voorbeeld van de app (Werkwijze) | `src/components/AppVoorbeeld.astro` |
+| Schermbeelden van het klantenportaal (Werkwijze) | `src/components/Portaalbeelden.astro` (beelden: `src/assets/portaal/`) |
 | Over ons (tekst, partners) | `src/pages/over-ons.astro` |
 | Contact / bedankt | `src/pages/contact/index.astro`, `src/pages/contact/bedankt.astro` |
 | Formuliervelden | `src/components/Contactformulier.astro` |
